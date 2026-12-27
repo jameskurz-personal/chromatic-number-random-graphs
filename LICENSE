@@ -1,16 +1,3 @@
-This repository contains two kinds of material under two licenses.
-
-1. Code: MIT License.
-   Covers everything in lean/ and scripts/, verify_all.sh and .github/,
-   except the documentation file lean/README.md.
-
-2. Paper and documentation: Creative Commons Attribution 4.0 International
-   (CC BY 4.0). Covers paper/, assets/, README.md, lean/README.md and CITATION.cff.
-
---------------------------------------------------------------------------------
-1. Code
---------------------------------------------------------------------------------
-
 MIT License
 
 Copyright (c) 2026 James Kurz
@@ -32,17 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
---------------------------------------------------------------------------------
-2. Paper and documentation
---------------------------------------------------------------------------------
-
-Copyright (c) 2026 James Kurz
-
-This material is licensed under the Creative Commons Attribution 4.0
-International License (SPDX: CC-BY-4.0). You may share and adapt it for any
-purpose, including commercially, if you give appropriate credit, provide a link
-to the license, and indicate if changes were made.
-
-Summary:    https://creativecommons.org/licenses/by/4.0/
-Legal code: https://creativecommons.org/licenses/by/4.0/legalcode

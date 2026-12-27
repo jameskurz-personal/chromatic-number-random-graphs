@@ -1,9 +1,13 @@
-import Lean
+module
+
+public import Lean
 /-! Kernel-level axiom sweep over EVERY constant (public, private, auto-generated) of the project
 modules given as arguments. Loads the full private `.olean` data, walks type and value of every
 constant reachable from them, and fails unless the reachable axioms are contained in
 `{propext, Classical.choice, Quot.sound}`. A hidden body would show up as an axiom, so the
 check fails closed. Usage: `lake env lean --run AxiomSweep.lean Mod1 Mod2 ... `. -/
+
+@[expose] public section
 open Lean
 
 partial def visit (env : Environment) (todo : Array Name) (seen : Std.HashSet Name) (ax : NameSet) : Std.HashSet Name × NameSet := Id.run do

@@ -1,10 +1,14 @@
-import Lean
+module
+
+public import Lean
 /-! Kernel-term comparator for `PalomarChallenge` against `PalomarSolution` (Lean 4.37.0).
 Loads both environments separately with full private data and compares every module-local constant:
 names, universe parameters, types, and the values of all definitions. For theorems it also checks
 that the challenge proof uses `sorryAx`, that the solution proof does not, and that the solution
 axioms are standard. Reads the theorem list from the comparator JSON.
 Usage: `lake env lean --run KernelCompare.lean comparator_chi_gnp_e2e.json`. -/
+
+@[expose] public section
 open Lean
 
 def localNames (env : Environment) (m : Name) : IO (Array Name) := do
