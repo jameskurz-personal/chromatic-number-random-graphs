@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper."
+type: software
+title: "Sharp Concentration and Gaussian Fluctuations of the Chromatic Number of Random Graphs: paper, Lean 4 formalization and verification scripts"
+version: "4.0"
+authors:
+  - family-names: Kurz
+    given-names: James
+    email: james.kurz@gmail.com
+    orcid: "https://orcid.org/0009-0005-1784-7675"
+repository-code: "https://github.com/jameskurz-personal/chromatic-number-random-graphs"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - random graphs
+  - chromatic number
+  - concentration
+  - phase transition
+  - central limit theorem
+  - independent sets
+  - second moment method
+  - equitable colouring
+  - Lean 4
+  - formal verification
+preferred-citation:
+  type: generic
+  title: "Sharp Concentration and Gaussian Fluctuations of the Chromatic Number of Random Graphs"
+  authors:
+    - family-names: Kurz
+      given-names: James
+      orcid: "https://orcid.org/0009-0005-1784-7675"
+  year: 2026
+  month: 12
+  version: "4.0"
+  publisher:
+    name: Zenodo
+  doi: "10.5281/zenodo.25688194"
+  url: "https://doi.org/10.5281/zenodo.25688194"

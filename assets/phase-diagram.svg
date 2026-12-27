@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Phase diagram of the chromatic number of a random graph</title>
+<desc id="d">Schematic. Up to 2/ln n the chromatic number takes two values for every n. Between 2/ln n and 4/ln n it takes two values for some n and follows a normal law for others. From 4/ln n to 2/ln ln n it follows a normal law for every n. From there to p* = 0.1535 the exponent of the width is known for every n while p tends to 0, with a lower bound at constant p, and the normal law is proved away from the ends of each cycle. Above p* the behaviour at every n is open.</desc>
+<defs><pattern id="h" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="#b5b5b5" stroke-width="1.6"/></pattern></defs>
+<rect width="1200" height="640" rx="10" fill="#ffffff"/>
+<polygon points="354.4,330.0 496.4,235.0 496.4,330.0" fill="#f2a600" fill-opacity=".20"/>
+<polygon points="496.4,330.0 638.3,235.0 712.7,235.0 712.7,140.0 638.3,140.0 496.4,235.0" fill="#ec4647" fill-opacity=".16"/>
+<polygon points="712.7,235.0 983.1,235.0 983.1,140.0 712.7,140.0" fill="#6a4ce2" fill-opacity=".15"/>
+<polygon points="983.1,235.0 1125.0,235.0 1125.0,140.0 983.1,140.0" fill="url(#h)"/>
+<line x1="84.0" x2="638.3" y1="140" y2="140" stroke="#c9c9c9" stroke-width="1" stroke-dasharray="2 5"/>
+<text x="74.0" y="145.0" font-size="15" text-anchor="end" fill="#555555" font-weight="400">1/2</text>
+<line x1="84.0" x2="638.3" y1="235" y2="235" stroke="#c9c9c9" stroke-width="1" stroke-dasharray="2 5"/>
+<text x="74.0" y="240.0" font-size="15" text-anchor="end" fill="#555555" font-weight="400">1/4</text>
+<line x1="84.0" x2="638.3" y1="330" y2="330" stroke="#c9c9c9" stroke-width="1" stroke-dasharray="2 5"/>
+<text x="74.0" y="335.0" font-size="15" text-anchor="end" fill="#555555" font-weight="400">0</text>
+<line x1="84.0" x2="84.0" y1="92" y2="330" stroke="#191919" stroke-width="1"/>
+<line x1="354.4" x2="354.4" y1="92" y2="430" stroke="#191919" stroke-width="1.5"/>
+<line x1="496.4" x2="496.4" y1="92" y2="430" stroke="#191919" stroke-width="1.5"/>
+<line x1="712.7" x2="712.7" y1="92" y2="430" stroke="#191919" stroke-width="1.5"/>
+<line x1="983.1" x2="983.1" y1="92" y2="430" stroke="#555555" stroke-width="1.2" stroke-dasharray="6 5"/>
+<polyline points="84.0,330.0 354.4,330.0" fill="none" stroke="#00b894" stroke-width="5" stroke-linejoin="round" />
+<polyline points="354.4,330.0 638.3,140.0 712.7,140.0" fill="none" stroke="#c22f30" stroke-width="2.5" stroke-linejoin="round" />
+<polyline points="712.7,140.0 983.1,140.0" fill="none" stroke="#c22f30" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="9 6"/>
+<polyline points="354.4,330.0 496.4,330.0 638.3,235.0 983.1,235.0" fill="none" stroke="#1c5fb0" stroke-width="2.5" stroke-linejoin="round" />
+<text x="340.4" y="56.0" font-size="16" text-anchor="middle" fill="#191919" font-weight="700">cutoff A = 17</text>
+<text x="340.4" y="76.0" font-size="13" text-anchor="middle" fill="#555555" font-weight="400">two-point range ends</text>
+<text x="506.4" y="56.0" font-size="16" text-anchor="middle" fill="#191919" font-weight="700">cutoff A′ = 52</text>
+<text x="506.4" y="76.0" font-size="13" text-anchor="middle" fill="#555555" font-weight="400">normal law takes over</text>
+<text x="726.7" y="56.0" font-size="16" text-anchor="middle" fill="#191919" font-weight="700">crowding</text>
+<text x="726.7" y="76.0" font-size="13" text-anchor="middle" fill="#555555" font-weight="400">large sets overlap</text>
+<text x="983.1" y="56.0" font-size="16" text-anchor="middle" fill="#191919" font-weight="700">p* = 1 − e<tspan dy="-6" font-size="75%">−1/6</tspan><tspan dy="6">&#8203;</tspan></text>
+<text x="983.1" y="76.0" font-size="13" text-anchor="middle" fill="#555555" font-weight="400">limit of the method</text>
+<text x="98.0" y="164.0" font-size="14" text-anchor="start" fill="#555555" font-weight="400">Exponent of the width of χ:</text>
+<text x="98.0" y="182.0" font-size="14" text-anchor="start" fill="#555555" font-weight="400">largest and smallest value</text>
+<text x="98.0" y="200.0" font-size="14" text-anchor="start" fill="#555555" font-weight="400">over one cycle of n</text>
+<text x="219.2" y="316.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="400">bounded width</text>
+<text x="459.2" y="251.0" font-size="15" text-anchor="end" fill="#191919" font-weight="400">1/2 − 1/c</text>
+<text x="585.6" y="293.0" font-size="15" text-anchor="start" fill="#191919" font-weight="400">1/4 − 1/c</text>
+<text x="847.9" y="176.0" font-size="17" text-anchor="middle" fill="#191919" font-weight="700">½ max(x, 1 − x)</text>
+<text x="847.9" y="198.0" font-size="13" text-anchor="middle" fill="#555555" font-weight="400">x = phase of n in the cycle</text>
+<text x="847.9" y="216.0" font-size="13" text-anchor="middle" fill="#555555" font-weight="400">(upper bound: p → 0, or x &gt; 0.002)</text>
+<rect x="1000.0" y="169" width="108.2" height="40" fill="#ffffff" rx="3"/>
+<text x="1054.1" y="186.0" font-size="14" text-anchor="middle" fill="#191919" font-weight="400">open for</text>
+<text x="1054.1" y="203.0" font-size="14" text-anchor="middle" fill="#191919" font-weight="400">every n</text>
+<text x="74.0" y="397.0" font-size="20" text-anchor="end" fill="#191919" font-weight="400">χ</text>
+<rect x="87.0" y="358" width="264.4" height="68" rx="4" fill="#00b894" fill-opacity="0.16" stroke="#00b894" stroke-width="1.2" />
+<text x="219.2" y="388.0" font-size="16" text-anchor="middle" fill="#191919" font-weight="700">two values</text>
+<text x="219.2" y="406.0" font-size="14" text-anchor="middle" fill="#191919" font-weight="400">every n</text>
+<rect x="357.4" y="358" width="136.0" height="68" rx="4" fill="#f2a600" fill-opacity="0.16" stroke="#f2a600" stroke-width="1.2" />
+<text x="425.4" y="379.0" font-size="14" text-anchor="middle" fill="#191919" font-weight="700">two values or</text>
+<text x="425.4" y="397.0" font-size="14" text-anchor="middle" fill="#191919" font-weight="700">normal law,</text>
+<text x="425.4" y="415.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="400">depending on n</text>
+<rect x="499.4" y="358" width="210.3" height="68" rx="4" fill="#ec4647" fill-opacity="0.16" stroke="#ec4647" stroke-width="1.2" />
+<text x="604.5" y="388.0" font-size="16" text-anchor="middle" fill="#191919" font-weight="700">normal law</text>
+<text x="604.5" y="406.0" font-size="14" text-anchor="middle" fill="#191919" font-weight="400">every n</text>
+<rect x="715.7" y="358" width="129.2" height="68" rx="4" fill="#6a4ce2" fill-opacity="0.16" stroke="#6a4ce2" stroke-width="1.2" />
+<text x="780.3" y="379.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="400">p → 0:</text>
+<text x="780.3" y="397.0" font-size="14" text-anchor="middle" fill="#191919" font-weight="700">normal law</text>
+<text x="780.3" y="415.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="400">for 0 &lt; x &lt; 1</text>
+<rect x="850.9" y="358" width="129.2" height="68" rx="4" fill="#6a4ce2" fill-opacity="0.16" stroke="#6a4ce2" stroke-width="1.2" />
+<text x="915.5" y="379.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="400">constant p:</text>
+<text x="915.5" y="397.0" font-size="14" text-anchor="middle" fill="#191919" font-weight="700">normal law</text>
+<text x="915.5" y="415.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="400">for 0.002 &lt; x &lt; 1</text>
+<rect x="986.1" y="358" width="136.0" height="68" rx="4" fill="#8a8a8a" fill-opacity="0.05" stroke="#8a8a8a" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="1054.1" y="397.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="400">open</text>
+<text x="74.0" y="462.0" font-size="20" text-anchor="end" fill="#191919" font-weight="400">χ</text>
+<text x="74.0" y="482.0" font-size="12" text-anchor="end" fill="#555555" font-weight="400">equitable</text>
+<rect x="161.4" y="442" width="399.6" height="42" rx="4" fill="#257de0" fill-opacity="0.13" stroke="#257de0" stroke-width="1.2" />
+<text x="361.2" y="468.0" font-size="14" text-anchor="middle" fill="#191919" font-weight="400">two values, every n, up to C / ln n for any constant C</text>
+<line x1="84.0" x2="1147.0" y1="516" y2="516" stroke="#191919" stroke-width="1.5"/>
+<path d="M1145.0 511 l10 5 l-10 5z" fill="#191919"/>
+<line x1="84.0" x2="84.0" y1="511" y2="521" stroke="#191919" stroke-width="1.5"/>
+<text x="84.0" y="541.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="400">0</text>
+<line x1="158.4" x2="158.4" y1="511" y2="521" stroke="#191919" stroke-width="1.5"/>
+<text x="158.4" y="541.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="400">(ln n)²/n<tspan dy="-6" font-size="75%">2/3</tspan><tspan dy="6">&#8203;</tspan></text>
+<line x1="246.2" x2="246.2" y1="511" y2="521" stroke="#191919" stroke-width="1.5"/>
+<text x="246.2" y="541.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="400">1/√n</text>
+<line x1="354.4" x2="354.4" y1="511" y2="521" stroke="#191919" stroke-width="1.5"/>
+<text x="354.4" y="541.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="400">2/ln n</text>
+<line x1="496.4" x2="496.4" y1="511" y2="521" stroke="#191919" stroke-width="1.5"/>
+<text x="496.4" y="541.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="400">4/ln n</text>
+<line x1="638.3" x2="638.3" y1="511" y2="521" stroke="#191919" stroke-width="1.5"/>
+<text x="634.3" y="541.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="400">≫ 1/ln n</text>
+<line x1="712.7" x2="712.7" y1="511" y2="521" stroke="#191919" stroke-width="1.5"/>
+<text x="718.7" y="541.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="400">2/ln ln n</text>
+<line x1="983.1" x2="983.1" y1="511" y2="521" stroke="#191919" stroke-width="1.5"/>
+<text x="983.1" y="541.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="400">p* ≈ 0.1535</text>
+<line x1="1125.0" x2="1125.0" y1="511" y2="521" stroke="#191919" stroke-width="1.5"/>
+<text x="1125.0" y="541.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="400">1/2</text>
+<text x="1155.0" y="504.0" font-size="17" text-anchor="end" fill="#191919" font-weight="700">p</text>
+<path d="M89.0 560 v6 H241.2 v-6" fill="none" stroke="#555555" stroke-width="1"/>
+<text x="165.1" y="586.0" font-size="14" text-anchor="middle" fill="#555555" font-weight="400">earlier work</text>
+<path d="M251.2 560 v6 H349.4 v-6" fill="none" stroke="#555555" stroke-width="1"/>
+<text x="300.3" y="586.0" font-size="14" text-anchor="middle" fill="#555555" font-weight="400">Theorem 1.1</text>
+<path d="M359.4 560 v6 H491.4 v-6" fill="none" stroke="#555555" stroke-width="1"/>
+<text x="425.4" y="586.0" font-size="14" text-anchor="middle" fill="#555555" font-weight="400">Theorem 1.6</text>
+<path d="M501.4 560 v6 H707.7 v-6" fill="none" stroke="#555555" stroke-width="1"/>
+<text x="604.5" y="586.0" font-size="14" text-anchor="middle" fill="#555555" font-weight="400">Theorems 1.7, 1.11(b)</text>
+<path d="M717.7 560 v6 H978.1 v-6" fill="none" stroke="#555555" stroke-width="1"/>
+<text x="847.9" y="586.0" font-size="14" text-anchor="middle" fill="#555555" font-weight="400">Theorems 1.9 to 1.12</text>
+<path d="M988.1 560 v6 H1120.0 v-6" fill="none" stroke="#555555" stroke-width="1"/>
+<text x="1054.1" y="586.0" font-size="14" text-anchor="middle" fill="#555555" font-weight="400">Theorem 1.7(c)</text>
+<text x="600.0" y="622.0" font-size="13" text-anchor="middle" fill="#555555" font-weight="400">Schematic, not to scale. Between 2/ln n and 4/ln n and just above, p = c/ln n and the horizontal coordinate is linear in 1/c.</text>
+</svg>

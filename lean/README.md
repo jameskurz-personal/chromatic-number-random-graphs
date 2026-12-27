@@ -1,0 +1,127 @@
+# ChiGnpE2E: The Chromatic Number of Random Graphs in Lean 4
+
+A Lean 4.37.0 and Mathlib formalization for the paper [*Sharp Concentration and Gaussian Fluctuations of the Chromatic Number of Random Graphs*](../paper/paper.pdf) by James Kurz (`james.kurz@gmail.com`, [ORCID 0009-0005-1784-7675](https://orcid.org/0009-0005-1784-7675)).
+
+## Verify the Lean proof in one command
+
+```bash
+git clone https://github.com/jameskurz-personal/chromatic-number-random-graphs.git
+cd chromatic-number-random-graphs/lean
+./verify_all.sh
+```
+
+| Gate | What runs | What it establishes |
+| :--- | :--- | :--- |
+| 1. Sources | A scan of every file with comments removed | Lean 4.37.0 is pinned. No proof file contains `sorry`, `axiom` or `native_decide`. Every file is a `module`, and none is left out of the build |
+| 2. Build | `lake build --wfail` | The whole library compiles from source with zero warnings |
+| 3. Kernel replay | `leanchecker` on every module | The kernel accepts every declaration again, read back from the compiled files |
+| 4. Axioms | `#print axioms`, then `tools/AxiomSweep.lean` | Every named theorem and every constant reachable from the library uses only `propext`, `Classical.choice` and `Quot.sound` |
+| 5. Statements | `tools/KernelCompare.lean` | The 78 theorems in `PalomarSolution.lean` and all their definitions agree exactly with `PalomarChallenge.lean` |
+
+The package has 216 files, 270,621 lines and 3,525 public theorems. The script prints a table with the result and time of each gate, and exits `0` only if all five pass. A missing tool, module or theorem counts as a failure. Logs are in `.lake/verify/`. The [`verify_all.sh`](../verify_all.sh) one folder up runs the paper's Python checks as well.
+
+**Requirements:** [elan](https://github.com/leanprover/elan), git and Python 3. Mathlib is downloaded from its official build cache. The earlier version, about 91,000 lines, took 82 minutes to build on a standard GitHub runner. This one is larger, so plan for several hours.
+
+| Option | Use |
+| :--- | :--- |
+| `--skip-build` | Repeat the audit on an existing build. Lake first confirms that the build matches the sources |
+| `--keep-build` | Resume an interrupted build instead of starting again |
+| `--build-only` | Stop after gate 2. The CI uses this to split the work into two jobs |
+| `--jobs N` | Limit the number of threads. Use a small number if memory is short |
+
+## Five-minute statement check
+
+The kernel checks the proofs. A reader still has to check that the statements say the right thing, and that does not require reading any proof. Open [`PalomarChallenge.lean`](PalomarChallenge.lean). It imports only Mathlib and leaves every theorem open with `sorry` on purpose, so nothing in it depends on this library.
+
+**1. The random graphs (one minute).** Find [`gnpWeight`](PalomarChallenge.lean#L44), [`gnpProb`](PalomarChallenge.lean#L45) and [`gnmProb`](PalomarChallenge.lean#L51). A graph is Mathlib's `SimpleGraph (Fin n)`. The probability of an event in $G(n,p)$ is the sum of $p^{e(G)}(1-p)^{\binom{n}{2}-e(G)}$ over the graphs in the event. In $G(n,m)$ it is a count divided by $\binom{\binom{n}{2}}{m}$.
+
+**2. The first window (one minute).** Find [`critP`](PalomarChallenge.lean#L156). It is $p = \frac{1}{\ln n}\left(2 + A\frac{\ln\ln n}{\ln n}\right)$.
+
+**3. Two theorems (three minutes).** Read [`main_cor_1_2_zero_gap`](PalomarChallenge.lean#L377), then this one:
+
+```lean
+theorem main_thm_1_6b_below_17 {A : ℝ} (hA : A < 17) : ∃ k : ℕ → ℕ,
+    Tendsto (fun n : ℕ => gnpProb n (critP A n) (fun G =>
+      G.chromaticNumber = (k n : ℕ∞) ∨ G.chromaticNumber = ((k n + 1 : ℕ) : ℕ∞))) atTop (nhds 1) ∧
+    Tendsto (fun n : ℕ => gnmProb n (Nat.floor (critP A n * (n.choose 2 : ℝ))) (fun G =>
+      G.chromaticNumber = (k n : ℕ∞) ∨ G.chromaticNumber = ((k n + 1 : ℕ) : ℕ∞))) atTop (nhds 1)
+```
+
+In words: for every $A < 17$ there is one sequence $k(n)$ such that, in both models, the chromatic number is $k(n)$ or $k(n)+1$ with probability tending to $1$.
+
+**With more time,** read [`main_thm_1_6b_at_17`](PalomarChallenge.lean#L644) and [`main_thm_1_6b_above_17`](PalomarChallenge.lean#L658) for the other side of the cutoff, [`main_thm_1_7b_cutoff_52`](PalomarChallenge.lean#L734) for the second window, and [`main_thm_1_12_threshold_two`](PalomarChallenge.lean#L949) for the change at $2/\ln\ln n$. These use further definitions, such as [`sigmaOne`](PalomarChallenge.lean#L150) and [`sigmaTot`](PalomarChallenge.lean#L152), which are in the same file.
+
+## From theorem to declaration
+
+All names are in the namespace `PalomarChiGnpE2E`. The statements are in `PalomarChallenge.lean`, and `PalomarSolution.lean` proves each one by a direct reference to the library.
+
+| Paper | Declarations |
+| :--- | :--- |
+| Theorem 1.1, two explicit values up to $2/\ln n$ | (a) `main_thm_1_1a_common_center`, `main_thm_1_1_gnm`<br>(b) `main_thm_1_1b_gnm_ae_one_point`<br>(c) `main_thm_1_1c_gnp_ae_one_point_poly`, `main_thm_1_1c_gnp_ae_one_point_log` |
+| Corollary 1.2, every sequence below $2/\ln n$ | `main_cor_1_2_zero_gap` |
+| Theorem 1.3, breakdown of moment methods | (1) `main_thm_1_3_part1_gnp`, `main_thm_1_3_part1_gnm`<br>(2) `main_thm_1_3_part2_gnp`, `main_thm_1_3_part2_gnm`<br>(3) `main_thm_1_3_part3_below`, `main_thm_1_3_part3_above`, `main_thm_1_3_part3_full`<br>(4) `main_thm_1_3_part4_gt_four_gnp`, `main_thm_1_3_part4_density_gnp`, `main_thm_1_3_part4_ratio_and_gt_four_gnp`, `main_thm_1_3_part4_explicit_exact_density_gnp`, `main_thm_1_3_part4_exact_density_gnp`<br>Auxiliary: `fejer_equidistribution_asymp_antitone`, `alpha0Seq_fract_exact_density` |
+| Theorem 1.4, equitable colourings | (a) `main_thm_1_4a_equitable_common_center`, `main_thm_1_4a_equitable_gnm`<br>(b) `main_thm_1_4b_equitable_gnm_ae_one_point`, `main_thm_1_4b_equitable_gnp_ae_one_point_poly`, `main_thm_1_4b_equitable_gnp_ae_one_point_log`, `main_thm_1_4b_equitable_gnp_ae_one_point_log_sharp`<br>(c) `main_thm_1_4c_separation_gnp_gnm` |
+| Theorem 1.5(1), number of colourings | `main_thm_1_5_1_lln_uniform_gnm`, `main_thm_1_5_1_cond_lln_gnp`, `main_thm_1_5_1_cond_lln_gnp_complete`, `main_thm_1_5_1_lognormal_clt_and_uncond_failure_gnp`, `main_thm_1_5_1_lognormal_clt_and_uncond_failure_all_bal_gnp`<br>Extended range: `main_thm_1_5_1_lln_uniform_gnm_extended`, `main_thm_1_5_1_cond_lln_gnp_extended`, `main_thm_1_5_1_lognormal_clt_and_uncond_failure_gnp_extended` |
+| Theorem 1.5(2), quiet planting | `main_thm_1_5_2_quiet_planting_all_and_joint_gnm`, `main_thm_1_5_2_quiet_planting_equitable_gnm`, `main_thm_1_5_2_unif_planting_failure_gnm`, `main_thm_1_5_2_gnp_naive_vs_matched_planting`<br>Extended range: `main_thm_1_5_2_quiet_planting_all_and_joint_gnm_extended`, `main_thm_1_5_2_quiet_planting_equitable_gnm_extended`, `main_thm_1_5_2_gnp_naive_vs_matched_planting_extended` |
+| Theorem 1.6(a), criterion and limit laws | `main_thm_1_6a_small_supply_trichotomy`, `main_thm_1_6a_small_supply_concentration_iff`, `main_thm_1_6a_large_supply_trichotomy`, `main_thm_1_6a_large_supply_concentration_iff` |
+| Theorem 1.6(b), cutoff $A = 17$ | For $\chi$: `main_thm_1_6b_below_17`, `main_thm_1_6b_two_point_at_two`, `main_thm_1_6b_at_17`, `main_thm_1_6b_above_17`, `main_thm_1_6b_density_one`<br>For the scale $\sigma_n$: `main_thm_1_6b_width_below_17`, `main_thm_1_6b_width_at_17`, `main_thm_1_6b_width_above_17` |
+| Theorem 1.7, normal law and cutoff $A' = 52$ | (a) `main_thm_1_7a_gaussian_law`, `main_thm_1_7a_width_bounds`, `main_thm_1_7a_every_n`<br>(b) `main_thm_1_7b_limit_laws`, `main_thm_1_7b_width_at_52`, `main_thm_1_7b_width_above_52`, `main_thm_1_7b_cutoff_52`<br>(c) `main_thm_1_7c_anticonc_gnp`, `main_thm_1_7c_anticonc_gnm` |
+| Theorem 1.8, equitable colourings up to $C/\ln n$ | `main_thm_1_8_equitable_common_center`, `main_thm_1_8_equitable_gnm` |
+| Theorem 1.9, comparison with a matching sum | `main_thm_1_9_comparison` |
+| Theorem 1.10, width at every $n$ | Lower bound: `main_thm_1_10_width_lower`<br>Upper bound: `main_thm_1_10_width_upper` |
+| Theorem 1.11, normal limits | (a) `main_thm_1_11a_interior`, `main_thm_1_11a_realized`<br>(b) `main_thm_1_11b_every_n`, `main_thm_1_11b_below_two`<br>(c) `main_thm_1_11c_bounded`, `main_thm_1_11c_realized` |
+| Theorem 1.12, crowding | (a) `main_thm_1_12a_collapse`<br>(b) `main_thm_1_12b_crowding`<br>With 1.11(b), the change at the constant $2$: `main_thm_1_12_threshold_two` |
+| Theorems 1.10 to 1.12 with one centre $z_n$ | `main_thm_1_10_to_1_12_common_centre` |
+
+The two `realized` theorems show that the phase hypotheses of Theorem 1.11(a) and (c) are met by actual sequences, so those statements are not empty.
+
+## Scope
+
+Not formalized:
+
+- Theorem 1.6(a) when the expected number $\mu$ of independent sets of the largest relevant size satisfies $\sqrt{n}/(\ln n)^4 < \mu \le n/(\ln n)^{50}$.
+- Theorem 1.6(c).
+- Two clauses of Theorem 1.7: that both extreme exponents in (a) are attained, and that the normal law in (b) holds on a set of $n$ of density one.
+- Corollaries 1.13 and 1.14.
+
+Theorem 1.5 is formalized for two explicit ranges of the number of colours $k$: from $K+1$ to $(1 + \frac{1}{1000\ln n})K$, and from $K+1$ to $c_n K$ when $p\ln n \to 0$. In $G(n,p)$ the threshold $K$ is taken at slightly different edge counts at the two ends. The field `fidelity` in [`formalization.yaml`](formalization.yaml) lists the known differences between the Lean statements and the paper.
+
+## What you trust
+
+- **The Lean kernel, the three standard axioms and Mathlib.** `leanchecker` replays this library, not Mathlib, whose compiled files come from its official cache.
+- **The definitions in `PalomarChallenge.lean`.** The chromatic number is Mathlib's. The random graph laws, the equitable chromatic number, the normal distribution function, and the thresholds and scales are defined in that file.
+- **The two programs in `tools/`,** which are short enough to read. They are our own. The [Palomar registry](https://palomar-registry.org) runs its own independent checks.
+
+You do not need to trust the names, the comments, this README or the authorship of the code. The Lean code was written by AI systems under the author's direction. The [main README](../README.md#provenance--ai-disclosure) gives the details.
+
+## Module architecture
+
+| Part | Modules in `ChiGnpE2E/` | Content |
+| :--- | :--- | :--- |
+| Foundations | `GraphProb`, `ColoringBridge`, `Asymptotics` | The laws of $G(n,p)$ and $G(n,m)$, basic probability inequalities, the link to `SimpleGraph.chromaticNumber` |
+| Local limit theorem and breakdown | `TiltedLocalCLT`, `Theorem13*`, `FejerEquidistribution` | Fourier inversion for class sizes, Theorem 1.3, natural densities |
+| Second moment, sparse range | `Engine1*` | Row-by-row Fourier argument from $n^{-2/3}(\ln n)^2$ upwards |
+| Second moment, dense range | `OverlapLandscape`, `TameMassAndEngine2`, `Engine2Asymptotics`, `RegionII*` | Permutation argument up to $(2-\varepsilon)/\ln n$ |
+| Theorems 1.1 and 1.4 | `MainTheorem11`, `GenericSecondMoment`, `Theorem11*`, `Theorem14*` | The two ranges combined |
+| Corollary 1.2 | `ZeroGap*` | All densities up to $n^{-0.55}$ |
+| Theorem 1.5 | `Theorem15*` | Laws of large numbers, log-normal limit, planted models |
+| Theorem 1.6 | `CriticalWindow17`, `V3Window17*`, `V3WindowTestsDischarge`, `V3LargeSupply*`, `V3LaplaceCLT`, and the remaining `V3*` modules | The window at $2/\ln n$, the criterion in terms of $\sigma_n$, saddle-point estimates, Janson's inequality |
+| Theorem 1.7 | `V3TwoLayer*`, `V3GaussianZkRk`, `V3Window52`, `Window52Analytic`, `ZeroSecondMomentAntiConc*` | The normal law above $4/\ln n$ and the window at $A' = 52$ |
+| Theorem 1.8 | `EquitablePersistence` | Equitable colourings up to $C/\ln n$ |
+| Theorems 1.9 to 1.12 | `V3Corr*` | The matching sum, the centre $z_n$, width, normal limits, crowding, transfer to $G(n,m)$ |
+| Assembly | `V3MainAndAudit`, `V4MainAndAudit` | Final forms of the main theorems |
+| Audit | `Audit` | `#print axioms` for every public theorem |
+
+Names containing `V3` or `1_9_ii` come from the numbering of an earlier version. In particular, `1_9_ii` refers to Theorem 1.7(c).
+
+| File at the top level | Role |
+| :--- | :--- |
+| `verify_all.sh` | The one-command verification |
+| `PalomarChallenge.lean` | Definitions and main statements, Mathlib only, no proofs |
+| `PalomarSolution.lean` | The same statements, proved by reference to the library |
+| `ChiGnpE2E.lean`, `Audit.lean` | Roots of the library and of the axiom audit |
+| `comparator_chi_gnp_e2e.json` | The list of main theorems and permitted axioms |
+| `tools/` | The axiom sweep and the statement comparator |
+| `formalization.yaml` | Machine-readable metadata and the exact scope |
+
+To print the axiom report by hand, run `lake env lean ChiGnpE2E/Audit.lean`. The root `Audit.lean` only imports that file and prints nothing itself.

@@ -1,0 +1,23 @@
+# Lean
+.lake/
+*.olean
+*.ilean
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# System
+.DS_Store

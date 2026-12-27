@@ -1,0 +1,880 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "ChiGnpE2E: Concentration and Gaussian Fluctuations of the Chromatic Number of Random Graphs G(n, p) and G(n, m)"
+  description: >-
+    Lean 4.37.0 formalization over Mathlib's SimpleGraph (Fin n) and SimpleGraph.chromaticNumber of
+    large parts of the paper "Sharp Concentration and Gaussian Fluctuations of the Chromatic Number
+    of Random Graphs". Proved: Theorem 1.1, Corollary 1.2, Theorem 1.3, Theorem 1.4, Theorem 1.5
+    (within two explicit windows for the number of colors and with the observables listed under
+    fidelity), Theorem 1.6(b) in full, Theorem 1.6(a) for supply mu <= sqrt(n)/(ln n)^4 and for mu >
+    n/(ln n)^50, Theorem 1.7(a)-(c) except for one attainment clause and one natural-density clause,
+    Theorem 1.8, and Theorems 1.9-1.12. Not proved: Theorem 1.6(a) in the middle band sqrt(n)/(ln
+    n)^4 < mu <= n/(ln n)^50, Theorem 1.6(c), and Corollaries 1.13-1.14. The package (snapshot v4.0)
+    has 216 Lean files with 270,621 lines: 207 proof modules (259,196 lines; 3,525 public theorem
+    and lemma declarations), the axiom audit (5 files), the library root, the root audit, and
+    PalomarSolution.lean (215 files, 269,623 lines together), and the Mathlib-only specification
+    PalomarChallenge.lean (998 lines, 107 explicit definitions, 78 intentional theorem stubs). All
+    78 stubs are discharged by term-mode wrappers in PalomarSolution.lean.
+  authors:
+    - James Kurz
+  responsible_maintainers:
+    - James Kurz
+  license: MIT
+
+classification:
+  arxiv:
+    - math.CO
+    - math.PR
+  msc2020:
+    - 05C15
+    - 05C80
+    - 60C05
+
+sources:
+  - title: "Sharp Concentration and Gaussian Fluctuations of the Chromatic Number of Random Graphs"
+    authors:
+      - James Kurz
+    id: "10.5281/zenodo.25644192"
+    type: paper
+    location: "Version 4.0, preprint (December 2026), Theorems 1.1-1.12 and Corollary 1.2; the exact scope is stated under status, fidelity and alignment in this file. The DOI covers all versions."
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Preprint by James Kurz (ORCID 0009-0005-1784-7675, independent researcher). Theorem numbers in
+      this file are those of version 4.0. Theorem 1.6 is formalized in part, Theorems 1.5 and 1.7
+      with the qualifications listed under fidelity. Corollaries 1.13-1.14 are not formalized. The package
+      is published at https://github.com/jameskurz-personal/chromatic-number-random-graphs (folder lean/).
+  - title: "The concentration of the chromatic number of random graphs"
+    authors:
+      - Noga Alon
+      - Michael Krivelevich
+    id: "10.1007/BF01215914"
+    type: paper
+    location: "Combinatorica 17 (1997), no. 3, 303--313"
+    relationship: background
+    note: "Foundational two-point concentration of chi(G(n, p)) for p <= n^{-1/2 - epsilon}."
+  - title: "The two possible values of the chromatic number of a random graph"
+    authors:
+      - Dimitris Achlioptas
+      - Assaf Naor
+    id: "10.4007/annals.2005.162.1335"
+    type: paper
+    location: "Ann. of Math. (2) 162 (2005), no. 3, 1335--1351"
+    relationship: background
+    note: "Explicit two-point concentration in the sparse regime d = O(1)."
+  - title: "The chromatic number of a random graph with o(n^{3/2}) edges"
+    authors:
+      - Amin Coja-Oghlan
+      - Mikhail Isaev
+      - Mihyun Kang
+      - Dmitrii Zakharov
+    id: "arXiv:2610.33678"
+    type: paper
+    location: "Preprint (2026), arXiv:2610.33678"
+    relationship: background
+    note: "Explicit two-point concentration for n << m << n^{3/2}."
+  - title: "Algorithmic barriers from phase transitions"
+    authors:
+      - Dimitris Achlioptas
+      - Amin Coja-Oghlan
+    id: "10.1109/FOCS.2008.11"
+    type: paper
+    location: "Proc. 49th IEEE FOCS (2008), 793--802"
+    relationship: background
+    note: "Quiet planting contiguity framework."
+  - title: "How does the chromatic number of a random graph vary?"
+    authors:
+      - Annika Heckel
+      - Oliver Riordan
+    id: "10.1112/jlms.12794"
+    type: paper
+    location: "J. Lond. Math. Soc. (2) 108 (2023), no. 5, 1769--1815"
+    relationship: background
+    note: "Dense non-concentration of chi(G(n, 1/2)) contrasted with sparse/intermediate concentration."
+  - title: "Colouring random graphs: Tame colourings"
+    authors:
+      - Annika Heckel
+      - Konstantinos Panagiotou
+    id: "arXiv:2306.07253"
+    type: paper
+    location: "Preprint (2023), arXiv:2306.07253"
+    relationship: background
+    note: "Tame-colouring second-moment framework in the dense regime."
+
+status:
+  scope: >-
+    Partial formalization of version 4.0 of the paper, stated on Mathlib's SimpleGraph (Fin n) and
+    SimpleGraph.chromaticNumber with project-defined equitableChromaticNumber, stdNormalCDF, finite
+    graph laws, thresholds, widths, and matching sum. The 78 main results are the 65 of snapshot
+    v3.1, unchanged, which split as 5 / 1 / 14 / 7 / 15 / 12 / 9 / 2 across Theorem 1.1, Corollary
+    1.2, and Theorems 1.3-1.8 (two auxiliary statements on phases are counted with Theorem 1.3), and
+    13 new ones for Theorems 1.9-1.12, which split as 1 / 2 / 6 / 2 plus two that combine several of
+    these theorems. Theorems 1.1, 1.3, 1.4, 1.8, 1.9-1.12 and Corollary 1.2 are proved. Theorem 1.5
+    is proved within two explicit windows for the number of colors. Theorem 1.6(b) is proved in full
+    in both models, including natural density one. Theorem 1.6(a) is proved for mu <= sqrt(n)/(ln
+    n)^4 and for mu > n/(ln n)^50. Theorem 1.7(a)-(b) is proved except that attainment of both width
+    exponents in (a) and the Gaussian law on a set of natural density one in (b) are open; 1.7(c) is
+    proved in a stronger form. Theorem 1.9 is proved for G(n, p), as in the paper; Theorems
+    1.10-1.12 are proved in both models with one common center. Open in Lean: Theorem 1.6(a) for
+    sqrt(n)/(ln n)^4 < mu <= n/(ln n)^50, Theorem 1.6(c), and Corollaries 1.13-1.14. The proof
+    development (215 files, 269,623 lines) contains no sorry, no native_decide, and no custom
+    axioms. The 78 intentional stubs are all in the specification PalomarChallenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: PalomarChiGnpE2E.main_thm_1_1a_common_center
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_1_gnm
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_1b_gnm_ae_one_point
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_1c_gnp_ae_one_point_poly
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_1c_gnp_ae_one_point_log
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_3_part1_gnp
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_3_part1_gnm
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_3_part2_gnp
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_3_part2_gnm
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_3_part3_below
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_3_part3_above
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_3_part4_gt_four_gnp
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_3_part4_density_gnp
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_4a_equitable_common_center
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_4a_equitable_gnm
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_4b_equitable_gnm_ae_one_point
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_4b_equitable_gnp_ae_one_point_poly
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_4b_equitable_gnp_ae_one_point_log
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_4c_separation_gnp_gnm
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_5_1_lln_uniform_gnm
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_5_1_cond_lln_gnp
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_5_1_lognormal_clt_and_uncond_failure_gnp
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_5_2_quiet_planting_all_and_joint_gnm
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_5_2_quiet_planting_equitable_gnm
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_5_2_unif_planting_failure_gnm
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_5_2_gnp_naive_vs_matched_planting
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_cor_1_2_zero_gap
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_3_part3_full
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_3_part4_ratio_and_gt_four_gnp
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_3_part4_explicit_exact_density_gnp
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_3_part4_exact_density_gnp
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.fejer_equidistribution_asymp_antitone
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.alpha0Seq_fract_exact_density
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_4b_equitable_gnp_ae_one_point_log_sharp
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_5_1_cond_lln_gnp_complete
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_5_1_lognormal_clt_and_uncond_failure_all_bal_gnp
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_5_1_lln_uniform_gnm_extended
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_5_1_cond_lln_gnp_extended
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_5_1_lognormal_clt_and_uncond_failure_gnp_extended
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_5_2_quiet_planting_all_and_joint_gnm_extended
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_5_2_quiet_planting_equitable_gnm_extended
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_5_2_gnp_naive_vs_matched_planting_extended
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_6a_large_supply_trichotomy
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_6a_large_supply_concentration_iff
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_6a_small_supply_trichotomy
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_6a_small_supply_concentration_iff
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_6b_below_17
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_6b_two_point_at_two
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_6b_at_17
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_6b_above_17
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_6b_density_one
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_6b_width_below_17
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_6b_width_at_17
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_6b_width_above_17
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_7a_gaussian_law
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_7a_width_bounds
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_7a_every_n
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_7b_limit_laws
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_7b_width_at_52
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_7b_width_above_52
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_7b_cutoff_52
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_7c_anticonc_gnp
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_7c_anticonc_gnm
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_8_equitable_common_center
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_8_equitable_gnm
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_9_comparison
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_10_width_lower
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_10_width_upper
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_11a_interior
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_11b_every_n
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_11b_below_two
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_11c_bounded
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_12a_collapse
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_12b_crowding
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_12_threshold_two
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_10_to_1_12_common_centre
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_11a_realized
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_11c_realized
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+
+fidelity:
+  divergences: >-
+    (1) Theorem 1.5, windows. Near the threshold, k runs from K(n, M) + 1 to
+    K(n, M) + K(n, M)/(1000 ln n) in G(n, M), and from K(n, M_+) + 1 to
+    K(n, M_-) + K(n, M_-)/(1000 ln n) in G(n, p), with outward-rounded M_- (floor) and M_+
+    (ceiling). For p ln n -> 0 the extended upper end is c_n K(n, M), respectively c_n K(n, M_-),
+    with c_n = o(min((p ln n)^(-1/2), ln n)). The same holds with K_eq. The G(n, p) windows need not
+    contain the common test K + 1 admitted by the paper, and the extended window is empty for some
+    c_n, for instance c_n = 1.
+    (2) Theorem 1.5, observables. The fixed-edge law of large numbers covers Z_tame, Z_surj, Z_all,
+    Y_all, Z_eq in both windows. In G(n, p) the near-threshold conditional law, log-normal limit, and
+    failure of the unconditional law cover all five (scale F_bal). In the extended window the
+    conditional law covers Z_surj, Z_all, Y_all, Z_eq, and the log-normal limit and unconditional
+    failure are stated for Z_all only, with the integer number of monochromatic pairs of an equitable
+    coloring. The asymptotics and divergence of the scale are stated with that integer count.
+    Uniform-prior failure is the fixed-edge statement at K(n, m) + 1.
+    (3) Theorem 1.5, tame class. The factor is 2 + eps/4 near the threshold (the paper uses
+    min(eps/4, 1/4); the case eps > 1 follows from eps = 1) and is fixed at 9/4 in the extended window.
+    (4) Theorem 1.7(a). The constants in the width bounds are existential after the sequence p in the
+    packaged type; the proof uses absolute constants. In G(n, m) only sigma_tot -> infinity is
+    assumed, which is weaker than in the paper.
+    (5) Theorem 1.7(b) at A' = 52. main_thm_1_7b_cutoff_52 bounds intervals of each fixed length. The
+    statement for arbitrary finite sets of bounded size follows from main_thm_1_7b_limit_laws and
+    main_thm_1_7b_width_at_52 together and is not exported separately.
+    (6) Theorem 1.7(c) is stated with q_p = -ln(1 - p) in place of p in the exponent and without the
+    assumption that the exponent is positive, which is stronger than the paper.
+    (7) Theorem 1.9. The band constant is any fixed K_0 > 0 (the paper takes a sufficiently large
+    constant), and the event inclusions and the two inequalities are stated with an error eps for
+    all n >= N(c, K_0, eps). As in the paper this theorem is for G(n, p) only.
+    (8) Theorems 1.10-1.12, definitions. The matching sum is defined for real z by a Gamma function
+    and an infimum over tilts, with nonempty classes, as in the paper. The center z_n is the unique
+    zero of z -> E_p[F_z] in the band |n/z - s_0| <= 3000 ln ln n / ln n; the constant 3000 is
+    explicit. Uniqueness is stated for p >= c/ln ln n and large n. Below that range the packaged
+    statements assert existence of z_n only.
+    (9) Theorems 1.10-1.11, hypotheses. The density range is required for all large n, not for all
+    n, which is weaker than in the paper. Subsequences are maps phi with phi(j) -> infinity. The
+    fixed-edge model has floor(p N) edges.
+    (10) Theorem 1.12(a). The size u may change between alpha_+ and alpha_+ - 1 along the
+    subsequence, and the range A' > 52 is not assumed separately, because p >= c/ln ln n implies it
+    for large n. The mean of the matching sum is taken in G(n, p) in both models, as in the paper.
+    Theorem 1.12(b) states the failure of the normal law at the point 1, along the same sequence as
+    the collapse.
+    (11) The relation sigma-hat = (1 + o(1)) sigma_tot for p -> 0, a remark before Theorem 1.11 in
+    the paper, is not a packaged statement.
+
+alignment:
+  - informal_claim: "Theorem 1.1(a) (explicit two-point concentration in G(n, p) and G(n, m) for n^{-2/3}(ln n)^2 <= p(n) <= (2 - eps)/ln n)"
+    declaration: PalomarChiGnpE2E.main_thm_1_1a_common_center
+    module: PalomarSolution
+    specification: PalomarChallenge
+    status: proved
+    note: "Common threshold K(n, ceil(max(0, pN - r)), 1/omega) in both models; main_thm_1_1_gnm treats arbitrary admissible m(n)."
+  - informal_claim: "Theorem 1.1(b) (almost-everywhere one-point concentration in G(n, m))"
+    declaration: PalomarChiGnpE2E.main_thm_1_1b_gnm_ae_one_point
+    module: PalomarSolution
+    specification: PalomarChallenge
+    status: proved
+    note: "Uniform probability bound outside badSetGnm, with global (1 + delta)/ln n and local (1 + delta)/ln K density bounds, for omega_0(n) n^{-2/3} (ln n)^3 -> 0."
+  - informal_claim: "Theorem 1.1(c) (almost-everywhere one-point concentration in G(n, p) with exceptional proportion O(1/ln N_0))"
+    declaration: PalomarChiGnpE2E.main_thm_1_1c_gnp_ae_one_point_poly
+    module: PalomarSolution
+    specification: PalomarChallenge
+    status: proved
+    note: "p(n) = n^{-beta} with 0 < beta < 2/3; main_thm_1_1c_gnp_ae_one_point_log treats p(n) = c/(ln n)^alpha with alpha > 1, or alpha = 1 and 0 < c < 2."
+  - informal_claim: "Corollary 1.2 (two-point concentration for every sequence 0 <= p(n) <= (2 - eps)/ln n)"
+    declaration: PalomarChiGnpE2E.main_cor_1_2_zero_gap
+    module: PalomarSolution
+    specification: PalomarChallenge
+    status: proved
+    note: "Arbitrary sequences in both models, including sequences oscillating between the ranges. Combines, pointwise in n, a formal proof for p <= n^{-0.55} with Theorem 1.1(a). No result from the literature is assumed."
+  - informal_claim: "Theorem 1.3(1)-(2) (separation from K_all and second-moment failure above 2/ln n)"
+    declaration: PalomarChiGnpE2E.main_thm_1_3_part1_gnp
+    module: PalomarSolution
+    specification: PalomarChallenge
+    status: proved
+    note: "main_thm_1_3_part1_{gnp,gnm} and main_thm_1_3_part2_{gnp,gnm}."
+  - informal_claim: "Theorem 1.3(3) (sharp change of the largest class sizes at c = 2)"
+    declaration: PalomarChiGnpE2E.main_thm_1_3_part3_full
+    module: PalomarSolution
+    specification: PalomarChallenge
+    status: proved
+    note: "Two-sided exponents and limits on both sides of c = 2; main_thm_1_3_part3_{below,above} are the earlier one-sided forms."
+  - informal_claim: "Theorem 1.3(4) (variance blowup in G(n, p) for c > 4 and on a set of positive density for 2 < c <= 4)"
+    declaration: PalomarChiGnpE2E.main_thm_1_3_part4_explicit_exact_density_gnp
+    module: PalomarSolution
+    specification: PalomarChallenge
+    status: proved
+    note: "Exact natural density 2 - 4/c - delta on an explicit set of phases; also main_thm_1_3_part4_{ratio_and_gt_four,exact_density,gt_four,density}_gnp. fejer_equidistribution_asymp_antitone and alpha0Seq_fract_exact_density are auxiliary equidistribution statements."
+  - informal_claim: "Theorem 1.4(a) (two-point concentration of the equitable chromatic number)"
+    declaration: PalomarChiGnpE2E.main_thm_1_4a_equitable_common_center
+    module: PalomarSolution
+    specification: PalomarChallenge
+    status: proved
+    note: "Paired with main_thm_1_4a_equitable_gnm for arbitrary admissible m(n)."
+  - informal_claim: "Theorem 1.4(b) (almost-everywhere one-point concentration of the equitable chromatic number)"
+    declaration: PalomarChiGnpE2E.main_thm_1_4b_equitable_gnp_ae_one_point_log_sharp
+    module: PalomarSolution
+    specification: PalomarChallenge
+    status: proved
+    note: "Exceptional proportion O(1/ln N_0) for p = c/(ln n)^alpha in both logarithmic regimes; also main_thm_1_4b_equitable_{gnm_ae_one_point,gnp_ae_one_point_poly,gnp_ae_one_point_log}."
+  - informal_claim: "Theorem 1.4(c) (three-point concentration of chi_eq - chi)"
+    declaration: PalomarChiGnpE2E.main_thm_1_4c_separation_gnp_gnm
+    module: PalomarSolution
+    specification: PalomarChallenge
+    status: proved
+    note: "Both models."
+  - informal_claim: "Theorem 1.5(1) (laws of large numbers, log-normal limit, failure of the unconditional law)"
+    declaration: PalomarChiGnpE2E.main_thm_1_5_1_lln_uniform_gnm
+    module: PalomarSolution
+    specification: PalomarChallenge
+    status: adapts
+    note: "Near the threshold: main_thm_1_5_1_{lln_uniform_gnm,cond_lln_gnp,cond_lln_gnp_complete,lognormal_clt_and_uncond_failure_gnp,lognormal_clt_and_uncond_failure_all_bal_gnp}, all five observables. Extended window: main_thm_1_5_1_{lln_uniform_gnm,cond_lln_gnp,lognormal_clt_and_uncond_failure_gnp}_extended, with the observables listed in fidelity (2)."
+  - informal_claim: "Theorem 1.5(2) (quiet planting and detection)"
+    declaration: PalomarChiGnpE2E.main_thm_1_5_2_quiet_planting_all_and_joint_gnm
+    module: PalomarSolution
+    specification: PalomarChallenge
+    status: adapts
+    note: "main_thm_1_5_2_{quiet_planting_all_and_joint_gnm,quiet_planting_equitable_gnm,gnp_naive_vs_matched_planting}, each also in an _extended form, and main_thm_1_5_2_unif_planting_failure_gnm. The converses hold for 2 <= k' <= K - 1, respectively K_eq - 1. Windows and tame class as in fidelity (1) and (3)."
+  - informal_claim: "Theorem 1.6(a) for mu <= sqrt(n)/(ln n)^4 (criterion and three limit laws)"
+    declaration: PalomarChiGnpE2E.main_thm_1_6a_small_supply_trichotomy
+    module: PalomarSolution
+    specification: PalomarChallenge
+    status: proved
+    note: "Paired with main_thm_1_6a_small_supply_concentration_iff. Same deterministic centers in both models."
+  - informal_claim: "Theorem 1.6(a) for mu > n/(ln n)^50 (criterion and three limit laws)"
+    declaration: PalomarChiGnpE2E.main_thm_1_6a_large_supply_trichotomy
+    module: PalomarSolution
+    specification: PalomarChallenge
+    status: proved
+    note: "Paired with main_thm_1_6a_large_supply_concentration_iff. Same deterministic centers in both models."
+  - informal_claim: "Theorem 1.6(a) in the middle band sqrt(n)/(ln n)^4 < mu <= n/(ln n)^50"
+    declaration: ""
+    module: ""
+    status: not-formalized
+    note: "No statement about the law of chi in this band for general p."
+  - informal_claim: "Theorem 1.6(b) (the critical window at 2/ln n, exact cutoff A = 17)"
+    declaration: PalomarChiGnpE2E.main_thm_1_6b_at_17
+    module: PalomarSolution
+    specification: PalomarChallenge
+    status: proved
+    note: "Complete in both models: main_thm_1_6b_{below_17,two_point_at_two,at_17,above_17,density_one} for chi and main_thm_1_6b_width_{below_17,at_17,above_17} for sigma_n."
+  - informal_claim: "Theorem 1.6(c) (coexistence for fixed 2 < c <= 4)"
+    declaration: ""
+    module: ""
+    status: not-formalized
+    note: "Open in Lean."
+  - informal_claim: "Theorem 1.7(a) (Gaussian law above 4/ln n)"
+    declaration: PalomarChiGnpE2E.main_thm_1_7a_gaussian_law
+    module: PalomarSolution
+    specification: PalomarChallenge
+    status: adapts
+    note: "With main_thm_1_7a_width_bounds and main_thm_1_7a_every_n. Not formalized: attainment of both width exponents along infinitely many n. See fidelity (4)."
+  - informal_claim: "Theorem 1.7(b) (the critical window at 4/ln n, exact cutoff A' = 52)"
+    declaration: PalomarChiGnpE2E.main_thm_1_7b_limit_laws
+    module: PalomarSolution
+    specification: PalomarChallenge
+    status: adapts
+    note: "With main_thm_1_7b_{width_at_52,width_above_52,cutoff_52}. Not formalized: the Gaussian law along a set of natural density one. See fidelity (5)."
+  - informal_claim: "Theorem 1.7(c) (anti-concentration on [(4 + eps)/ln n, 1/2] without a second moment)"
+    declaration: PalomarChiGnpE2E.main_thm_1_7c_anticonc_gnp
+    module: PalomarSolution
+    specification: PalomarChallenge
+    status: proved
+    note: "Paired with main_thm_1_7c_anticonc_gnm. Slightly stronger than the paper, see fidelity (6)."
+  - informal_claim: "Theorem 1.8 (two-point concentration of the equitable chromatic number for p <= C/ln n)"
+    declaration: PalomarChiGnpE2E.main_thm_1_8_equitable_common_center
+    module: PalomarSolution
+    specification: PalomarChallenge
+    status: proved
+    note: "Every fixed C > 0, both models; main_thm_1_8_equitable_gnm treats arbitrary admissible m(n)."
+  - informal_claim: "Theorem 1.9 (comparison of chi with a matching sum, c/ln ln n <= p <= 1 - e^{-1/6})"
+    declaration: PalomarChiGnpE2E.main_thm_1_9_comparison
+    module: PalomarSolution
+    specification: PalomarChallenge
+    status: proved
+    note: "Both exceptional events and both inequalities (9). See fidelity (7)."
+  - informal_claim: "Theorem 1.10, lower bound (11) (width at every n)"
+    declaration: PalomarChiGnpE2E.main_thm_1_10_width_lower
+    module: PalomarSolution
+    specification: PalomarChallenge
+    status: proved
+    note: "Both models, uniform in y, with the exact exponent varpi_n of (10)."
+  - informal_claim: "Theorem 1.10, upper bound (12) (width at every n for p -> 0)"
+    declaration: PalomarChiGnpE2E.main_thm_1_10_width_upper
+    module: PalomarSolution
+    specification: PalomarChallenge
+    status: proved
+    note: "Both models with the same z_n."
+  - informal_claim: "Theorem 1.11(a) (normal limit at interior phases, p -> 0)"
+    declaration: PalomarChiGnpE2E.main_thm_1_11a_interior
+    module: PalomarSolution
+    specification: PalomarChallenge
+    status: proved
+    note: "One z_n for all subsequences and both models. main_thm_1_11a_realized shows for p = c_0/ln ln n, c_0 >= 1, that every phase in (0, 1) occurs along an infinite sequence."
+  - informal_claim: "Theorem 1.11(b) (normal limit for every n under condition (14))"
+    declaration: PalomarChiGnpE2E.main_thm_1_11b_every_n
+    module: PalomarSolution
+    specification: PalomarChallenge
+    status: proved
+    note: "main_thm_1_11b_below_two is the case p <= c_0/ln ln n with c_0 < 2."
+  - informal_claim: "Theorem 1.11(c) (normal limit for bounded H, in particular constant density, with the discrete scale sigma-hat)"
+    declaration: PalomarChiGnpE2E.main_thm_1_11c_bounded
+    module: PalomarSolution
+    specification: PalomarChallenge
+    status: proved
+    note: "main_thm_1_11c_realized shows for every constant density up to 1 - e^{-1/6} that every phase in (0.002, 1) occurs along an infinite sequence."
+  - informal_claim: "Theorem 1.12(a) (collapse in the crowding window (15))"
+    declaration: PalomarChiGnpE2E.main_thm_1_12a_collapse
+    module: PalomarSolution
+    specification: PalomarChallenge
+    status: proved
+    note: "Matching sum and chromatic number, both models. See fidelity (10)."
+  - informal_claim: "Theorem 1.12(b) (the window (15) is hit infinitely often for p = c_0/ln ln n, c_0 >= 2)"
+    declaration: PalomarChiGnpE2E.main_thm_1_12b_crowding
+    module: PalomarSolution
+    specification: PalomarChallenge
+    status: proved
+    note: "With u = alpha_+, the collapse, and failure of the normal law along the same sequence in both models."
+  - informal_claim: "Theorems 1.11(b) and 1.12(b) together (the change at the constant 2 on p = c_0/ln ln n)"
+    declaration: PalomarChiGnpE2E.main_thm_1_12_threshold_two
+    module: PalomarSolution
+    specification: PalomarChallenge
+    status: proved
+    note: "The normal limit through all integers holds if and only if c_0 < 2, separately in each model."
+  - informal_claim: "Theorems 1.10-1.12 with one common center z_n"
+    declaration: PalomarChiGnpE2E.main_thm_1_10_to_1_12_common_centre
+    module: PalomarSolution
+    specification: PalomarChallenge
+    status: proved
+    note: "One sequence z_n for the upper bound (12), all normal limits, and the collapse, in both models."
+  - informal_claim: "Corollaries 1.13-1.14"
+    declaration: ""
+    module: ""
+    status: not-formalized
+    note: "Proved in the paper by conventional argument only. Library names containing 1_9_ii follow an older numbering and refer to Theorem 1.7(c)."
+
+automation:
+  methods:
+    - method: agent
+      models:
+        - Anthropic Claude
+        - Google Gemini
+        - OpenAI Codex
+      tool_setup: >-
+        Human-directed proof architecture, Lean 4 formalization, refactoring,
+        and independent adversarial auditing orchestrated by James Kurz across
+        coding and reasoning agents with Lean 4.37.0 kernel verification.
+      notes: >-
+        James Kurz directed the research program, selected theorem statements
+        and verification boundaries, reviewed all definitions and flagship
+        declarations, and takes full responsibility for the formalization and
+        companion manuscript.
+
+review:
+  status: self-assessed
+  notes: >-
+    Mechanical checks on one build machine, Lean 4.37.0. `lake build --wfail` (default targets,
+    project build products deleted first) exits 0 with 18,873 jobs. The generated axiom audit was
+    then split into parts of at most 3,000 lines; the build of the final tree exits 0 with 18,881
+    jobs, and no proof module changed in between. The default targets import all 207 proof modules.
+    The specification PalomarChallenge is built separately (5,907 jobs) and gives exactly 78 sorry
+    warnings, one per intentional stub. The files ChiGnpE2E/AuditPart1-4.lean print the type and the
+    axioms of 4,296 theorems: all 3,525 public theorems written in the proof modules, 693 proof
+    fields of structures and generated lemmas, and all 78 wrappers; all use at most propext,
+    Classical.choice, Quot.sound. 19 generated equation lemmas of `match` expressions are left to
+    the sweep. The sweep of all 17,923 project constants in 215 modules, including private ones,
+    finds only the same three axioms. A project-written kernel-level comparator matches 78 theorem
+    types, 107 definitions, and 6 auxiliary proofs (191 local constants per side) with 0 mismatches;
+    in the negative control 4 altered lines gave exactly 4 mismatches. This is not the official
+    Palomar preflight. leanchecker replay passes for all 215 modules; the library root, which
+    selects every module below it, was replayed in a separate run with a memory cap.
+    Statement fidelity: a separate static review by Astra 6.3 (OpenAI), without running Lean,
+    compared the 39 theorems added in snapshot v3.1 with the paper: 29 clean, 10 with minor
+    qualifications, 0 vacuous or mismatched. Interim static reviews by the same reviewer covered the
+    library modules behind Theorems 1.9-1.12 and accepted Theorem 1.9; their requests on the center
+    z_n, the fixed-edge model, and Theorem 1.11(c) are addressed in this snapshot. The 13 new
+    packaged statements in their final form have not been reviewed independently yet. The additions
+    to PalomarChallenge.lean were generated from the library statements, so comparator agreement
+    alone does not establish fidelity to the paper. The snapshot label v4.0 is separate from the
+    Lake package version (0.2.0) and from the schema version of this file (v0.4). Not externally
+    peer-reviewed.
