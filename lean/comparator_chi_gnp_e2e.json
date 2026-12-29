@@ -80,7 +80,15 @@
     "PalomarChiGnpE2E.main_thm_1_12_threshold_two",
     "PalomarChiGnpE2E.main_thm_1_10_to_1_12_common_centre",
     "PalomarChiGnpE2E.main_thm_1_11a_realized",
-    "PalomarChiGnpE2E.main_thm_1_11c_realized"
+    "PalomarChiGnpE2E.main_thm_1_11c_realized",
+    "PalomarChiGnpE2E.main_thm_1_6a_full_trichotomy",
+    "PalomarChiGnpE2E.main_thm_1_6a_full_concentration_iff",
+    "PalomarChiGnpE2E.main_thm_1_6c_coexistence",
+    "PalomarChiGnpE2E.main_thm_1_7a_exponents_log",
+    "PalomarChiGnpE2E.main_thm_1_7a_exponents_rpow",
+    "PalomarChiGnpE2E.main_thm_1_7b_density_one",
+    "PalomarChiGnpE2E.main_cor_1_13_all_sequences_up_to_4",
+    "PalomarChiGnpE2E.main_cor_1_14_ordinary_vs_equitable"
   ],
   "permitted_axioms": [
     "propext",

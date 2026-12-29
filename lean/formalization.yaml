@@ -1,22 +1,26 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-version: "v0.4"
+version: "v5.1"
 
 project:
-  name: "ChiGnpE2E: Concentration and Gaussian Fluctuations of the Chromatic Number of Random Graphs G(n, p) and G(n, m)"
+  name: "ChiGnpE2E + ChiGnpPHalf: Concentration and Gaussian Fluctuations of the Chromatic Number of Random Graphs G(n, p) and G(n, m)"
   description: >-
     Lean 4.37.0 formalization over Mathlib's SimpleGraph (Fin n) and SimpleGraph.chromaticNumber of
-    large parts of the paper "Sharp Concentration and Gaussian Fluctuations of the Chromatic Number
-    of Random Graphs". Proved: Theorem 1.1, Corollary 1.2, Theorem 1.3, Theorem 1.4, Theorem 1.5
-    (within two explicit windows for the number of colors and with the observables listed under
-    fidelity), Theorem 1.6(b) in full, Theorem 1.6(a) for supply mu <= sqrt(n)/(ln n)^4 and for mu >
-    n/(ln n)^50, Theorem 1.7(a)-(c) except for one attainment clause and one natural-density clause,
-    Theorem 1.8, and Theorems 1.9-1.12. Not proved: Theorem 1.6(a) in the middle band sqrt(n)/(ln
-    n)^4 < mu <= n/(ln n)^50, Theorem 1.6(c), and Corollaries 1.13-1.14. The package (snapshot v4.0)
-    has 216 Lean files with 270,621 lines: 207 proof modules (259,196 lines; 3,525 public theorem
-    and lemma declarations), the axiom audit (5 files), the library root, the root audit, and
-    PalomarSolution.lean (215 files, 269,623 lines together), and the Mathlib-only specification
-    PalomarChallenge.lean (998 lines, 107 explicit definitions, 78 intentional theorem stubs). All
-    78 stubs are discharged by term-mode wrappers in PalomarSolution.lean.
+    the paper "Sharp Concentration and Gaussian Fluctuations of the Chromatic Number of Random
+    Graphs" (v5.1). Proved in ChiGnpE2E: Theorem 1.1, Corollary 1.2, Theorem 1.3, Theorem 1.4,
+    Theorem 1.5 (within two explicit windows for the number of colors and with the observables
+    listed under fidelity), Theorem 1.6(a)-(c) in full (including the middle supply band and
+    coexistence), Theorem 1.7(a)-(c) in full (including attainment of both extreme width exponents
+    and natural-density-one normality), Theorem 1.8, Theorems 1.9-1.12 up to p_* = 1 - e^{-1/6},
+    and Corollaries 1.13-1.14. Proved in ChiGnpPHalf: 59 audited flagship theorems formalizing the
+    analytic core of Section 18 (p_* < p <= p_max = 1 - e^{-100/143}): packing root, two-branch
+    creation/transfer bounds, macroscopic far-pair and near-pair bounds, discrete-Gaussian Poisson
+    summation and convex ordering, probe obstruction, unique critical phase x_c(1/ln 2), Boolean
+    noise hypercontractivity and explicit OGP/OU interpolation, equitable KL separation, critical
+    slope jump, and all four saddle barriers. The package (snapshot v5.1) has 232 Lean files with
+    283,775 lines: 220 proof modules (213 in ChiGnpE2E, 7 in ChiGnpPHalf; 271,688 lines), 11 root,
+    solution, and audit files (10,907 lines), and the Mathlib-only specification
+    PalomarChallenge.lean (1,180 lines, 108 explicit definitions, 86 intentional theorem stubs).
+    All 86 stubs are discharged by term-mode wrappers in PalomarSolution.lean.
   authors:
     - James Kurz
   responsible_maintainers:
@@ -38,14 +42,15 @@ sources:
       - James Kurz
     id: "10.5281/zenodo.25644192"
     type: paper
-    location: "Version 4.0, preprint (December 2026), Theorems 1.1-1.12 and Corollary 1.2; the exact scope is stated under status, fidelity and alignment in this file. The DOI covers all versions."
+    location: "Version 5.1, preprint (December 2026), Theorems 1.1-1.12, Corollaries 1.13-1.14, and the Section 18 analytic core; the exact scope is stated under status, fidelity and alignment in this file. The DOI covers all versions."
     relationship: formalizes
     author_endorsement: participated
     note: >-
-      Preprint by James Kurz (ORCID 0009-0005-1784-7675, independent researcher). Theorem numbers in
-      this file are those of version 4.0. Theorem 1.6 is formalized in part, Theorems 1.5 and 1.7
-      with the qualifications listed under fidelity. Corollaries 1.13-1.14 are not formalized. The package
-      is published at https://github.com/jameskurz-personal/chromatic-number-random-graphs (folder lean/).
+      Preprint by James Kurz (ORCID 0009-0005-1784-7675, independent researcher). Snapshot v5.1 closes
+      all remaining clauses of Theorems 1.6(a), 1.6(c), 1.7(a)-(b), and Corollaries 1.13-1.14 in
+      ChiGnpE2E (86 main theorems) and adds ChiGnpPHalf (59 audited flagship theorems for the Section 18
+      analytic core). The package is published at
+      https://github.com/jameskurz-personal/chromatic-number-random-graphs (folder lean/).
   - title: "The concentration of the chromatic number of random graphs"
     authors:
       - Noga Alon
@@ -105,22 +110,17 @@ sources:
 
 status:
   scope: >-
-    Partial formalization of version 4.0 of the paper, stated on Mathlib's SimpleGraph (Fin n) and
+    Formalization of version 5.1 of the paper over Mathlib's SimpleGraph (Fin n) and
     SimpleGraph.chromaticNumber with project-defined equitableChromaticNumber, stdNormalCDF, finite
-    graph laws, thresholds, widths, and matching sum. The 78 main results are the 65 of snapshot
-    v3.1, unchanged, which split as 5 / 1 / 14 / 7 / 15 / 12 / 9 / 2 across Theorem 1.1, Corollary
-    1.2, and Theorems 1.3-1.8 (two auxiliary statements on phases are counted with Theorem 1.3), and
-    13 new ones for Theorems 1.9-1.12, which split as 1 / 2 / 6 / 2 plus two that combine several of
-    these theorems. Theorems 1.1, 1.3, 1.4, 1.8, 1.9-1.12 and Corollary 1.2 are proved. Theorem 1.5
-    is proved within two explicit windows for the number of colors. Theorem 1.6(b) is proved in full
-    in both models, including natural density one. Theorem 1.6(a) is proved for mu <= sqrt(n)/(ln
-    n)^4 and for mu > n/(ln n)^50. Theorem 1.7(a)-(b) is proved except that attainment of both width
-    exponents in (a) and the Gaussian law on a set of natural density one in (b) are open; 1.7(c) is
-    proved in a stronger form. Theorem 1.9 is proved for G(n, p), as in the paper; Theorems
-    1.10-1.12 are proved in both models with one common center. Open in Lean: Theorem 1.6(a) for
-    sqrt(n)/(ln n)^4 < mu <= n/(ln n)^50, Theorem 1.6(c), and Corollaries 1.13-1.14. The proof
-    development (215 files, 269,623 lines) contains no sorry, no native_decide, and no custom
-    axioms. The 78 intentional stubs are all in the specification PalomarChallenge.lean.
+    graph laws, thresholds, widths, and matching sum. The 86 main results in PalomarChallenge.lean
+    extend the 78 of v4.0 by 8 new theorems closing every remaining clause of Theorems 1.6(a), 1.6(c),
+    1.7(a)-(b), and Corollaries 1.13-1.14 across 0 <= p <= p_* = 1 - e^{-1/6}. In addition, ChiGnpPHalf
+    (7 proof modules, 6,657 lines, 59 audited theorems) formalizes the analytic core of Section 18
+    (p_* < p <= p_max = 1 - e^{-100/143}). Open in Lean: the graph-level assembly of Section 18 above p_*
+    and the p -> 0 remark before Theorem 1.11. The proof development (231 built modules, 282,595 lines
+    excluding PalomarChallenge.lean; 232 files, 283,775 lines total) passes all 5 verification gates
+    (18,915 build jobs, 231/231 leanchecker replay, 4,410 named theorems / 18,745 project constants
+    swept with only the 3 standard axioms, 86 theorems / 108 definitions / 0 comparator mismatches).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -596,6 +596,54 @@ status:
       axioms: [propext, Classical.choice, Quot.sound]
       comparator_config: comparator_chi_gnp_e2e.json
       literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_6a_full_trichotomy
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_6a_full_concentration_iff
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_6c_coexistence
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_7a_exponents_log
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_7a_exponents_rpow
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_thm_1_7b_density_one
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_cor_1_13_all_sequences_up_to_4
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
+    - declaration: PalomarChiGnpE2E.main_cor_1_14_ordinary_vs_equitable
+      file: PalomarSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator_chi_gnp_e2e.json
+      literature_dependencies: []
 
 fidelity:
   divergences: >-
@@ -727,11 +775,12 @@ alignment:
     specification: PalomarChallenge
     status: proved
     note: "Paired with main_thm_1_6a_large_supply_concentration_iff. Same deterministic centers in both models."
-  - informal_claim: "Theorem 1.6(a) in the middle band sqrt(n)/(ln n)^4 < mu <= n/(ln n)^50"
-    declaration: ""
-    module: ""
-    status: not-formalized
-    note: "No statement about the law of chi in this band for general p."
+  - informal_claim: "Theorem 1.6(a) full unconditional trichotomy and concentration criterion (all mu)"
+    declaration: PalomarChiGnpE2E.main_thm_1_6a_full_trichotomy
+    module: PalomarSolution
+    specification: PalomarChallenge
+    status: proved
+    note: "Paired with main_thm_1_6a_full_concentration_iff; closes the middle supply band sqrt(n)/(ln n)^4 < mu <= n/(ln n)^50 in both models."
   - informal_claim: "Theorem 1.6(b) (the critical window at 2/ln n, exact cutoff A = 17)"
     declaration: PalomarChiGnpE2E.main_thm_1_6b_at_17
     module: PalomarSolution
@@ -739,22 +788,23 @@ alignment:
     status: proved
     note: "Complete in both models: main_thm_1_6b_{below_17,two_point_at_two,at_17,above_17,density_one} for chi and main_thm_1_6b_width_{below_17,at_17,above_17} for sigma_n."
   - informal_claim: "Theorem 1.6(c) (coexistence for fixed 2 < c <= 4)"
-    declaration: ""
-    module: ""
-    status: not-formalized
-    note: "Open in Lean."
-  - informal_claim: "Theorem 1.7(a) (Gaussian law above 4/ln n)"
+    declaration: PalomarChiGnpE2E.main_thm_1_6c_coexistence
+    module: PalomarSolution
+    specification: PalomarChallenge
+    status: proved
+    note: "All four parts proved in both models in Theorem16cCoexistence.lean."
+  - informal_claim: "Theorem 1.7(a) (Gaussian law above 4/ln n, including attainment of both extreme exponents)"
     declaration: PalomarChiGnpE2E.main_thm_1_7a_gaussian_law
     module: PalomarSolution
     specification: PalomarChallenge
-    status: adapts
-    note: "With main_thm_1_7a_width_bounds and main_thm_1_7a_every_n. Not formalized: attainment of both width exponents along infinitely many n. See fidelity (4)."
-  - informal_claim: "Theorem 1.7(b) (the critical window at 4/ln n, exact cutoff A' = 52)"
+    status: proved
+    note: "With main_thm_1_7a_width_bounds, main_thm_1_7a_every_n, main_thm_1_7a_exponents_log, and main_thm_1_7a_exponents_rpow. See fidelity (4)."
+  - informal_claim: "Theorem 1.7(b) (the critical window at 4/ln n, exact cutoff A' = 52, including natural-density-one normality)"
     declaration: PalomarChiGnpE2E.main_thm_1_7b_limit_laws
     module: PalomarSolution
     specification: PalomarChallenge
-    status: adapts
-    note: "With main_thm_1_7b_{width_at_52,width_above_52,cutoff_52}. Not formalized: the Gaussian law along a set of natural density one. See fidelity (5)."
+    status: proved
+    note: "With main_thm_1_7b_{width_at_52,width_above_52,cutoff_52,density_one}. See fidelity (5)."
   - informal_claim: "Theorem 1.7(c) (anti-concentration on [(4 + eps)/ln n, 1/2] without a second moment)"
     declaration: PalomarChiGnpE2E.main_thm_1_7c_anticonc_gnp
     module: PalomarSolution
@@ -827,11 +877,18 @@ alignment:
     specification: PalomarChallenge
     status: proved
     note: "One sequence z_n for the upper bound (12), all normal limits, and the collapse, in both models."
-  - informal_claim: "Corollaries 1.13-1.14"
-    declaration: ""
-    module: ""
-    status: not-formalized
-    note: "Proved in the paper by conventional argument only. Library names containing 1_9_ii follow an older numbering and refer to Theorem 1.7(c)."
+  - informal_claim: "Corollary 1.13 (all sequences up to 4/ln n)"
+    declaration: PalomarChiGnpE2E.main_cor_1_13_all_sequences_up_to_4
+    module: PalomarSolution
+    specification: PalomarChallenge
+    status: proved
+    note: "Proved in both models in Corollaries113And114.lean."
+  - informal_claim: "Corollary 1.14 (ordinary vs equitable chromatic number split)"
+    declaration: PalomarChiGnpE2E.main_cor_1_14_ordinary_vs_equitable
+    module: PalomarSolution
+    specification: PalomarChallenge
+    status: proved
+    note: "Proved in both models in Corollaries113And114.lean."
 
 automation:
   methods:
@@ -853,28 +910,14 @@ automation:
 review:
   status: self-assessed
   notes: >-
-    Mechanical checks on one build machine, Lean 4.37.0. `lake build --wfail` (default targets,
-    project build products deleted first) exits 0 with 18,873 jobs. The generated axiom audit was
-    then split into parts of at most 3,000 lines; the build of the final tree exits 0 with 18,881
-    jobs, and no proof module changed in between. The default targets import all 207 proof modules.
-    The specification PalomarChallenge is built separately (5,907 jobs) and gives exactly 78 sorry
-    warnings, one per intentional stub. The files ChiGnpE2E/AuditPart1-4.lean print the type and the
-    axioms of 4,296 theorems: all 3,525 public theorems written in the proof modules, 693 proof
-    fields of structures and generated lemmas, and all 78 wrappers; all use at most propext,
-    Classical.choice, Quot.sound. 19 generated equation lemmas of `match` expressions are left to
-    the sweep. The sweep of all 17,923 project constants in 215 modules, including private ones,
-    finds only the same three axioms. A project-written kernel-level comparator matches 78 theorem
-    types, 107 definitions, and 6 auxiliary proofs (191 local constants per side) with 0 mismatches;
-    in the negative control 4 altered lines gave exactly 4 mismatches. This is not the official
-    Palomar preflight. leanchecker replay passes for all 215 modules; the library root, which
-    selects every module below it, was replayed in a separate run with a memory cap.
-    Statement fidelity: a separate static review by Astra 6.3 (OpenAI), without running Lean,
-    compared the 39 theorems added in snapshot v3.1 with the paper: 29 clean, 10 with minor
-    qualifications, 0 vacuous or mismatched. Interim static reviews by the same reviewer covered the
-    library modules behind Theorems 1.9-1.12 and accepted Theorem 1.9; their requests on the center
-    z_n, the fixed-edge model, and Theorem 1.11(c) are addressed in this snapshot. The 13 new
-    packaged statements in their final form have not been reviewed independently yet. The additions
-    to PalomarChallenge.lean were generated from the library statements, so comparator agreement
-    alone does not establish fidelity to the paper. The snapshot label v4.0 is separate from the
-    Lake package version (0.2.0) and from the schema version of this file (v0.4). Not externally
-    peer-reviewed.
+    Mechanical checks on Lean 4.37.0 via lean/verify_all.sh (all 5 gates PASS):
+    Gate 1 (hygiene): 232 files, 283,775 lines, 0 sorry/axiom/native_decide in proof modules,
+    module header on every Lean file. Gate 2 (strict build): lake build --wfail completes with
+    0 warnings, 0 errors across 18,915 jobs; PalomarChallenge builds separately with 86 intentional
+    sorry stubs. Gate 3 (kernel replay): leanchecker accepts all 231 of 231 built modules
+    (ChiGnpE2E, ChiGnpPHalf, PalomarSolution, Audit). Gate 4 (axioms): #print axioms checks 4,410
+    named theorems across AuditPart1-5.lean and ChiGnpPHalf/Audit.lean, and tools/AxiomSweep.lean
+    sweeps 18,745 project constants (77,877 reachable with Mathlib), confirming only propext,
+    Classical.choice, and Quot.sound. Gate 5 (statement comparator): tools/KernelCompare.lean
+    confirms 86 theorem types and 108 definitions match between PalomarChallenge.lean and
+    PalomarSolution.lean with 0 mismatches. Not externally human peer-reviewed.

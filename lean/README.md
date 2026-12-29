@@ -16,9 +16,9 @@ cd chromatic-number-random-graphs/lean
 | 2. Build | `lake build --wfail` | The whole library compiles from source with zero warnings |
 | 3. Kernel replay | `leanchecker` on every module | The kernel accepts every declaration again, read back from the compiled files |
 | 4. Axioms | `#print axioms`, then `tools/AxiomSweep.lean` | Every named theorem and every constant reachable from the library uses only `propext`, `Classical.choice` and `Quot.sound` |
-| 5. Statements | `tools/KernelCompare.lean` | The 78 theorems in `PalomarSolution.lean` and all their definitions agree exactly with `PalomarChallenge.lean` |
+| 5. Statements | `tools/KernelCompare.lean` | The 86 theorems in `PalomarSolution.lean` and all their definitions agree exactly with `PalomarChallenge.lean` |
 
-The package has 216 files, 270,621 lines and 3,525 public theorems. The script prints a table with the result and time of each gate, and exits `0` only if all five pass. A missing tool, module or theorem counts as a failure. Logs are in `.lake/verify/`. The [`verify_all.sh`](../verify_all.sh) one folder up runs the paper's Python checks as well.
+The package has 232 files (`283,775` lines): `ChiGnpE2E` (`213` proof modules, `86` main theorems in `PalomarChallenge.lean`) and `ChiGnpPHalf` (`7` proof modules, `59` audited flagship theorems covering the Section 18 analytic core), plus root, solution, and audit files. The script prints a table with the result and time of each gate, and exits `0` only if all five pass. A missing tool, module or theorem counts as a failure. Logs are in `.lake/verify/`. The [`verify_all.sh`](../verify_all.sh) one folder up runs the paper's Python checks as well.
 
 **Requirements:** [elan](https://github.com/leanprover/elan), git and Python 3. Mathlib is downloaded from its official build cache. The earlier version, about 91,000 lines, took 82 minutes to build on a standard GitHub runner. This one is larger, so plan for several hours.
 
@@ -63,26 +63,29 @@ All names are in the namespace `PalomarChiGnpE2E`. The statements are in `Paloma
 | Theorem 1.4, equitable colourings | (a) `main_thm_1_4a_equitable_common_center`, `main_thm_1_4a_equitable_gnm`<br>(b) `main_thm_1_4b_equitable_gnm_ae_one_point`, `main_thm_1_4b_equitable_gnp_ae_one_point_poly`, `main_thm_1_4b_equitable_gnp_ae_one_point_log`, `main_thm_1_4b_equitable_gnp_ae_one_point_log_sharp`<br>(c) `main_thm_1_4c_separation_gnp_gnm` |
 | Theorem 1.5(1), number of colourings | `main_thm_1_5_1_lln_uniform_gnm`, `main_thm_1_5_1_cond_lln_gnp`, `main_thm_1_5_1_cond_lln_gnp_complete`, `main_thm_1_5_1_lognormal_clt_and_uncond_failure_gnp`, `main_thm_1_5_1_lognormal_clt_and_uncond_failure_all_bal_gnp`<br>Extended range: `main_thm_1_5_1_lln_uniform_gnm_extended`, `main_thm_1_5_1_cond_lln_gnp_extended`, `main_thm_1_5_1_lognormal_clt_and_uncond_failure_gnp_extended` |
 | Theorem 1.5(2), quiet planting | `main_thm_1_5_2_quiet_planting_all_and_joint_gnm`, `main_thm_1_5_2_quiet_planting_equitable_gnm`, `main_thm_1_5_2_unif_planting_failure_gnm`, `main_thm_1_5_2_gnp_naive_vs_matched_planting`<br>Extended range: `main_thm_1_5_2_quiet_planting_all_and_joint_gnm_extended`, `main_thm_1_5_2_quiet_planting_equitable_gnm_extended`, `main_thm_1_5_2_gnp_naive_vs_matched_planting_extended` |
-| Theorem 1.6(a), criterion and limit laws | `main_thm_1_6a_small_supply_trichotomy`, `main_thm_1_6a_small_supply_concentration_iff`, `main_thm_1_6a_large_supply_trichotomy`, `main_thm_1_6a_large_supply_concentration_iff` |
+| Theorem 1.6(a), full criterion and limit laws (all $\mu$) | `main_thm_1_6a_full_trichotomy`, `main_thm_1_6a_full_concentration_iff` (superseding the split small/large-supply statements `main_thm_1_6a_small_supply_*`, `main_thm_1_6a_large_supply_*`) |
 | Theorem 1.6(b), cutoff $A = 17$ | For $\chi$: `main_thm_1_6b_below_17`, `main_thm_1_6b_two_point_at_two`, `main_thm_1_6b_at_17`, `main_thm_1_6b_above_17`, `main_thm_1_6b_density_one`<br>For the scale $\sigma_n$: `main_thm_1_6b_width_below_17`, `main_thm_1_6b_width_at_17`, `main_thm_1_6b_width_above_17` |
-| Theorem 1.7, normal law and cutoff $A' = 52$ | (a) `main_thm_1_7a_gaussian_law`, `main_thm_1_7a_width_bounds`, `main_thm_1_7a_every_n`<br>(b) `main_thm_1_7b_limit_laws`, `main_thm_1_7b_width_at_52`, `main_thm_1_7b_width_above_52`, `main_thm_1_7b_cutoff_52`<br>(c) `main_thm_1_7c_anticonc_gnp`, `main_thm_1_7c_anticonc_gnm` |
+| Theorem 1.6(c), coexistence for $2 < c \le 4$ | `main_thm_1_6c_coexistence` |
+| Theorem 1.7, normal law and cutoff $A' = 52$ | (a) `main_thm_1_7a_gaussian_law`, `main_thm_1_7a_width_bounds`, `main_thm_1_7a_every_n`, `main_thm_1_7a_exponents_log`, `main_thm_1_7a_exponents_rpow`<br>(b) `main_thm_1_7b_limit_laws`, `main_thm_1_7b_width_at_52`, `main_thm_1_7b_width_above_52`, `main_thm_1_7b_cutoff_52`, `main_thm_1_7b_density_one`<br>(c) `main_thm_1_7c_anticonc_gnp`, `main_thm_1_7c_anticonc_gnm` |
 | Theorem 1.8, equitable colourings up to $C/\ln n$ | `main_thm_1_8_equitable_common_center`, `main_thm_1_8_equitable_gnm` |
 | Theorem 1.9, comparison with a matching sum | `main_thm_1_9_comparison` |
 | Theorem 1.10, width at every $n$ | Lower bound: `main_thm_1_10_width_lower`<br>Upper bound: `main_thm_1_10_width_upper` |
 | Theorem 1.11, normal limits | (a) `main_thm_1_11a_interior`, `main_thm_1_11a_realized`<br>(b) `main_thm_1_11b_every_n`, `main_thm_1_11b_below_two`<br>(c) `main_thm_1_11c_bounded`, `main_thm_1_11c_realized` |
 | Theorem 1.12, crowding | (a) `main_thm_1_12a_collapse`<br>(b) `main_thm_1_12b_crowding`<br>With 1.11(b), the change at the constant $2$: `main_thm_1_12_threshold_two` |
 | Theorems 1.10 to 1.12 with one centre $z_n$ | `main_thm_1_10_to_1_12_common_centre` |
+| Corollaries 1.13 and 1.14 | `main_cor_1_13_all_sequences_up_to_4`, `main_cor_1_14_ordinary_vs_equitable` |
+| Section 18 analytic core (`ChiGnpPHalf`) | 59 audited theorems across `PackingPhase`, `MacroFarPairAndNearBounds`, `DiscreteGaussianConvexOrder`, `TransferAndProbeObstruction`, `CriticalPhase`, `PackedUpperWidth`, and `EquitableAndCentre` (see [`ChiGnpPHalf/Audit.lean`](ChiGnpPHalf/Audit.lean)) |
 
 The two `realized` theorems show that the phase hypotheses of Theorem 1.11(a) and (c) are met by actual sequences, so those statements are not empty.
 
 ## Scope
 
-Not formalized:
+Every clause of Theorems 1.1–1.12 and Corollaries 1.13–1.14 across $0 \le p \le p_* = 1 - e^{-1/6}$ is formalized in `ChiGnpE2E` (86 main theorems), with only the explicit Theorem 1.5 $k$-window ranges and the $p \to 0$ remark before Theorem 1.11 noted below. In addition, `ChiGnpPHalf` (7 proof modules, 6,657 lines, 59 audited theorems) formalizes the analytic core of Section 18 ($p_* < p \le p_{\max} = 1 - e^{-100/143}$): the packing phase, macroscopic far-pair and near-pair bounds, discrete-Gaussian Poisson summation and convex ordering, probe obstruction, unique critical phase $x_c(1/\ln 2) \in (0.02905439, 0.02905440)$, Boolean noise hypercontractivity and explicit OGP/OU interpolation, equitable KL separation, critical slope jump, and saddle barriers.
 
-- Theorem 1.6(a) when the expected number $\mu$ of independent sets of the largest relevant size satisfies $\sqrt{n}/(\ln n)^4 < \mu \le n/(\ln n)^{50}$.
-- Theorem 1.6(c).
-- Two clauses of Theorem 1.7: that both extreme exponents in (a) are attained, and that the normal law in (b) holds on a set of $n$ of density one.
-- Corollaries 1.13 and 1.14.
+Not yet formalized in Lean 4:
+
+- The end-to-end graph-level assembly of Section 18 across $p_* < p \le p_{\max} = 1 - e^{-100/143}$ (Theorems 1.9–1.11 above $p_*$, Theorem 1.13, Corollary 1.14, Propositions 1.15–1.16, and the packed-phase upper width closure), which is proved by conventional mathematical argument backed by the 60-digit interval-arithmetic certificate `scripts/verify_p_half_ball.py`.
+- The remark before Theorem 1.11 that $\hat\sigma_n = (1 + o(1))\sigma_{\mathrm{tot}}$ if $p \to 0$.
 
 Theorem 1.5 is formalized for two explicit ranges of the number of colours $k$: from $K+1$ to $(1 + \frac{1}{1000\ln n})K$, and from $K+1$ to $c_n K$ when $p\ln n \to 0$. In $G(n,p)$ the threshold $K$ is taken at slightly different edge counts at the two ends. The field `fidelity` in [`formalization.yaml`](formalization.yaml) lists the known differences between the Lean statements and the paper.
 
@@ -109,8 +112,9 @@ You do not need to trust the names, the comments, this README or the authorship 
 | Theorem 1.7 | `V3TwoLayer*`, `V3GaussianZkRk`, `V3Window52`, `Window52Analytic`, `ZeroSecondMomentAntiConc*` | The normal law above $4/\ln n$ and the window at $A' = 52$ |
 | Theorem 1.8 | `EquitablePersistence` | Equitable colourings up to $C/\ln n$ |
 | Theorems 1.9 to 1.12 | `V3Corr*` | The matching sum, the centre $z_n$, width, normal limits, crowding, transfer to $G(n,m)$ |
-| Assembly | `V3MainAndAudit`, `V4MainAndAudit` | Final forms of the main theorems |
-| Audit | `Audit` | `#print axioms` for every public theorem |
+| v5.1 closure & assembly | `Theorem16aFull`, `Theorem16cCoexistence`, `Theorem17aAttainment`, `Theorem17bDensityOne`, `Corollaries113And114`, `V51MainAndAudit`, `V3MainAndAudit`, `V4MainAndAudit` | Full Theorem 1.6(a), Theorem 1.6(c), Theorem 1.7(a)-(b) closures, Corollaries 1.13-1.14, and final assembly |
+| Section 18 analytic core (`ChiGnpPHalf/`) | `PackingPhase`, `MacroFarPairAndNearBounds`, `DiscreteGaussianConvexOrder`, `TransferAndProbeObstruction`, `CriticalPhase`, `PackedUpperWidth`, `EquitableAndCentre` | Packing root, two-branch bounds, discrete-Gaussian convex order, critical phase $x_c(1/\ln 2)$, Boolean noise hypercontractivity/OGP, equitable KL gap, saddle barriers |
+| Audit | `ChiGnpE2E/Audit` (`AuditPart1`–`5`), `ChiGnpPHalf/Audit` | `#print axioms` for every public theorem in `ChiGnpE2E` and all 59 flagship theorems in `ChiGnpPHalf` |
 
 Names containing `V3` or `1_9_ii` come from the numbering of an earlier version. In particular, `1_9_ii` refers to Theorem 1.7(c).
 

@@ -158,6 +158,8 @@ noncomputable def critP (A : ℝ) (n : ℕ) : ℝ := (2 + A * Real.log (Real.log
 /-- The second window `p = (4 + A' ln ln n / ln n) / ln n`, with varying and with fixed `A'`. -/
 noncomputable def critFourSeq (A' : ℕ → ℝ) (n : ℕ) : ℝ := (4 + A' n * Real.log (Real.log (n : ℝ)) / Real.log (n : ℝ)) / Real.log (n : ℝ)
 noncomputable def critFour (A' : ℝ) (n : ℕ) : ℝ := critFourSeq (fun _ => A') n
+/-- Extended width `σ_ext`: `0` when `p n * ln n < 1` and `sigmaOne n (p n)` otherwise. -/
+noncomputable def sigmaExt (p : ℕ → ℝ) (n : ℕ) : ℝ := if p n * Real.log (n : ℝ) < 1 then 0 else sigmaOne n (p n)
 
 /-! ### Flagship Theorems, Part I (26 Declarations: Theorems 1.1(a)–(c), 1.3(1)–(4), 1.4(a)–(c), 1.5(1)–(2)) -/
 
@@ -1045,5 +1047,185 @@ theorem main_thm_1_11c_realized {p₀ : ℝ} (h0 : 0 < p₀) (h1 : p₀ ≤ 1 - 
       Tendsto (fun j => phase (φ j) p₀) atTop (nhds x₀) ∧
       NormalLimit (fun _ => p₀) φ z (fun n => sigmaHat n p₀ (z n)) :=
   ChiGnpE2E.main_thm_1_11c_realized h0 h1 h2 h3
+
+/-! ### Flagship Theorems, Part IV (8 Declarations: v5.1 Closure of Theorems 1.6(a), 1.6(c), 1.7(a)-(b), Corollaries 1.13-1.14) -/
+
+theorem main_thm_1_6a_full_trichotomy (p : ℕ → ℝ)
+    (hp_lo : ∀ᶠ n : ℕ in atTop, 1 ≤ p n * Real.log (n : ℝ))
+    (hp_hi : ∀ᶠ n : ℕ in atTop, p n * Real.log (n : ℝ) ≤ 4) :
+    ∃ z : ℕ → ℝ, ∀ φ : ℕ → ℕ, Tendsto φ atTop atTop →
+      (Tendsto (fun j => sigmaOne (φ j) (p (φ j))) atTop (nhds 0) → ∃ k : ℕ → ℕ,
+        Tendsto (fun j => gnpProb (φ j) (p (φ j)) (fun G =>
+          G.chromaticNumber = (k j : ℕ∞) ∨ G.chromaticNumber = ((k j + 1 : ℕ) : ℕ∞)))
+          atTop (nhds 1) ∧
+        Tendsto (fun j => gnmProb (φ j) (Nat.floor (p (φ j) * ((φ j).choose 2 : ℝ))) (fun G =>
+          G.chromaticNumber = (k j : ℕ∞) ∨ G.chromaticNumber = ((k j + 1 : ℕ) : ℕ∞)))
+          atTop (nhds 1)) ∧
+      (∀ t u : ℝ, 0 < t → Tendsto (fun j => sigmaOne (φ j) (p (φ j))) atTop (nhds t) →
+        Tendsto (fun j => z (φ j) - (⌊z (φ j)⌋ : ℝ)) atTop (nhds u) → ∀ i : ℤ,
+        Tendsto (fun j => gnpProb (φ j) (p (φ j)) (fun G =>
+          (G.chromaticNumber.toNat : ℤ) - ⌊z (φ j)⌋ ≤ i)) atTop
+          (nhds (∫ x in {x : ℝ | ⌈u + t * x⌉ ≤ i}, stdNormalPDF x)) ∧
+        Tendsto (fun j => gnmProb (φ j) (Nat.floor (p (φ j) * ((φ j).choose 2 : ℝ))) (fun G =>
+          (G.chromaticNumber.toNat : ℤ) - ⌊z (φ j)⌋ ≤ i)) atTop
+          (nhds (∫ x in {x : ℝ | ⌈u + t * x⌉ ≤ i}, stdNormalPDF x))) ∧
+      (Tendsto (fun j => sigmaOne (φ j) (p (φ j))) atTop atTop → ∀ x : ℝ,
+        Tendsto (fun j => gnpProb (φ j) (p (φ j)) (fun G =>
+          ((G.chromaticNumber.toNat : ℝ) - z (φ j)) / sigmaOne (φ j) (p (φ j)) ≤ x)) atTop
+          (nhds (stdNormalCDF x)) ∧
+        Tendsto (fun j => gnmProb (φ j) (Nat.floor (p (φ j) * ((φ j).choose 2 : ℝ))) (fun G =>
+          ((G.chromaticNumber.toNat : ℝ) - z (φ j)) / sigmaOne (φ j) (p (φ j)) ≤ x)) atTop
+          (nhds (stdNormalCDF x))) :=
+  ChiGnpE2E.v51_main_thm_1_6a_full_trichotomy p hp_lo hp_hi
+
+theorem main_thm_1_6a_full_concentration_iff (p : ℕ → ℝ) (φ : ℕ → ℕ)
+    (hφ : Tendsto φ atTop atTop)
+    (hp_lo : ∀ᶠ n : ℕ in atTop, 1 ≤ p n * Real.log (n : ℝ))
+    (hp_hi : ∀ᶠ n : ℕ in atTop, p n * Real.log (n : ℝ) ≤ 4) :
+    (Tendsto (fun j => sigmaOne (φ j) (p (φ j))) atTop (nhds 0) ↔
+      ∃ (B : ℕ) (S : ℕ → Finset ℕ), (∀ j, (S j).card ≤ B) ∧
+        Tendsto (fun j => gnpProb (φ j) (p (φ j)) (fun G => G.chromaticNumber.toNat ∈ S j))
+          atTop (nhds 1)) ∧
+    (Tendsto (fun j => sigmaOne (φ j) (p (φ j))) atTop (nhds 0) ↔
+      ∃ (B : ℕ) (S : ℕ → Finset ℕ), (∀ j, (S j).card ≤ B) ∧
+        Tendsto (fun j => gnmProb (φ j) (Nat.floor (p (φ j) * ((φ j).choose 2 : ℝ)))
+          (fun G => G.chromaticNumber.toNat ∈ S j)) atTop (nhds 1)) :=
+  ChiGnpE2E.v51_main_thm_1_6a_full_concentration_iff p φ hφ hp_lo hp_hi
+
+theorem main_thm_1_6c_coexistence {c : ℝ} (hc2 : 2 < c) (hc4 : c ≤ 4) :
+    let p : ℕ → ℝ := fun n => c / Real.log (n : ℝ)
+    ∃ z : ℕ → ℝ,
+      (∃ S_G : Set ℕ,
+        Tendsto (fun N : ℕ => (((Finset.range N).filter (fun n => n ∈ S_G)).card : ℝ) / (N : ℝ))
+          atTop (nhds (2 - 4 / c)) ∧
+        Tendsto (fun n => sigmaOne n (p n)) (atTop ⊓ Filter.principal S_G) atTop ∧
+        ∀ x : ℝ,
+          Tendsto (fun n => gnpProb n (p n) (fun G =>
+            ((G.chromaticNumber.toNat : ℝ) - z n) / sigmaOne n (p n) ≤ x))
+            (atTop ⊓ Filter.principal S_G) (nhds (stdNormalCDF x)) ∧
+          Tendsto (fun n => gnmProb n (Nat.floor (p n * (n.choose 2 : ℝ))) (fun G =>
+            ((G.chromaticNumber.toNat : ℝ) - z n) / sigmaOne n (p n) ≤ x))
+            (atTop ⊓ Filter.principal S_G) (nhds (stdNormalCDF x))) ∧
+      (c < 4 → ∃ S_2 : Set ℕ, ∃ k : ℕ → ℕ,
+        Tendsto (fun N : ℕ => (((Finset.range N).filter (fun n => n ∈ S_2)).card : ℝ) / (N : ℝ))
+          atTop (nhds (4 / c - 1)) ∧
+        Tendsto (fun n => sigmaOne n (p n)) (atTop ⊓ Filter.principal S_2) (nhds 0) ∧
+        Tendsto (fun n => gnpProb n (p n) (fun G =>
+          G.chromaticNumber = (k n : ℕ∞) ∨ G.chromaticNumber = ((k n + 1 : ℕ) : ℕ∞)))
+          (atTop ⊓ Filter.principal S_2) (nhds 1) ∧
+        Tendsto (fun n => gnmProb n (Nat.floor (p n * (n.choose 2 : ℝ))) (fun G =>
+          G.chromaticNumber = (k n : ℕ∞) ∨ G.chromaticNumber = ((k n + 1 : ℕ) : ℕ∞)))
+          (atTop ⊓ Filter.principal S_2) (nhds 1)) ∧
+      (∀ x : ℝ, 0 < x → x < 1 → ∀ φ : ℕ → ℕ, Tendsto φ atTop atTop →
+        Tendsto (fun j => Real.log (muIndep (φ j) (p (φ j)) (alphaCut (φ j) (p (φ j)))) / Real.log (φ j : ℝ))
+          atTop (nhds x) →
+        Tendsto (fun j => Real.log (sigmaOne (φ j) (p (φ j))) / Real.log (φ j : ℝ))
+          atTop (nhds (min x (2 - 4 / c - x) / 2))) ∧
+      ((∀ x : ℝ, min x (2 - 4 / c - x) / 2 ≤ 1 / 2 - 1 / c) ∧
+        0 < 1 - 2 / c ∧ 1 - 2 / c < 1 ∧
+        min (1 - 2 / c) (2 - 4 / c - (1 - 2 / c)) / 2 = 1 / 2 - 1 / c ∧
+        ∃ φ : ℕ → ℕ, StrictMono φ ∧
+          Tendsto (fun j => Real.log (muIndep (φ j) (p (φ j)) (alphaCut (φ j) (p (φ j)))) / Real.log (φ j : ℝ))
+            atTop (nhds (1 - 2 / c)) ∧
+          Tendsto (fun j => Real.log (sigmaOne (φ j) (p (φ j))) / Real.log (φ j : ℝ))
+            atTop (nhds (1 / 2 - 1 / c))) :=
+  ChiGnpE2E.v51_main_thm_1_6c_coexistence hc2 hc4
+
+theorem main_thm_1_7a_exponents_log {c : ℝ} (hc4 : 4 < c) :
+    let p : ℕ → ℝ := fun n => c / Real.log (n : ℝ)
+    (∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop,
+      (n : ℝ) ^ (1 / 4 - 1 / c - ε) ≤ sigmaTot n (p n) ∧
+      sigmaTot n (p n) ≤ (n : ℝ) ^ (1 / 2 - 1 / c + ε)) ∧
+    (∃ φ : ℕ → ℕ, StrictMono φ ∧
+      Tendsto (fun k => Real.log (sigmaTot (φ k) (p (φ k))) / Real.log (φ k : ℝ))
+        atTop (nhds (1 / 2 - 1 / c))) ∧
+    (∃ ψ : ℕ → ℕ, StrictMono ψ ∧
+      Tendsto (fun k => Real.log (sigmaTot (ψ k) (p (ψ k))) / Real.log (ψ k : ℝ))
+        atTop (nhds (1 / 4 - 1 / c))) :=
+  ChiGnpE2E.v51_main_thm_1_7a_exponents_log hc4
+
+theorem main_thm_1_7a_exponents_rpow {γ : ℝ} (hγ0 : 0 < γ) (hγ1 : γ < 1) :
+    let p : ℕ → ℝ := fun n => (Real.log (n : ℝ)) ^ (-γ)
+    (∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop,
+      (n : ℝ) ^ (1 / 4 - ε) ≤ sigmaTot n (p n) ∧
+      sigmaTot n (p n) ≤ (n : ℝ) ^ (1 / 2 + ε)) ∧
+    (∃ φ : ℕ → ℕ, StrictMono φ ∧
+      Tendsto (fun k => Real.log (sigmaTot (φ k) (p (φ k))) / Real.log (φ k : ℝ))
+        atTop (nhds (1 / 2))) ∧
+    (∃ ψ : ℕ → ℕ, StrictMono ψ ∧
+      Tendsto (fun k => Real.log (sigmaTot (ψ k) (p (ψ k))) / Real.log (ψ k : ℝ))
+        atTop (nhds (1 / 4))) :=
+  ChiGnpE2E.v51_main_thm_1_7a_exponents_rpow hγ0 hγ1
+
+theorem main_thm_1_7b_density_one (A' : ℝ) :
+    ∃ (S : Set ℕ) (z : ℕ → ℝ),
+      Tendsto (fun X : ℕ => (((Finset.range X).filter (fun n => n ∈ S)).card : ℝ) / (X : ℝ))
+        atTop (nhds 1) ∧
+      Tendsto (fun n => sigmaTot n (critFour A' n)) (atTop ⊓ Filter.principal S) atTop ∧
+      (∀ x : ℝ,
+        Tendsto (fun n => gnpProb n (critFour A' n) (fun G =>
+          (G.chromaticNumber.toNat : ℝ) ≤ z n + x * sigmaTot n (critFour A' n)))
+          (atTop ⊓ Filter.principal S) (nhds (stdNormalCDF x)) ∧
+        Tendsto (fun n => gnmProb n (Nat.floor (critFour A' n * (n.choose 2 : ℝ))) (fun G =>
+          (G.chromaticNumber.toNat : ℝ) ≤ z n + x * sigmaTot n (critFour A' n)))
+          (atTop ⊓ Filter.principal S) (nhds (stdNormalCDF x))) :=
+  ChiGnpE2E.v51_main_thm_1_7b_density_one A'
+
+theorem main_cor_1_13_all_sequences_up_to_4 :
+    (∀ p : ℕ → ℝ,
+      (∀ᶠ n : ℕ in atTop, 0 ≤ p n) →
+      (∀ᶠ n : ℕ in atTop, p n ≤ 4 / Real.log (n : ℝ)) →
+      (Tendsto (sigmaExt p) atTop (nhds 0) →
+        (∃ k : ℕ → ℕ, Tendsto (fun n : ℕ => gnpProb n (p n) (fun G =>
+          G.chromaticNumber = (k n : ℕ∞) ∨ G.chromaticNumber = ((k n + 1 : ℕ) : ℕ∞)))
+          atTop (nhds 1)) ∧
+        (∃ k' : ℕ → ℕ, Tendsto (fun n : ℕ => gnmProb n (Nat.floor (p n * (n.choose 2 : ℝ))) (fun G =>
+          G.chromaticNumber = (k' n : ℕ∞) ∨ G.chromaticNumber = ((k' n + 1 : ℕ) : ℕ∞)))
+          atTop (nhds 1))) ∧
+      (¬ Tendsto (sigmaExt p) atTop (nhds 0) →
+        (¬ ∃ (B : ℕ) (S : ℕ → Finset ℕ), (∀ n, (S n).card ≤ B) ∧
+          Tendsto (fun n => gnpProb n (p n) (fun G => G.chromaticNumber.toNat ∈ S n)) atTop (nhds 1)) ∧
+        (¬ ∃ (B : ℕ) (S : ℕ → Finset ℕ), (∀ n, (S n).card ≤ B) ∧
+          Tendsto (fun n => gnmProb n (Nat.floor (p n * (n.choose 2 : ℝ)))
+            (fun G => G.chromaticNumber.toNat ∈ S n)) atTop (nhds 1)))) ∧
+    (∀ A : ℝ, A < 17 → ∀ p : ℕ → ℝ,
+      (∀ᶠ n : ℕ in atTop, 0 ≤ p n) →
+      (∀ᶠ n : ℕ in atTop, p n ≤ critP A n) →
+      (∃ k : ℕ → ℕ, Tendsto (fun n : ℕ => gnpProb n (p n) (fun G =>
+        G.chromaticNumber = (k n : ℕ∞) ∨ G.chromaticNumber = ((k n + 1 : ℕ) : ℕ∞)))
+        atTop (nhds 1)) ∧
+      (∃ k' : ℕ → ℕ, Tendsto (fun n : ℕ => gnmProb n (Nat.floor (p n * (n.choose 2 : ℝ))) (fun G =>
+        G.chromaticNumber = (k' n : ℕ∞) ∨ G.chromaticNumber = ((k' n + 1 : ℕ) : ℕ∞)))
+        atTop (nhds 1))) ∧
+    ((¬ ∃ (B : ℕ) (S : ℕ → Finset ℕ), (∀ n, (S n).card ≤ B) ∧
+        Tendsto (fun n => gnpProb n (critP 17 n) (fun G => G.chromaticNumber.toNat ∈ S n)) atTop (nhds 1)) ∧
+     (¬ ∃ (B : ℕ) (S : ℕ → Finset ℕ), (∀ n, (S n).card ≤ B) ∧
+        Tendsto (fun n => gnmProb n (Nat.floor (critP 17 n * (n.choose 2 : ℝ)))
+          (fun G => G.chromaticNumber.toNat ∈ S n)) atTop (nhds 1))) :=
+  ChiGnpE2E.v51_main_cor_1_13_all_sequences_up_to_4
+
+theorem main_cor_1_14_ordinary_vs_equitable {c : ℝ} (hc2 : 2 < c) :
+    let p : ℕ → ℝ := fun n => c / Real.log (n : ℝ)
+    (∃ K_eq : ℕ → ℕ,
+      Tendsto (fun n : ℕ => gnpProb n (p n) (fun G =>
+        equitableChromaticNumber G = (K_eq n : ℕ∞) ∨
+        equitableChromaticNumber G = ((K_eq n + 1 : ℕ) : ℕ∞))) atTop (nhds 1) ∧
+      Tendsto (fun n : ℕ => gnmProb n (Nat.floor (p n * (n.choose 2 : ℝ))) (fun G =>
+        equitableChromaticNumber G = (K_eq n : ℕ∞) ∨
+        equitableChromaticNumber G = ((K_eq n + 1 : ℕ) : ℕ∞))) atTop (nhds 1)) ∧
+    (c ≤ 4 → ∃ S_G : Set ℕ,
+      Tendsto (fun N : ℕ => (((Finset.range N).filter (fun n => n ∈ S_G)).card : ℝ) / (N : ℝ))
+        atTop (nhds (2 - 4 / c)) ∧
+      ∀ ℓ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop ⊓ Filter.principal S_G, ∀ y : ℝ,
+        gnpProb n (p n) (fun G => y ≤ (G.chromaticNumber.toNat : ℝ) ∧
+          (G.chromaticNumber.toNat : ℝ) ≤ y + ℓ) ≤ ε ∧
+        gnmProb n (Nat.floor (p n * (n.choose 2 : ℝ))) (fun G =>
+          y ≤ (G.chromaticNumber.toNat : ℝ) ∧ (G.chromaticNumber.toNat : ℝ) ≤ y + ℓ) ≤ ε) ∧
+    (4 < c → ∀ ℓ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop, ∀ y : ℝ,
+      gnpProb n (p n) (fun G => y ≤ (G.chromaticNumber.toNat : ℝ) ∧
+        (G.chromaticNumber.toNat : ℝ) ≤ y + ℓ) ≤ ε ∧
+      gnmProb n (Nat.floor (p n * (n.choose 2 : ℝ))) (fun G =>
+        y ≤ (G.chromaticNumber.toNat : ℝ) ∧ (G.chromaticNumber.toNat : ℝ) ≤ y + ℓ) ≤ ε) :=
+  ChiGnpE2E.v51_main_cor_1_14_ordinary_vs_equitable hc2
 
 end PalomarChiGnpE2E

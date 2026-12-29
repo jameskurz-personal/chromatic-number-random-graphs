@@ -4,6 +4,7 @@ public import ChiGnpE2E.AuditPart1
 public import ChiGnpE2E.AuditPart2
 public import ChiGnpE2E.AuditPart3
 public import ChiGnpE2E.AuditPart4
+public import ChiGnpE2E.AuditPart5
 
 /-!
 # Axiom and Signature Audit for `ChiGnpE2E` & `PalomarSolution`

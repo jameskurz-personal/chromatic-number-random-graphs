@@ -207,6 +207,12 @@ public import ChiGnpE2E.V3CorrUpper
 public import ChiGnpE2E.V3CorrVar
 public import ChiGnpE2E.V3CorrWidth
 public import ChiGnpE2E.V4MainAndAudit
+public import ChiGnpE2E.Theorem16aFull
+public import ChiGnpE2E.Theorem16cCoexistence
+public import ChiGnpE2E.Theorem17aAttainment
+public import ChiGnpE2E.Theorem17bDensityOne
+public import ChiGnpE2E.Corollaries113And114
+public import ChiGnpE2E.V51MainAndAudit
 
 /-!
 # End-to-End Lean 4.37.0 Formalization of Sharp Chromatic Concentration (`ChiGnpE2E`)
@@ -293,8 +299,12 @@ The range from `p = c / ln ln n` to the constant `p = 1 - e^{-1/6}` (Sections 13
 - **The whole strip:** below `H^100 = ln n` the corridor modules apply, above it the results of v3.1; the two ranges
   overlap. The exponent `σ_tot = n^{ϖ_n + o(1)}` on the sparse side is in `V3CorrSparse`.
 
-**Open in this snapshot.** Theorem 1.6(a) in the middle band
-`√n / (ln n) ^ 4 < μ ≤ n / (ln n) ^ 50`, where the library has no statement about the law of `χ` for
-general `p`; Theorem 1.6(c); the clause of Theorem 1.7(a) that both width exponents are attained;
-and the natural-density clause of Theorem 1.7(b).
+## Additions in v5.1: Closing All Remaining v1–v4 Clauses
+
+- **Theorem 1.6(a) in full (no supply restriction on `μ`):** `Theorem16aFull` (`main_thm_1_6a_full_trichotomy`, `main_thm_1_6a_full_concentration_iff`).
+- **Theorem 1.6(c) coexistence for `2 < c ≤ 4`:** `Theorem16cCoexistence` (`main_thm_1_6c_coexistence`).
+- **Theorem 1.7(a) attainment of both extreme width exponents:** `Theorem17aAttainment` (`main_thm_1_7a_exponents_log`, `main_thm_1_7a_exponents_rpow`).
+- **Theorem 1.7(b) natural-density-one Gaussian law:** `Theorem17bDensityOne` (`main_thm_1_7b_density_one`).
+- **Corollaries 1.13 and 1.14:** `Corollaries113And114` (`main_cor_1_13_all_sequences_up_to_4`, `main_cor_1_14_ordinary_vs_equitable`).
+- **Assembly:** `V51MainAndAudit` brings all eight new theorems into `PalomarSolution` (86 main theorems total). The companion root library `ChiGnpPHalf` (7 proof modules, 59 audited flagship theorems) formalizes the analytic, discrete-Gaussian, hypercontractive/OGP, and packing-transition core of Section 18 (`p ≤ 1 - e^{-100/143}`).
 -/
