@@ -6,8 +6,9 @@ usage() {
   cat <<'EOF'
 Usage: ./verify_all.sh [--python-only | --lean-only] [Lean options]
 
-Part 1  Five deterministic Python checks of the constants and finite identities
-        in the paper. They run in parallel and take about 50 seconds.
+Part 1  Six deterministic Python checks of the constants, interval-certified
+        margins, and finite identities in the paper. They run in parallel and
+        take about one minute.
 Part 2  The Lean 4.37.0 proof: lean/verify_all.sh, five gates. Plan for several
         hours, because every file of the library is compiled from source.
 
@@ -87,6 +88,7 @@ if [[ "$RUN_PYTHON" -eq 1 ]]; then
     verify_unified_landscape_and_breakdown
     verify_v3_phase_transition
     verify_v4_corridor
+    verify_p_half_ball
   )
   PIDS=()
   for s in "${SCRIPTS[@]}"; do
@@ -108,7 +110,7 @@ if [[ "$RUN_PYTHON" -eq 1 ]]; then
     echo "PYTHON CHECKS FAILED" >&2
     exit 1
   fi
-  PYTHON_RESULT="PASS (5 of 5 scripts, $((SECONDS / 60))m $((SECONDS % 60))s)"
+  PYTHON_RESULT="PASS (6 of 6 scripts, $((SECONDS / 60))m $((SECONDS % 60))s)"
 fi
 
 if [[ "$RUN_LEAN" -eq 1 ]]; then

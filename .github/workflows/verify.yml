@@ -33,7 +33,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Five deterministic checks
+      - name: Install mpmath for interval-arithmetic certificate
+        run: python3 -m pip install --quiet mpmath
+      - name: Six deterministic checks
         run: ./verify_all.sh --python-only
 
   lean-build:

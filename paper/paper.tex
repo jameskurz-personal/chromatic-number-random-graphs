@@ -73,15 +73,15 @@
 \maketitle
 
 \begin{abstract}
-Let $\chi$ be the chromatic number of the random graph $G(n, p)$, or of $G(n, m)$ with $m = \lfloor p\binom{n}{2}\rfloor$. We determine the scale on which $\chi$ concentrates, up to factors $n^{o(1)}$, for every $n$ and all densities from $p = 0$ through $p = o(1)$, and prove the matching lower bound up to the constant $p_* = 1 - e^{-1/6} = 0.1535\ldots$. The behaviour changes at three densities.
+Let $\chi$ be the chromatic number of the random graph $G(n, p)$, or of $G(n, m)$ with $m = \lfloor p\binom{n}{2}\rfloor$. We determine the scale on which $\chi$ concentrates, up to factors $n^{o(1)}$, for every $n$ and all densities from $p = 0$ through $p = o(1)$, and extend our constant-density theory past $p = \frac{1}{2}$ up to the sufficient ceiling $p_{\max} := 1 - e^{-100/143} = 0.503067\ldots$ in both $G(n, p)$ and $G(n, m)$, using no external preprints. The behaviour changes at three density landmarks, and at constant density a sharp intra-cycle packing transition in the typical colour-class profile emerges.
 
 \emph{At $2/\ln n$ two-point concentration ends.} On the line $p = \frac{1}{\ln n}(2 + A\frac{\ln\ln n}{\ln n})$ two consecutive values suffice for every $n$ if $A < 17$, and for $A \ge 17$ this fails infinitely often. For every sequence with $0 \le p\ln n \le 4$ an explicit scale $\sigma_n$ decides whether $\chi$ is concentrated on a bounded number of values. If $\sigma_n \to \infty$, then $\chi$ is asymptotically normal. For $p = c/\ln n$ with fixed $2 < c < 4$ both behaviours occur on sets of $n$ of positive density.
 
 \emph{At $4/\ln n$ the normal law takes over.} On the line $p = \frac{1}{\ln n}(4 + A'\frac{\ln\ln n}{\ln n})$ two-point concentration recurs infinitely often if $A' < 52$, and along no subsequence if $A' \ge 52$. For every fixed $A' > 52$ and up to $p = c_0/\ln\ln n$ with fixed $c_0 < 2$, $\chi$ is asymptotically normal for every $n$, on an explicit scale determined by the independent sets of the two largest sizes.
 
-\emph{At $2/\ln\ln n$ the largest independent sets become crowded.} The exponent of the width does not feel it. For all $p = o(1)$ above the window at $4/\ln n$ (that is, $p \ge \frac{1}{\ln n}(4 + A'\frac{\ln\ln n}{\ln n})$ for a fixed $A' > 52$) the width of $\chi$ is $n^{\varpi_n + o(1)}$ for every $n$, where $\varpi_n$ lies between $\frac{1}{4} - o(1)$ and $\frac{1}{2} + o(1)$ once $p\ln n \to \infty$, and the same lower bound holds for constant $p \le p_*$. Throughout that range of $p \to 0$ the normal law on the explicit scale $\sigma_{\mathrm{tot}}$ persists while the phase of the independence number stays in a compact subinterval of $(0, 1)$. At $p = c_0/\ln\ln n$ with fixed $c_0 \ge 2$ that scale is wrong for infinitely many $n$: there the centred chromatic number divided by $\sigma_{\mathrm{tot}}$ tends to $0$ in probability.
+\emph{At $2/\ln\ln n$ the largest independent sets become crowded, and at constant $p \in (0, p_{\max}]$ a unique critical phase $x_c(H)$ governs the colour-class profile.} Above the window at $4/\ln n$ (that is, $p \ge \frac{1}{\ln n}(4 + A'\frac{\ln\ln n}{\ln n})$ for a fixed $A' > 52$), the width of $\chi$ is $n^{\varpi_n + o(1)}$ (both lower and upper bounds) for \emph{every} $n$ across all $p \le p_{\max}$ (covering every phase $x \in [0, 1]$ in both $G(n, p)$ and $G(n, m)$), where $\varpi_n$ lies between $\frac{1}{4} - o(1)$ and $\frac{1}{2} + o(1)$ once $p\ln n \to \infty$. Throughout $p \to 0$ the normal law on $\sigma_{\mathrm{tot}}$ persists in $(0, 1)$, while at $p = c_0/\ln\ln n$ ($c_0 \ge 2$) it collapses along infinitely many $n$. For every constant $p$ with $2.86 \le 2H \le 13$ (i.e.\ $1 - e^{-2/13} \le p \le p_{\max}$, overlapping $p_* = 1 - e^{-1/6}$ and covering $p = \frac{1}{2}$), a unique packing threshold $x_c(H) \in (0, 0.04)$ ($x_c(1/\ln 2) = 0.02905439186640361859\ldots$ at $p = \frac{1}{2}$) divides each cycle: $\chi$ satisfies the explicit Gaussian central limit theorem $(\chi - z_n)/\hat\sigma_n \xrightarrow{d} \mathcal{N}(0, 1)$ across the entire strict unpacked interior $(x_c(H), 1)$ in both $G(n, p)$ and $G(n, m)$ (while for $2H > 13$ it is proved on $(0.002, 1)$); below $x_c(H)$ disjoint packing strictly caps both the typical Gibbs fraction and the worst-case fraction of size-$(\alpha_+ - 1)$ colour classes below the unconstrained saddle demand, every near-optimal colouring freezes to the same constrained class distribution, and the normalised linearisation probe cannot converge to $1$; and for every constant $p \in (0, p_{\max}]$ there exist explicit subsequences at both endpoints $x \in \{0, 1\}$ along which $(\chi - z_n)/\hat\sigma_n \xrightarrow{\Prob} 0$.
 
-The equitable chromatic number is insensitive to the first two transitions. For each fixed $C$, if $n^{-2/3}(\ln n)^2 \ll p \le C/\ln n$, then with high probability it takes one of two explicit values. For $n^{-2/3}(\ln n)^2 \ll p \le (2 - \varepsilon)/\ln n$ the same explicit description is proved for $\chi$, together with limit laws for the number of colourings. Most of the main results, including Theorems~\ref{thm:v4-compare}--\ref{thm:v4-endpoint}, are formalised in Lean~4 with Mathlib, in a package of $216$ files and $270{,}621$ lines with $78$ main theorems. Parts of Theorems~\ref{thm:harvest}, \ref{thm:v3-transition}, and~\ref{thm:v3-dense} and Corollaries~\ref{cor:v3-zerogap} and~\ref{cor:v3-split} are not formalised, and Section~\ref{subsec:lean} states the exact scope.
+The equitable chromatic number is insensitive to the first two transitions: for each fixed $C$, if $n^{-2/3}(\ln n)^2 \ll p \le C/\ln n$, then with high probability it takes one of two explicit values. For $n^{-2/3}(\ln n)^2 \ll p \le (2 - \varepsilon)/\ln n$ the same explicit description is proved for $\chi$, together with limit laws for the number of colourings. The Lean~4 formalisation ($216$ files, $270{,}621$ lines, $78$ main theorems) stops at $p_* = 1 - e^{-1/6} = 0.1535\ldots$ (covering Theorems~\ref{thm:v4-compare}--\ref{thm:v4-endpoint} for $p \le p_*$ with $x > 0.002$ in Theorem~\ref{thm:v4-gauss}\textup{(c)}); the extension to $p_{\max}$, the packed-phase upper width, and the exact packing theory (Section~\ref{sec:v5-phalf}) are proved here by conventional mathematical argument backed by a deterministic outward-rounded interval-arithmetic certificate. Section~\ref{subsec:lean} states the exact verification scope.
 \end{abstract}
 
 \begingroup
@@ -95,18 +95,18 @@ The equitable chromatic number is insensitive to the first two transitions. For 
 \label{sec:intro}
 % =====================================================================
 
-How much does the chromatic number of a random graph fluctuate? For sparse graphs, hardly at all. Alon and Krivelevich~\cite{AlonKrivelevich1997} proved that $\chi(G(n, p))$ takes one of two consecutive values with high probability if $p \le n^{-1/2 - \varepsilon}$, and Coja-Oghlan, Isaev, Kang, and Zakharov~\cite{COIKZ2026} determined these values for $1/n \ll p \ll n^{-1/2}$. For constant $p$ the picture is different, and it is a statement about subsequences. Heckel~\cite{Heckel2021} proved for $p = \frac{1}{2}$ that $\chi$ is not concentrated on intervals of length $n^{1/4 - \varepsilon}$, and Heckel and Riordan~\cite[Theorem~5]{HeckelRiordan2023} proved for every fixed $p \in (0, 1)$ that for infinitely many $n$ no interval of length $n^{1/2 - \varepsilon}$ contains $\chi(G(n, p))$ with high probability. The zigzag conjecture~\cite[Conjecture~10]{HeckelRiordan2023}, attributed there to Bollob\'as, Heckel, Morris, Panagiotou, Riordan, and Smith, predicts that at $p = \frac{1}{2}$ the width moves between $n^{1/4}$ and $n^{1/2}$ as $n$ grows. Two recent preprints, by Howe, Huffman, Kohlmeyer, and Kruer~\cite{HHKK2026} and by Chan~\cite{Chan2026}, announce results for every $n$ at $p = \frac{1}{2}$. This paper runs from one regime to the other. For every $n$, the scale of $\chi$ is determined, up to factors $n^{o(1)}$, from $p = 0$ through all $p = o(1)$. The matching lower bound on the width extends to the constant $p_* = 1 - e^{-1/6} = 0.153518\ldots$, in $G(n, p)$ and in $G(n, m)$.
+How much does the chromatic number of a random graph fluctuate? For sparse graphs, hardly at all. Alon and Krivelevich~\cite{AlonKrivelevich1997} proved that $\chi(G(n, p))$ takes one of two consecutive values with high probability if $p \le n^{-1/2 - \varepsilon}$, and Coja-Oghlan, Isaev, Kang, and Zakharov~\cite{COIKZ2026} determined these values for $1/n \ll p \ll n^{-1/2}$. For constant $p$ the picture is different, and it was long a statement about subsequences. Heckel~\cite{Heckel2021} proved for $p = \frac{1}{2}$ that $\chi$ is not concentrated on intervals of length $n^{1/4 - \varepsilon}$, and Heckel and Riordan~\cite[Theorem~5]{HeckelRiordan2023} proved for every fixed $p \in (0, 1)$ that for infinitely many $n$ no interval of length $n^{1/2 - \varepsilon}$ contains $\chi(G(n, p))$ with high probability. The zigzag conjecture~\cite[Conjecture~10]{HeckelRiordan2023}, attributed there to Bollob\'as, Heckel, Morris, Panagiotou, Riordan, and Smith, predicts that at $p = \frac{1}{2}$ the width moves between $n^{1/4}$ and $n^{1/2}$ as $n$ grows. Two recent preprints, by Howe, Huffman, Kohlmeyer, and Kruer~\cite{HHKK2026} and by Chan~\cite{Chan2026}, establish results for every $n$ at $p = \frac{1}{2}$: non-concentration on $n^{1/4 - \varepsilon}$ in~\cite{HHKK2026} (with normal approximations for phases above $\frac{1}{3}$ in~\cite[(4.1), (5.1)]{HHKK2026}), and the zigzag width exponents across every $n$ in~\cite{Chan2026} (with a Lean~4 formalisation of the width theorem, and normal limits for phases above $\frac{1}{3}$ in the written proof~\cite[eqs.\ XI(15), X(4)]{Chan2026}). Independently of both preprints, this paper runs continuously from $p = 0$ through $p = \frac{1}{2}$ up to the sufficient ceiling $p_{\max} := 1 - e^{-100/143} = 0.503067\ldots$ in both $G(n, p)$ and $G(n, m)$. For every $n$ and every density $0 \le p \le p_{\max}$ (every phase $x \in [0, 1]$), the concentration width of $\chi$ is determined up to factors $n^{o(1)}$. Across $2.86 \le 2H \le 13$ ($1 - e^{-2/13} \le p \le p_{\max}$, overlapping $p_* = 1 - e^{-1/6}$ and covering $p = \frac{1}{2}$), we establish the random-sum comparison, the explicit Gaussian central limit theorem $(\chi - z_n)/\hat\sigma_n \xrightarrow{d} \mathcal{N}(0, 1)$ across the entire strict unpacked interior $(x_c(H), 1)$ in both $G(n, p)$ and $G(n, m)$, and the sharp packing transition at $x_c(H)$ in the colour-class profile of every near-optimal colouring. At $p = \frac{1}{2}$, the normal limit on $(x_c(1/\ln 2), \frac{1}{3}]$ ($x_c(1/\ln 2) = 0.029054\ldots$), the unified discrete normaliser across $(x_c, 1)$, and the transfer to $G(n, m)$ are new (while the width exponents at $p = \frac{1}{2}$ are already in~\cite{Chan2026} and normal limits above $\frac{1}{3}$ appear in the written arguments of~\cite{Chan2026,HHKK2026}); for all constant $p \in (p_*, p_{\max}] \setminus \{\frac{1}{2}\}$, both the width exponents and the Gaussian limit law on $(x_c(H), 1)$ are new.
 
-There are three landmarks. Table~\ref{tab:regimes} and Figure~\ref{fig:phase-diagram} show where they lie.
+There are three density landmarks, followed at constant density by a sharp intra-cycle packing transition in the colour-class profile. Table~\ref{tab:regimes} and Figure~\ref{fig:phase-diagram} show where they lie.
 \begin{enumerate}[label=\textup{(\roman*)},nosep]
 \item \emph{Density $2/\ln n$.} Up to here $\chi$ takes two consecutive values for every $n$. The precise cutoff on $p = \frac{1}{\ln n}(2 + A\frac{\ln\ln n}{\ln n})$ is $A = 17$. If $p = c/\ln n$ with $2 < c < 4$, two values still suffice on a set of $n$ of natural density $4/c - 1$, while $\chi$ is asymptotically normal, with fluctuations of order up to $n^{1/2 - 1/c + o(1)}$, on a set of density $2 - 4/c$. The two densities add up to $1$, so there is no third behaviour on a set of positive density.
 \item \emph{Density $4/\ln n$.} On $p = \frac{1}{\ln n}(4 + A'\frac{\ln\ln n}{\ln n})$ the cutoff is $A' = 52$. For $A' > 52$, and for every larger density up to $c_0/\ln\ln n$ with fixed $c_0 < 2$, $\chi$ is asymptotically normal for every $n$. For $p = c/\ln n$ with $c > 4$ the exponent of the fluctuation scale moves between $\frac{1}{4} - \frac{1}{c}$ and $\frac{1}{2} - \frac{1}{c}$ as $n$ varies. Once $p\ln n \to \infty$ it lies between $\frac{1}{4} - o(1)$ and $\frac{1}{2} + o(1)$.
-\item \emph{Density $2/\ln\ln n$.} The exponents do not change here. They remain valid for every $n$ as long as $p \to 0$, and as lower bounds for every $n$ up to $p_*$. But the explicit formula for the scale, which is correct for every $n$ up to $c_0/\ln\ln n$ with $c_0 < 2$, is wrong for infinitely many $n$ at $c_0/\ln\ln n$ with $c_0 \ge 2$. Near the ends of a cycle the fluctuations can be of smaller order than predicted.
+\item \emph{Density $2/\ln\ln n$ and constant $p \in (0, p_{\max}]$.} The two-sided width exponent $\varpi_n$ does not change here: it remains valid (both lower and upper bounds) for every $n$ as long as $p \le p_{\max} = 1 - e^{-100/143} = 0.503067\ldots$, including $p = \frac{1}{2}$. But the explicit formula $\sigma_{\mathrm{tot}}$, which is correct for every $n$ up to $c_0/\ln\ln n$ with $c_0 < 2$, fails for infinitely many $n$ at $c_0/\ln\ln n$ with $c_0 \ge 2$. At constant density $p \in [1 - e^{-2/13}, p_{\max}]$ ($2.86 \le 2H \le 13$), disjoint packing creates a unique critical phase $x_c(H) \in (0, 0.04)$ ($x_c(1/\ln 2) = 0.02905439186640361859\ldots$ at $p = \frac{1}{2}$): on $(x_c(H), 1)$ the Gaussian law on $\hat\sigma_n$ holds (and for $2H > 13$, on $(0.002, 1)$); on $[0, x_c(H))$ disjointness strictly caps the proportion of size-$(\alpha_+ - 1)$ classes below the unconstrained saddle demand; and for every constant $p \in (0, p_{\max}]$ there are explicit subsequences at both cycle endpoints $x \in \{0, 1\}$ where $(\chi - z_n)/\hat\sigma_n \to 0$ in probability even while the width exponent $\frac{1}{2}$ persists.
 \end{enumerate}
 
 \begin{table}[t]
 \centering
-\caption{The behaviour of $\chi$ from $p = 0$ to $p = \frac{1}{2}$, and of $\chi_{\mathrm{eq}}$. Here $A$, $A'$, $c$, $c_0$, and $C$ are fixed, $\varepsilon > 0$ is arbitrary, and $\varpi_n$ is the exponent~\eqref{eq:v4-varpi}. The \emph{phase} is $x_n = \ln\mu_{\alpha_+}/\ln n$, where $\mu_{\alpha_+}$ is the expected number of independent sets of the largest relevant size $\alpha_+$; one passage of $x_n$ through $[0, 1]$, as $\alpha_+$ increases by one, is a \emph{cycle}. The first nine rows hold in both models. (For sequences near $4/\ln n$ that are not covered by the table, Theorem~\ref{thm:v3-dense}\ref{it:v3-gauss} needs $\sigma_{\mathrm{tot}} \gg (\ln n)^2$ in $G(n, m)$ and only $\sigma_{\mathrm{tot}} \to \infty$ in $G(n, p)$.)}
+\caption{The behaviour of $\chi$ from $p = 0$ past $p = \frac{1}{2}$ (to $p_{\max} = 1 - e^{-100/143} \approx 0.503067$), and of $\chi_{\mathrm{eq}}$. Here $A$, $A'$, $c$, $c_0$, and $C$ are fixed, $\varepsilon > 0$ is arbitrary, $H = -1/\ln(1 - p)$, and $\varpi_n$ is the exponent~\eqref{eq:v4-varpi}. The \emph{phase} is $x_n = \ln\mu_{\alpha_+}/\ln n$, where $\mu_{\alpha_+}$ is the expected number of independent sets of the largest relevant size $\alpha_+$; one passage of $x_n$ through $[0, 1]$, as $\alpha_+$ increases by one, is a \emph{cycle}. The first nine rows hold in both models. (For sequences near $4/\ln n$ that are not covered by the table, Theorem~\ref{thm:v3-dense}\ref{it:v3-gauss} needs $\sigma_{\mathrm{tot}} \gg (\ln n)^2$ in $G(n, m)$ and only $\sigma_{\mathrm{tot}} \to \infty$ in $G(n, p)$.)}
 \label{tab:regimes}
 \small
 \setlength{\tabcolsep}{4.5pt}
@@ -129,15 +129,15 @@ $\frac{1}{\ln n}\bigl(4 + A'\frac{\ln\ln n}{\ln n}\bigr) \le p \le \frac{c_0}{\l
 \addlinespace[2.5pt]
 $\frac{c_0}{\ln\ln n}$, $c_0 \ge 2$, and above, $p \to 0$ & width $n^{\varpi_n + o(1)}$ for every $n$; normal if $x_n \to x \in (0, 1)$; for $p = \frac{c_0}{\ln\ln n}$ the scale $\sigma_{\mathrm{tot}}$ fails for infinitely many $n$ & Thms.~\ref{thm:v4-width}--\ref{thm:v4-endpoint} \\
 \addlinespace[2.5pt]
-constant $0 < p \le p_*$ & not concentrated on intervals of length $n^{\varpi_n - \varepsilon}$, every $n$; normal on the scale $\hat\sigma_n$ if $x_n \to x \in (\kappa, 1)$, $\kappa = 0.002$ (not optimised) & Thms.~\ref{thm:v4-width}, \ref{thm:v4-gauss}\textup{(c)} \\
+constant $0 < p \le p_{\max} = 1 - e^{-100/143} \approx 0.503067$ (includes $p = \frac{1}{2}$) & two-sided width $n^{\varpi_n + o(1)}$ for every $n$ (all $x \in [0, 1]$); Gaussian CLT on $\hat\sigma_n$ across $(x_c(H), 1)$ for $2.86 \le 2H \le 13$ ($x_c(1/\ln 2) = 0.029054\ldots$) and $(0.002, 1)$ for $2H > 13$; profile packing kink at $x_c(H)$ and collapse on $\hat\sigma_n$ along explicit subsequences at $x \in \{0, 1\}$ & Thms.~\ref{thm:v4-width}, \ref{thm:v4-gauss}\textup{(c)}, \ref{thm:v5-packing}, Prop.~\ref{prop:v5-wall} \\
 \addlinespace[2.5pt]
 $n^{-2/3}(\ln n)^2 \ll p \le \frac{C}{\ln n}$ & $\chi_{\mathrm{eq}}$ takes two explicit values, every $n$; no change at $\frac{2}{\ln n}$ or $\frac{4}{\ln n}$ & Thms.~\ref{thm:equitable}, \ref{thm:v3-equitable} \\
 \midrule
-$p_* < p \le \frac{1}{2}$, some $n \in [\frac{n_*}{(\ln n_*)^7}, n_*]$ & not concentrated on intervals of length $n^{1/4 - 1/(p\ln n_*) - \varepsilon}$ & Thm.~\ref{thm:v3-dense}\ref{it:v3-plant} \\
+$\frac{4 + \varepsilon}{\ln n_*} \le p \le \frac{1}{2}$, some $n \in [\frac{n_*}{(\ln n_*)^7}, n_*]$ & independent planting-only proof: not concentrated on intervals of length $n^{1/4 - 1/(p\ln n_*) - \varepsilon}$ & Thm.~\ref{thm:v3-dense}\ref{it:v3-plant} \\
 \addlinespace[2.5pt]
 fixed $p \in (0, 1)$, infinitely many $n$ & not concentrated on intervals of length $n^{1/2 - \varepsilon}$ & \cite{HeckelRiordan2023} \\
 \addlinespace[2.5pt]
-$p = \frac{1}{2}$, every $n$ & recent preprints: not concentrated on intervals of length $n^{1/4 - \varepsilon}$; the zigzag conjecture (announced) & \cite{HHKK2026}; \cite{Chan2026} \\
+$p = \frac{1}{2}$, every $n$ & recent preprints: lower width $n^{1/4 - \varepsilon}$~\cite{HHKK2026}; full zigzag width exponents across all $n$ (Lean~4)~\cite{Chan2026}; normal limits for $x > \frac{1}{3}$ in written proofs (\cite[eqs.\ XI(15), X(4)]{Chan2026}, \cite[(4.1), (5.1)]{HHKK2026}) & \cite{HHKK2026}; \cite{Chan2026} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -151,15 +151,15 @@ and we prove that it does, for every sequence with $1 \le p\ln n \le 4$. At $p =
 
 The third landmark has a different cause. The formula for $\sigma_{\mathrm{tot}}$ treats the available large sets as if each of them could be used independently of the others. The classes of a colouring are disjoint, however. A near-minimum colouring asks for about $T = n^{1 - o(1)}$ classes of size $\alpha_+$, and each such set meets on average $P = T\alpha_+^2/n$ others. As long as $P \to 0$ this is harmless, and $P$ stops tending to $0$ at $p = (2 + o(1))/\ln\ln n$. When $P \to \infty$ and the supply $\mu$ is comparable to $T$, only a fraction $O(\frac{\ln P}{P})$ of the demand can be met by disjoint sets. Most additional sets then save nothing, and the leading term of the variance disappears.
 
-The constant $p_* = 1 - e^{-1/6}$, that is, the condition $-1/\ln(1 - p) \ge 6$, is not of this kind. It is a constant of the method: the numerical inequalities of Sections~\ref{sec:v4-sum}--\ref{sec:v4-pairs} are verified for $H := -1/\ln(1 - p) \ge 6$, and the tightest of them, a bound on the supply of large independent sets, first fails near $H = 5.986$ (Remark~\ref{rem:v4-farslack}); Remark~\ref{rem:v4-scope} describes what is missing between $p_*$ and $\frac{1}{2}$. The restriction $x > 0.002$ at constant density is likewise an artefact of the cutoff $\kappa = 0.002$ in~\eqref{eq:v4-aux}. Neither constant has been optimised, and neither is expected to mark a change in the behaviour of $\chi$. By contrast, the values $A = 17$ and $A' = 52$ are exact.
+The constant $p_* = 1 - e^{-1/6}$ of Sections~\ref{sec:v4-sum}--\ref{sec:v4-endpoint} was purely an artefact of a fixed three-layer cutoff ($H \ge 6$), and Section~\ref{sec:v5-phalf} replaces it with a phase-dependent single-cutoff matching sum that crosses $p = \frac{1}{2}$ up to the certified ceiling $p_{\max} = 1 - e^{-100/143} = 0.503067\ldots$ (itself only a sufficient ceiling of our method, not a structural barrier). Likewise, at $p_* = 1 - e^{-1/6}$ the earlier cutoff $x > 0.002$ was an artefact of the v1 price budget, sitting roughly $330$ times above the true packing threshold $x_c(6) \approx 6.0 \times 10^{-6}$. What \emph{is} structural at every constant density is that a positive critical phase $x_c(H) > 0$ remains, growing to $x_c(1/\ln 2) = 0.02905439186640361859\ldots$ at $p = \frac{1}{2}$: below $x_c(H)$, disjoint families of size-$(\alpha_+ - 1)$ independent sets cannot cover the unconstrained saddle demand $B_H(x)$, producing a sharp first-order kink in the typical Gibbs class profile (Theorem~\ref{thm:v5-packing}) and refuting the naive linearisation probe (Proposition~\ref{prop:v5-wall}). Together with $A = 17$, $A' = 52$, and $c_0 = 2$, the packing curve $x_c(H)$ is exact.
 
 \begin{figure}[t]
 \centering
-\begin{tikzpicture}[x=0.925cm, y=1cm, >=Latex, font=\small]
+\begin{tikzpicture}[x=0.875cm, y=1cm, >=Latex, font=\small]
   % Horizontal positions (schematic). Between 2/ln n and p >> 1/ln n the
   % coordinate is linear in 1 - 2/c for p = c/ln n, so the envelopes are straight.
   %  0: 0   1.1: n^{-2/3}(ln n)^2   2.15: n^{-1/2}   4: 2/ln n   6.1: 4/ln n
-  %  8.2: p ln n -> oo   9.3: 2/lnln n   13.3: p_*   15.4: 1/2
+  %  8.2: p ln n -> oo   9.3: 2/lnln n   12.0: p_*   14.6: 1/2   15.4: p_max
   \def\ybase{5.10}
   \def\yq{6.65}   % exponent 1/4
   \def\yh{8.20}   % exponent 1/2
@@ -168,20 +168,19 @@ The constant $p_* = 1 - e^{-1/6}$, that is, the condition $-1/\ln(1 - p) \ge 6$,
   % --- width band ---
   \fill[amber!20] (4,\ybase) -- (8.2,\yh) -- (8.2,\yq) -- (6.1,\ybase) -- cycle;
   \fill[crimson!13] (6.1,\ybase) -- (8.2,\yq) -- (9.3,\yq) -- (9.3,\yh) -- (8.2,\yh) -- (6.1,\yq) -- cycle;
-  \fill[violet!15] (9.3,\yq) rectangle (13.3,\yh);
-  \fill[pattern=north east lines, pattern color=slate!45] (13.3,\yq) rectangle (15.4,\yh);
+  \fill[violet!15] (9.3,\yq) rectangle (15.4,\yh);
 
   % landmark lines
   \foreach \xx in {4, 6.1, 9.3} {
     \draw[crimson, line width=0.9pt] (\xx,\ybase-2.62) -- (\xx,\ytop);
   }
-  \draw[slate!70, line width=0.6pt, densely dashed] (13.3,\ybase-2.62) -- (13.3,\ytop);
+  \draw[slate!65, line width=0.55pt, densely dotted] (12.0,\ybase-2.62) -- (12.0,\ytop);
+  \draw[navy!80, line width=0.7pt, densely dashed] (15.4,\ybase-2.62) -- (15.4,\ytop);
 
   % envelopes
   \draw[tealcol, line width=2.4pt] (0,\ybase) -- (4,\ybase);
-  \draw[crimson!85!black, line width=1.2pt] (4,\ybase) -- (8.2,\yh) -- (9.3,\yh);
-  \draw[crimson!85!black, line width=1.2pt, dashed] (9.3,\yh) -- (13.3,\yh);
-  \draw[navy, line width=1.2pt] (4,\ybase) -- (6.1,\ybase) -- (8.2,\yq) -- (13.3,\yq);
+  \draw[crimson!85!black, line width=1.2pt] (4,\ybase) -- (8.2,\yh) -- (15.4,\yh);
+  \draw[navy, line width=1.2pt] (4,\ybase) -- (6.1,\ybase) -- (8.2,\yq) -- (15.4,\yq);
 
   % exponent axis
   \draw[->, line width=0.7pt] (0,\ybase) -- (0,\ytop+0.12);
@@ -196,15 +195,15 @@ The constant $p_* = 1 - e^{-1/6}$, that is, the condition $-1/\ln(1 - p) \ge 6$,
   \node[tealcol!85!black, font=\footnotesize, above=2pt] at (2.06,\ybase) {bounded width};
   \node[crimson!85!black, font=\footnotesize, anchor=south east] at (7.16,7.42) {$\frac12-\frac1c$};
   \node[navy, font=\footnotesize, anchor=north west] at (7.12,5.80) {$\frac14-\frac1c$};
-  \node[font=\footnotesize, align=center] at (11.3,7.90) {$\frac12\max(x,1-x)$};
-  \node[font=\scriptsize, align=center, inner sep=0pt] at (11.3,7.18) {upper bound only for\\$p \to 0$, or for constant $p$\\with $0.002 < x < 1$};
-  \node[font=\scriptsize, align=center, fill=white, inner sep=1.5pt] at (14.35,7.425) {inf.\ often: not\\on $n^{1/2-\varepsilon}$ \cite{HeckelRiordan2023}};
-  \node[font=\scriptsize, align=center] at (14.35,5.95) {some $n$ near\\each $n_*$: not\\on $n^{1/4-\varepsilon}$};
+  \node[font=\footnotesize, align=center] at (12.35,7.90) {$\frac12\max(x,1-x)$};
+  \node[font=\scriptsize, align=center, inner sep=0pt] at (12.35,7.18) {both lower and upper\\width exponents for every $n$\\through $p_{\max} > \frac12$};
 
   % landmark captions
   \node[crimson!90!black, font=\footnotesize, align=center, above=1pt] at (4,\ytop) {\textbf{(i)} cutoff\\$A=17$};
   \node[crimson!90!black, font=\footnotesize, align=center, above=1pt] at (6.1,\ytop) {\textbf{(ii)} cutoff\\$A'=52$};
   \node[crimson!90!black, font=\footnotesize, align=center, above=1pt] at (9.3,\ytop) {\textbf{(iii)} crowding\\of large sets};
+  \node[slate!85!black, font=\scriptsize, align=center, above=1pt] at (12.0,\ytop) {Lean~4\\limit $p_*$};
+  \node[navy!85!black, font=\scriptsize, align=center, above=1pt] at (15.4,\ytop) {$p_{\max} > \frac12$};
 
   % --- track 1: limit law of chi ---
   \def\ta{3.58} \def\tb{4.74}
@@ -218,13 +217,11 @@ The constant $p_* = 1 - e^{-1/6}$, that is, the condition $-1/\ln(1 - p) \ge 6$,
   \fill[crimson!11] (6.15,\ta) rectangle (9.25,\tb);
   \draw[crimson!80!black, line width=0.7pt] (6.15,\ta) rectangle (9.25,\tb);
   \node[font=\footnotesize, align=center] at (7.7,4.16) {\textbf{normal}, every $n$,\\scale $\sigma_{\mathrm{tot}}$};
-  \fill[violet!13] (9.35,\ta) rectangle (13.25,\tb);
-  \draw[violet!80!black, line width=0.7pt] (9.35,\ta) rectangle (13.25,\tb);
+  \fill[violet!13] (9.35,\ta) rectangle (15.35,\tb);
+  \draw[violet!80!black, line width=0.7pt] (9.35,\ta) rectangle (15.35,\tb);
   \draw[violet!80!black, line width=0.5pt, densely dotted] (11.18,\ta) -- (11.18,\tb);
   \node[font=\scriptsize, align=center, inner sep=0pt] at (10.26,4.16) {$p \to 0$:\\normal for\\$x \in (0,1)$};
-  \node[font=\scriptsize, align=center, inner sep=0pt] at (12.21,4.16) {constant $p$:\\$x \in (0.002,1)$,\\scale $\hat\sigma_n$};
-  \draw[slate!70, line width=0.6pt, densely dashed] (13.35,\ta) rectangle (15.4,\tb);
-  \node[font=\footnotesize, align=center] at (14.37,4.16) {open};
+  \node[font=\scriptsize, align=center, inner sep=0pt] at (13.26,4.16) {constant $p \le p_{\max}$ (incl.\ $\frac12$):\\\textbf{normal} on $(x_c(H),1)$ ($2H \le 13$),\\$(0.002,1)$ ($2H > 13$); kink at $x_c$};
 
   % --- track 2: equitable ---
   \node[anchor=east, font=\footnotesize] at (-0.10,2.93) {$\chi_{\mathrm{eq}}$};
@@ -235,7 +232,7 @@ The constant $p_* = 1 - e^{-1/6}$, that is, the condition $-1/\ln(1 - p) \ge 6$,
   \node[font=\footnotesize, anchor=west] at (7.02,2.93) {up to $C/\ln n$};
 
   % --- density axis ---
-  \draw[->, line width=0.8pt] (0,\ybase-2.95) -- (15.75,\ybase-2.95) node[right, font=\footnotesize] {$p$};
+  \draw[->, line width=0.8pt] (0,\ybase-2.95) -- (15.85,\ybase-2.95) node[right, font=\footnotesize] {$p$};
   \foreach \xx/\lbl in {
     0/{$0$},
     1.1/{$\frac{(\ln n)^2}{n^{2/3}}$},
@@ -244,8 +241,9 @@ The constant $p_* = 1 - e^{-1/6}$, that is, the condition $-1/\ln(1 - p) \ge 6$,
     6.1/{$\frac{4}{\ln n}$},
     8.2/{$\gg\frac{1}{\ln n}$},
     9.3/{$\frac{2}{\ln\ln n}$},
-    13.3/{$p_*$},
-    15.4/{$\frac12$}
+    12.0/{$p_*$},
+    14.6/{$\frac12$},
+    15.4/{$p_{\max}$}
   } {
     \draw[line width=0.7pt] (\xx,\ybase-3.03) -- (\xx,\ybase-2.87);
     \node[font=\footnotesize, anchor=north] at (\xx,\ybase-3.08) {\lbl};
@@ -259,12 +257,10 @@ The constant $p_* = 1 - e^{-1/6}$, that is, the condition $-1/\ln(1 - p) \ge 6$,
     node[midway, below=4pt, font=\scriptsize] {Thm.~\ref{thm:v3-transition}};
   \draw[decorate, decoration={brace, amplitude=3.5pt, mirror}, slate, line width=0.6pt] (6.15,1.32) -- (9.25,1.32)
     node[midway, below=4pt, font=\scriptsize] {Thms.~\ref{thm:v3-dense}, \ref{thm:v4-gauss}\textup{(b)}};
-  \draw[decorate, decoration={brace, amplitude=3.5pt, mirror}, slate, line width=0.6pt] (9.35,1.32) -- (13.25,1.32)
-    node[midway, below=4pt, font=\scriptsize] {Thms.~\ref{thm:v4-width}--\ref{thm:v4-endpoint}};
-  \draw[decorate, decoration={brace, amplitude=3.5pt, mirror}, slate, line width=0.6pt] (13.35,1.32) -- (15.4,1.32)
-    node[midway, below=4pt, font=\scriptsize] {Thm.~\ref{thm:v3-dense}\ref{it:v3-plant}};
+  \draw[decorate, decoration={brace, amplitude=3.5pt, mirror}, slate, line width=0.6pt] (9.35,1.32) -- (15.35,1.32)
+    node[midway, below=4pt, font=\scriptsize] {Thms.~\ref{thm:v4-compare}--\ref{thm:v5-packing} (Lean~4 up to $p_*$, ball-certified past $\frac12$ to $p_{\max}$)};
 \end{tikzpicture}
-\caption{Phase diagram of $\chi$ (schematic; for $p = c/\ln n$ with $c \ge 2$ the horizontal coordinate is linear in $1/c$, and the rest of the axis is not to scale). \emph{Top:} the largest and the smallest exponent $\varpi$ of the width $n^{\varpi + o(1)}$ as $n$ runs through one cycle of $\alpha_+$. For $2 < c < 4$ the smallest exponent is $0$, and two values suffice on a set of $n$ of density $\frac{4}{c} - 1$. Above the critical window at $\frac{4}{\ln n}$ the width tends to infinity for every $n$. If $p\ln n \to \infty$ and $p \to 0$, the exponent at phase $x$ is $\frac{1}{2}\max(x, 1 - x)$. For constant $p \le p_*$ the lower bound holds at every phase, and the upper bound for $0.002 < x < 1$; the dashed edge marks this restriction. For $p_* < p \le \frac{1}{2}$ the hatched region is not a two-sided law. \emph{Middle:} the limit law of $\chi$. Between (i) and (ii) there are two values or a normal law, except at transition phases, where $\sigma_n$ stays bounded away from $0$ and $\infty$ and the limits are rounded normal laws. To the right of (iii), as long as $p \to 0$, the scale $\sigma_{\mathrm{tot}}$ is correct away from the ends of the cycle; for $p = c_0/\ln\ln n$ with fixed $c_0 \ge 2$ it fails near the ends for infinitely many $n$. For constant $p \le p_*$ the scale is $\hat\sigma_n$. \emph{Bottom:} the equitable chromatic number, for which nothing changes at (i) or (ii); here $C$ is any constant.}
+\caption{Phase diagram of $\chi$ (schematic; for $p = c/\ln n$ with $c \ge 2$ the horizontal coordinate is linear in $1/c$, and the rest of the axis is not to scale). \emph{Top:} the largest and the smallest exponent $\varpi$ of the width $n^{\varpi + o(1)}$ as $n$ runs through one cycle of $\alpha_+$. For $2 < c < 4$ the smallest exponent is $0$, and two values suffice on a set of $n$ of density $\frac{4}{c} - 1$. Above the critical window at $\frac{4}{\ln n}$ the width tends to infinity for every $n$. Once $p\ln n \to \infty$ through the sufficient ceiling $p_{\max} = 1 - e^{-100/143} = 0.503067\ldots$ (including $p = \frac{1}{2}$), both lower and upper width exponents equal $\frac{1}{2}\max(x, 1 - x)$ at every phase $x \in [0, 1]$ (Theorem~\ref{thm:v4-width}). \emph{Middle:} the limit law of $\chi$. Between (i) and (ii) there are two values or a normal law, except at transition phases where rounded normal laws arise. To the right of (iii), while $p \to 0$, the scale $\sigma_{\mathrm{tot}}$ holds in $(0, 1)$ and fails infinitely often at $p = c_0/\ln\ln n$ ($c_0 \ge 2$). For constant $p \le p_{\max}$, the Gaussian law on the discrete scale $\hat\sigma_n$ holds across $(x_c(H), 1)$ for $2.86 \le 2H \le 13$ (and $(0.002, 1)$ for $2H > 13$), with a profile packing kink at $x_c(H)$ ($x_c(1/\ln 2) = 0.029054\ldots$ at $p = \frac{1}{2}$) and collapse on $\hat\sigma_n$ along explicit subsequences at $x \in \{0, 1\}$. \emph{Bottom:} the equitable chromatic number, for which nothing changes at (i) or (ii).}
 \label{fig:phase-diagram}
 \end{figure}
 
@@ -282,7 +278,7 @@ Theorems~\ref{thm:main1}--\ref{thm:harvest} concern $p \le (2 - \varepsilon)/\ln
 
 Theorems~\ref{thm:v3-transition}--\ref{thm:v3-equitable} concern the first two landmarks. Theorem~\ref{thm:v3-transition} settles all sequences with $1 \le p\ln n \le 4$. For denser graphs the fluctuations in the number of independent sets of size $\alpha_+ - 1$ become comparable to or larger than those of size $\alpha_+$ for some $n$. Theorem~\ref{thm:v3-dense}\ref{it:v3-gauss}--\ref{it:v3-window2} gives a normal law for \emph{every} $n$ in both models whenever $p\ln n \ge 4 + A'\frac{\ln\ln n}{\ln n}$ (fixed $A' > 52$) and $p = o(1/\ln\ln n)$, and settles the critical window at $4/\ln n$. A third size of independent set does not open another window: nothing further happens at $c = 8$, or at any other fixed $c > 4$. Equitable colourings use only classes of size about $n/k$, and independent sets of that size are plentiful. Accordingly $\chi_{\mathrm{eq}}$ keeps its two values up to $C/\ln n$ for every fixed $C$ (Theorem~\ref{thm:v3-equitable}).
 
-Theorems~\ref{thm:v4-compare}--\ref{thm:v4-endpoint} concern the third landmark and constant densities. Theorem~\ref{thm:v4-compare} compares $\{\chi \le k\}$ with the sign of an explicit random sum for $c/\ln\ln n \le p \le p_*$. Both Theorem~\ref{thm:v4-width} and Theorem~\ref{thm:v4-gauss} start above the window at $4/\ln n$, that is, at $\frac{1}{\ln n}(4 + A'\frac{\ln\ln n}{\ln n})$ with fixed $A' > 52$. Theorem~\ref{thm:v4-width} gives the width of $\chi$ for every $n$, up to factors $n^{o(1)}$, if $p \to 0$, and a lower bound of the same form for every $n$ at constant $p \le p_*$. Theorem~\ref{thm:v4-gauss} gives normal limits above that lower threshold: for every $n$ up to $c_0/\ln\ln n$ with $c_0 < 2$, in the interior of the cycle for all $p \to 0$ with $p \ge \frac{1}{\ln n}(4 + A'\frac{\ln\ln n}{\ln n})$ ($A' > 52$), and at constant $p \le p_*$, for phases in $(0.002, 1)$, on a modified scale. Theorem~\ref{thm:v4-endpoint} shows that the first of these statements cannot be extended to $c_0 \ge 2$. For $p_* < p \le \frac{1}{2}$ we have a weaker result, for suitable $n$ only, which holds throughout $(4 + \varepsilon)/\ln n_* \le p \le \frac{1}{2}$ and is proved by a different argument (Theorem~\ref{thm:v3-dense}\ref{it:v3-plant}).
+Theorems~\ref{thm:v4-compare}--\ref{thm:v5-packing}, together with Corollary~\ref{cor:v5-hard-ceiling} and Propositions~\ref{prop:v5-wall}--\ref{prop:v5-barriers}, concern the third landmark and constant densities past $p = \frac{1}{2}$ up to $p_{\max} = 1 - e^{-100/143} = 0.503067\ldots$. Theorem~\ref{thm:v4-compare} compares $\{\chi \le k\}$ with the sign of an explicit random matching sum for $c/\ln\ln n \le p \le p_{\max}$ (using the fixed three-layer cutoff for $p \le p_* = 1 - e^{-1/6}$, and a phase-dependent single-cutoff scheme on the overlapping range $1.43 \le H \le 6.5$). Both Theorem~\ref{thm:v4-width} and Theorem~\ref{thm:v4-gauss} start above the window at $4/\ln n$, that is, at $\frac{1}{\ln n}(4 + A'\frac{\ln\ln n}{\ln n})$ with fixed $A' > 52$. Theorem~\ref{thm:v4-width} determines the width of $\chi$ up to factors $n^{o(1)}$ (both lower and upper bounds) for every $n$ through $p_{\max}$ (all phases $x \in [0, 1]$, including every constant $p \in (0, p_{\max}]$ and $p = \frac{1}{2}$). Theorem~\ref{thm:v4-gauss} gives normal limits above that lower threshold: for every $n$ up to $c_0/\ln\ln n$ with $c_0 < 2$, in $(0, 1)$ for all $p \to 0$, and, on the discrete scale $\hat\sigma_n$ at constant density, across the entire strict unpacked interior $(x_c(H), 1)$ for $2.86 \le 2H \le 13$ (including $p = \frac{1}{2}$) and on $(0.002, 1)$ for bounded $2H > 13$. Theorem~\ref{thm:v4-endpoint} shows that the $c_0 < 2$ threshold at $2/\ln\ln n$ is sharp. Theorem~\ref{thm:v5-packing} identifies the unique critical packing phase $x_c(H)$ ($x_c(1/\ln 2) = 0.02905439186640361859\ldots$ at $p = \frac{1}{2}$) and the exact typical Gibbs colour-class profile; Corollary~\ref{cor:v5-hard-ceiling} establishes a hard packing ceiling for every proper colouring; Proposition~\ref{prop:v5-wall} proves the probe obstruction on $(0, x_c(H))$ and explicit constant-density endpoint collapse on $\hat\sigma_n$ at both $x \in \{0, 1\}$; and Proposition~\ref{prop:v5-barriers} pins down the exact density barriers for multi-size saddles and the original centring band. Independently of the second-moment machinery, Theorem~\ref{thm:v3-dense}\ref{it:v3-plant} proves anti-concentration for selected $n$ throughout $(4 + \varepsilon)/\ln n_* \le p \le \frac{1}{2}$ by planting alone.
 
 % ---------------------------------------------------------------------
 \subsection{Main Results}
@@ -518,18 +514,33 @@ Fix $C > 0$ and let $n^{-2/3}(\ln n)^2 \ll p(n) \le C/\ln n$. With $K_{\mathrm{e
 \end{theorem}
 
 \medskip
-The remaining theorems continue the picture through all $p = o(1)$ and up to the constant
+The remaining theorems continue the picture through all $p = o(1)$ and past $p = \frac{1}{2}$ up to the constant
 \begin{equation}\label{eq:v4-pstar}
-p_* := 1 - e^{-1/6} = 0.153518\ldots, \qquad\text{that is, } H \ge 6 .
+\begin{gathered}
+p_{\max} := 1 - e^{-100/143} = 0.5030673123\ldots \;>\; \tfrac{1}{2} \quad (H \ge 1.43),\\
+p_* := 1 - e^{-1/6} = 0.153518\ldots \quad (H \ge 6) .
+\end{gathered}
 \end{equation}
-They compare $\chi$ with the root of a random sum. Let a \emph{label} be an independent set of size $\alpha_+$, $\alpha_+ - 1$, or $\alpha_+ - 2$, and a \emph{matching} a set $M$ of pairwise disjoint labels. Let $S(v, j)$ be the saddle-point upper bound~\eqref{eq:v4-saddle} for the logarithm of the expected number of proper partitions of $v$ vertices into $j$ nonempty classes of size at most $\alpha_+ - 3$. Put
+They compare $\chi$ with the root of a random matching sum, defined piecewise in $H$ and (for $p > p_*$) in the phase. Write $\mu_{\alpha_+} = n^{x_n}$ and $X_n := \max(0, \min(1, x_n))$. For $p \le p_*$ ($H \ge 6$) we use the fixed three-layer sum of Sections~\ref{sec:v4-sum}--\ref{sec:v4-endpoint}: a \emph{label} is an independent set of size $\alpha_+$, $\alpha_+ - 1$, or $\alpha_+ - 2$, a \emph{matching} is a set $M$ of pairwise disjoint labels, $S_d(v, j)$ is the saddle-point upper bound~\eqref{eq:v4-saddle} for the logarithm of the expected number of proper partitions of $v$ vertices into $j$ nonempty classes of size at most $d = \alpha_+ - 3$, and
 \begin{equation}\label{eq:v4-Fintro}
-\mathfrak{F}_k(G) := \ln\sum_{|M| \le n/(s_0H^4)}\exp S\Bigl(n - \Bigl|\bigcup M\Bigr|,\ k - |M|\Bigr),
+\mathfrak{F}_k(G) := \ln\sum_{|M| \le n/(s_0H^4)}\exp S_{\alpha_+ - 3}\Bigl(n - \Bigl|\bigcup M\Bigr|,\ k - |M|\Bigr) .
 \end{equation}
-where $M$ runs over the matchings in $G$. Thus $e^{\mathfrak{F}_k}$ estimates the number of $k$-colourings, given the labels. We write $\Prob_p$ and $\Exp_p$ for $G(n, p)$.
+For $p_* < p \le p_{\max}$ (and in fact throughout the overlapping range $1.43 \le H \le 6.5$, i.e.\ $2.86 \le 2H \le 13$, where both definitions satisfy Theorem~\ref{thm:v4-compare} on $6 \le H \le 6.5$), we use the phase-dependent single-cutoff matching sum of Section~\ref{sec:v5-phalf}: set
+\begin{equation}\label{eq:v5-branch-intro}
+(r, \kappa_n) := \begin{cases}
+(3,\, 0.468) & \text{if } X_n \le 0.16,\\
+\bigl(2,\, \min(0.497 X_n,\, 0.39)\bigr) & \text{if } X_n > 0.16,
+\end{cases}
+\qquad \nu := 1 - e^{-\kappa_n/(2H)}, \qquad m_0 := \Bigl\lfloor\frac{n\nu}{s_0}\Bigr\rfloor,
+\end{equation}
+let the label set be the phase-dependent family of independent sets of sizes $\{\alpha_+, \dots, \alpha_+ - r + 1\}$ with residual cap $d := \alpha_+ - r$, and define
+\begin{equation}\label{eq:v5-F}
+\mathfrak{F}_k(G) := \ln\sum_{\substack{M\text{ available}\\ |M| \le m_0}}\exp S_{\alpha_+ - r}\Bigl(n - \Bigl|\bigcup M\Bigr|,\ k - |M|\Bigr) .
+\end{equation}
+In both regimes $e^{\mathfrak{F}_k}$ estimates the number of $k$-colourings given the labels. To make $\mathfrak{F}_k$ and $z_n$ unambiguously defined for arbitrary varying sequences $p(n) \le p_{\max}$, we fix~\eqref{eq:v4-Fintro} when $p(n) \le p_*$ and~\eqref{eq:v5-F} when $p_* < p(n) \le p_{\max}$ (with the phase branch in~\eqref{eq:v5-F} determined by $X_n \le 0.16$ versus $X_n > 0.16$). We write $\Prob_p$ and $\Exp_p$ for $G(n, p)$.
 
 \begin{theorem}[Comparison with a matching sum]\label{thm:v4-compare}
-Fix $c > 0$, and let $C_{\mathrm b}$ be a sufficiently large constant. Uniformly over $\frac{c}{\ln\ln n} \le p \le p_*$ and all integers $k$ with $|\frac{n}{k} - s_0| \le C_{\mathrm b}\frac{\ln\ln n}{\ln n}$,
+Fix $c > 0$, and let $C_{\mathrm b}$ be a sufficiently large constant. Uniformly over $\frac{c}{\ln\ln n} \le p \le p_{\max}$ and all integers $k$ with $|\frac{n}{k} - s_0| \le C_{\mathrm b}\frac{\ln\ln n}{\ln n}$, with $\mathfrak{F}_k$ given by~\eqref{eq:v4-Fintro} for $p \le p_*$ and by~\eqref{eq:v5-F} for $p_* < p \le p_{\max}$ (and for every $1.43 \le H \le 6.5$),
 \begin{equation}\label{eq:v4-compare}
 \Prob_p\bigl(\mathfrak{F}_k \ge (\ln n)^{12}\bigr) - o(1) \;\le\; \Prob_p(\chi \le k) \;\le\; \Prob_p\bigl(\mathfrak{F}_k \ge -(\ln n)^{12}\bigr) + o(1) .
 \end{equation}
@@ -538,24 +549,33 @@ The corresponding inclusions of events hold outside sets of probability $o(1)$.
 
 The error terms in~\eqref{eq:v4-compare} include the probability of an independent set of size $\alpha_+ + 1$. We bound it by $\mu_{\alpha_+ + 1} < 1/\ln\ln n$, and for this reason the proof cannot give an error better than $O(1/\ln\ln n)$. We claim no rate for the other error terms or for the limit laws below.
 
-Write $\mu_{\alpha_+} = n^{x_n}$ and $h_n := 2H/\ln n$, and put
+To state the constant-density packing threshold, let $Z_H(z) := \sum_{j \ge 0} e^{zj - j^2/(2H)}$, and for $m > 0$ let $P_{H, m}(j) := e^{zj - j^2/(2H)} / Z_H(z)$ at the unique real tilt $z$ solving $(\ln Z_H)'(z) = m$. Put
+\begin{equation}\label{eq:v5-BJI}
+\begin{gathered}
+B_H(x) := P_{H, 2H - x}(0), \qquad
+I(t) := t + (1 - t)\ln(1 - t), \\
+J_H(t) := \frac{2H\,I(t)}{t} \quad (t \in (0, 1]), \qquad J_H(0) := 0 .
+\end{gathered}
+\end{equation}
+By Theorem~\ref{thm:v5-packing}\textup{(a)}, for every $H \ge 1.43$ (every $p \in (0, p_{\max}]$) the equation $J_H(B_H(x)) = x$ has a unique solution $x_c(H) \in (0, 0.04)$, with $J_H(B_H(x)) < x$ on $(x_c(H), 1]$ and $J_H(B_H(x)) > x$ on $[0, x_c(H))$. At $p = \frac{1}{2}$ ($H = 1/\ln 2$), $x_c(1/\ln 2) = 0.02905439186640361859\ldots$; at $p_* = 1 - e^{-1/6}$, $x_c(6) \approx 6.0 \times 10^{-6}$.
+
+Write $h_n := 2H/\ln n$, and put
 \begin{equation}\label{eq:v4-varpi}
 \varpi_n := \tfrac{1}{2}\max\bigl(\min(x_n,\ 2 - 2h_n - x_n),\ 1 - 2h_n - x_n\bigr) .
 \end{equation}
 All limits of the \emph{phase} $x_n$ lie in $[0, 1]$. For $p = c/\ln n$ with fixed $c$ we have $h_n \to \frac{2}{c}$. If $p\ln n \to \infty$, then $h_n \to 0$ and $\varpi_n = \frac{1}{2}\max(x_n, 1 - x_n) + o(1)$, so $\varpi_n$ lies between $\frac{1}{4} - o(1)$ and $\frac{1}{2} + o(1)$.
 
 \begin{theorem}[Width at every $n$]\label{thm:v4-width}
-Let $p = p(n)$ satisfy $\frac{1}{\ln n}(4 + A'\frac{\ln\ln n}{\ln n}) \le p \le p_*$ for all $n$, with a fixed $A' > 52$. Let $G = G(n, p)$ or $G = G(n, \lfloor pN\rfloor)$, and let $\varepsilon > 0$ be fixed. As $n \to \infty$ through all integers,
+Let $p = p(n)$ satisfy $\frac{1}{\ln n}(4 + A'\frac{\ln\ln n}{\ln n}) \le p \le p_{\max}$ for all $n$, with a fixed $A' > 52$. Let $G = G(n, p)$ or $G = G(n, \lfloor pN\rfloor)$, and let $\varepsilon > 0$ be fixed. There are deterministic reals $z_n$, the same for both models, such that as $n \to \infty$ through \emph{all} integers (covering every phase $x \in [0, 1]$),
 \begin{equation}\label{eq:v4-widthlower}
-\sup_{y \in \mathbb{R}}\Prob\bigl(y \le \chi(G) \le y + n^{\varpi_n - \varepsilon}\bigr) \to 0 .
+\sup_{y \in \mathbb{R}}\Prob\bigl(y \le \chi(G) \le y + n^{\varpi_n - \varepsilon}\bigr) \to 0
 \end{equation}
-If $p \to 0$, there are deterministic reals $z_n$, the same for both models, with
+and
 \begin{equation}\label{eq:v4-widthupper}
 \Prob\bigl(|\chi(G) - z_n| > n^{\varpi_n + \varepsilon}\bigr) \to 0 .
 \end{equation}
+In particular, for any fixed $0 < u < v < 1$, the quantiles $Q_n(u) := \inf\{j : \Prob(\chi(G) \le j) \ge u\}$ satisfy $Q_n(v) - Q_n(u) = n^{\varpi_n + o(1)}$, and the shortest interval carrying any fixed probability mass in $(0, 1)$ has length $n^{\varpi_n + o(1)}$.
 \end{theorem}
-
-For constant $p \le p_*$ the upper bound~\eqref{eq:v4-widthupper} holds along subsequences with $x_n \to x \in (0.002, 1)$, by part~(c) of the next theorem. The value $0.002$ is the cutoff $\kappa$ of~\eqref{eq:v4-aux}, not a distinguished phase.
 
 For the limit laws at constant $p$ the scale $\sigma_{\mathrm{tot}}$, which is computed from the Gaussian approximation $T_j$, has to be replaced by its exact discrete counterpart. Let $\hat\pi$ be the distribution on $\{1, \dots, \alpha_+ - 1\}$ with mean $n/z_n$ and weights proportional to $e^{\tau i - qB_i}/i!$, where $q = 1/H$ and $B_i = \binom{i}{2}$, let $\hat\pi_{\alpha_+}$ be given by the same formula, and put
 \begin{equation}\label{eq:v4-sigmahat}
@@ -572,7 +592,7 @@ Let $p = p(n)$ be as in Theorem~\ref{thm:v4-width}, and let $G = G(n, p)$ or $G 
 2H - \ln\ln n - \tfrac{1}{2}\ln H \to +\infty,
 \end{equation}
 then the same limit law holds as $n \to \infty$ through all integers. This includes every sequence with $p \le c_0/\ln\ln n$ for a fixed $c_0 < 2$.
-\item \emph{(Constant density.)} If $H$ is bounded, in particular for constant $p \le p_*$, then $(\chi(G) - z_n)/\hat\sigma_n \xrightarrow{d} \mathcal{N}(0, 1)$ along every subsequence with $x_n \to x$ and $0.002 < x < 1$.
+\item \emph{(Constant density, unpacked interior.)} If $H_n \ge 1.43$ is bounded, then $(\chi(G) - z_n)/\hat\sigma_n \xrightarrow{d} \mathcal{N}(0, 1)$ along every subsequence with $H_n \to H$ and $x_n \to x$ such that $x_c(H) < x < 1$ when $2.86 \le 2H \le 13$ (in particular, for every constant $p \in [1 - e^{-2/13}, p_{\max}]$, including $0.02905439186640361859\ldots < x < 1$ at $p = \frac{1}{2}$), and $0.002 < x < 1$ when $2H > 13$.
 \end{enumerate}
 \end{theorem}
 
@@ -597,6 +617,68 @@ Then, in both models and with the centre $z_n$ of Theorem~\ref{thm:v4-gauss}, al
 
 Theorems~\ref{thm:v4-gauss}\textup{(b)} and~\ref{thm:v4-endpoint}\textup{(b)} together locate the change exactly at the constant $2$: on $p = c_0/\ln\ln n$ the normal law on the scale $\sigma_{\mathrm{tot}}$ holds for every $n$ if $c_0 < 2$, and not if $c_0 \ge 2$. In the window~\eqref{eq:v4-window}, which has width $O(\frac{\ln P}{\ln n})$ in the phase, we do not identify the correct smaller scale or a limit law. Theorem~\ref{thm:v4-width} is not affected, since the loss is a factor $n^{o(1)}$.
 
+At constant density $p \in (0, p_{\max}]$, the same disjointness constraint produces a sharp first-order transition inside every cycle of $\alpha_+$. The next four results (proved in Section~\ref{sec:v5-phalf}) characterise the typical colour-class profile, the hard packing ceiling for all proper colourings, the constant-density obstructions on $(0, x_c(H))$ and at $x \in \{0, 1\}$, and the exact density barriers of multi-size saddles.
+
+\begin{theorem}[Typical colour-class profile and sharp packing transition]\label{thm:v5-packing}
+Let $p \in (0, p_{\max}]$ be fixed (so $H = -1/\ln(1 - p) \ge 1.43$), and consider any subsequence with $x_n \to x \in [0, 1]$ and any integer $k$ in the band of Theorem~\ref{thm:v4-compare}.
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item \emph{(Unique critical packing phase.)} For every $H \ge 1.43$, the equation $J_H(B_H(x)) = x$ has a unique solution $x_c(H) \in (0, 0.04)$, with $J_H(B_H(x)) > x$ for $x \in [0, x_c(H))$ and $J_H(B_H(x)) < x$ for $x \in (x_c(H), 1]$. At $p = \frac{1}{2}$ ($H = 1/\ln 2$),
+\[
+x_c(1/\ln 2) \;=\; 0.02905439186640361859\ldots .
+\]
+\item \emph{(Limiting Gibbs class profile with a first-order kink.)} Assume $2.86 \le 2H \le 13$ (i.e.\ $1 - e^{-2/13} \le p \le p_{\max}$, overlapping $p_*$ and covering $p = \frac{1}{2}$). Sample $G \sim G(n, p)$ (or independent labels with the true marginals), and draw a matching $M$ with probability proportional to its summand $w_M$ in the matching sum $R = e^{\mathfrak{F}_k}$ of~\eqref{eq:v5-F}. Let $t_p(x) := J_H^{-1}(x) \in [0, 1]$ (unique since $J_H(t) = 2H\sum_{j \ge 1} t^j/[j(j + 1)]$ is strictly increasing, with $t_p(0) = 0$), and put
+\begin{equation}\label{eq:v5-profile-intro}
+t := \min\bigl(B_H(x),\, t_p(x)\bigr), \qquad
+u := (1 - t)\,P_{H,\,(2H - x)/(1 - t) - 1}(0) .
+\end{equation}
+Then whp over $G$, for every fixed $\varepsilon > 0$, outside a posterior set of mass $e^{-\Omega_\varepsilon(k)}$: the fraction $|M_{\alpha_+}|/k$ of size-$\alpha_+$ labels lies below $\varepsilon$, the fraction $|M_{\alpha_+ - 1}|/k$ lies within $\varepsilon$ of $t$, the completed class proportion at size $\alpha_+ - 2$ (labels plus residual classes) lies within $\varepsilon$ of $u$, and for every fixed $j \ge 1$ the completed proportion at size $\alpha_+ - 1 - j$ lies within $\varepsilon$ of $(1 - t)\,P_{H,\,(2H - x)/(1 - t) - 1}(j - 1)$. In particular, packing binds strictly ($t = t_p(x) < B_H(x)$) if and only if $0 \le x < x_c(H)$, creating a first-order kink at $x_c(H)$ in the limiting class profile.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Hard packing ceiling, every near-optimal colouring, centre, and equitable separation]\label{cor:v5-hard-ceiling}
+Let $p \in [1 - e^{-2/13}, p_{\max}]$ be fixed ($2.86 \le 2H \le 13$; part~\textup{(a)} holds for every fixed $p \in (0, 1)$), let $x_n \to x \in [0, 1]$, and let $k_0 := n/s_0$, $m := 2H - x$, and $f^t$ and $D_* := D_{\mathrm{KL}}(f^t \,\|\, P_{H, m})$ be as in Theorem~\ref{thm:v5-packing}. The following hold in both $G(n, p)$ and $G(n, \lfloor pN \rfloor)$.
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item \emph{(Hard packing ceiling.)} For every fixed $\varepsilon > 0$, outside an event of probability $e^{-\Omega_\varepsilon(n)}$, \emph{no} proper $k$-colouring of $G$ in the band---typical or adversarial---contains more than $\varepsilon k_0$ classes of size $\alpha_+$ or more than $(t_p(x) + \varepsilon)k_0$ classes of size $\alpha_+ - 1$. In particular, for $0 \le x < x_c(H)$ no proper $k$-colouring can achieve the unconstrained saddle proportion $B_H(x)$.
+\item \emph{(Every near-optimal colouring.)} For any deterministic sequence $0 \le u_n = o(k_0/D)$, whp \emph{every} proper $k$-colouring of $G$ with $\chi(G) \le k \le \chi(G) + u_n$ has empirical class-size distribution (indexed by $j = \alpha_+ - 1 - i$, zero at $j < 0$) and empirical vertex-fraction distribution within $o(1)$ in total variation of $f^t$. As a function of $x$, the proportion $t(x) = \min(B_H(x), t_p(x))$ is continuous with a strict downward slope jump at $x_c(H)$ (from $1/J_H'(B_H(x_c))$ to $B_H'(x_c)$).
+\item \emph{(Exact centre to order $o(n/(\ln n)^3)$.)} With $z = z(H, m)$ the tilt of $P_{H, m}$, the deterministic centre $z_n$ satisfies
+\begin{equation}\label{eq:v5-centre-asymp}
+z_n \;=\; k_0 + \frac{k_0}{D}\Bigl[\tfrac{1}{2}\ln(2\pi s_0) - 1 - \frac{m^2}{2H} - \ln Z_H(z) + zm + D_* + o(1)\Bigr],
+\end{equation}
+where the packing penalty $D_*$ vanishes for $x \ge x_c(H)$, is strictly positive for $x < x_c(H)$, and joins $C^1$-smoothly at $x_c(H)$.
+\item \emph{(Quantitative equitable separation.)} Let $g$ be the distribution on $\{\lfloor m\rfloor, \lceil m\rceil\}$ with mean $m$. Then $D_{\mathrm{KL}}(g \,\|\, P_{H, m}) > D_*$, and for every fixed $\varepsilon > 0$, whp
+\begin{equation}\label{eq:v5-eqgap}
+\chi_{\mathrm{eq}}(G) - \chi(G) \;\ge\; \bigl[D_{\mathrm{KL}}(g \,\|\, P_{H, m}) - D_* - \varepsilon\bigr]\,\frac{k_0}{D} \;=\; \Omega\!\left(\frac{n}{(\ln n)^3}\right) .
+\end{equation}
+\end{enumerate}
+\end{corollary}
+
+\begin{proposition}[Constant-density endpoint collapse and the packing obstruction]\label{prop:v5-wall}
+Let $p \in (0, p_{\max}]$ be fixed.
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item \emph{(Probe obstruction below $x_c(H)$.)} Assume $2.86 \le 2H \le 13$. Along any subsequence with $x_n \to x \in (0, x_c(H))$, the normalised fitting probe $\mathcal{P}_W$ of~\eqref{eq:v4-probe} at label size $b = \alpha_+ - 1$ does \emph{not} converge to $1$ in probability (even under independent labels): convergence to $1$ would force $\liminf \Exp_I[\langle |M_b| \rangle]/k \ge B_{\mathrm{ext}} := (1 - t)\,P_{H,\,(2H - x)/(1 - t) - 1}(-1) > t$, contradicting Theorem~\ref{thm:v5-packing}\textup{(b)}. At $x = x_c(H)$, $B_{\mathrm{ext}} = t$ but the strict two-draw packing rate vanishes. (This refutes the naive linearisation argument below $x_c(H)$, not a Gaussian limit law itself.)
+\item \emph{(Endpoint collapse on the scale $\hat\sigma_n$.)} For every fixed $p \in (0, p_{\max}]$, there exist explicit infinite sequences of integers $n$ with $x_n \to 0$ and explicit infinite sequences with $x_n \to 1$ along which, in both $G(n, p)$ and $G(n, \lfloor pN\rfloor)$ and with the centre $z_n$ of Theorems~\ref{thm:v4-width}--\ref{thm:v4-gauss},
+\[
+\frac{\mathfrak{F}_{z_n} - \Exp_p[\mathfrak{F}_{z_n}]}{D\hat\sigma_n} \xrightarrow{\Prob} 0
+\qquad\text{and}\qquad
+\frac{\chi(G) - z_n}{\hat\sigma_n} \xrightarrow{\Prob} 0,
+\]
+even though $\chi(G)$ still has matching width exponent $\varpi_n = \frac{1}{2} + o(1)$ by Theorem~\ref{thm:v4-width}.
+\end{enumerate}
+\end{proposition}
+
+\begin{proposition}[Exact density barriers for multi-size saddles and the original band]\label{prop:v5-barriers}
+Fix $p \in (0, 1)$ and $H = -1/\ln(1 - p)$.
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item For an $r$-layer matching sum with residual cap $d = \alpha_+ - r$ ($r \ge 1$), the empty-matching gap $d - s_0 = 2H + 1 - r - x_n + o(1)$ remains strictly positive across all limiting phases $x \in [0, 1]$ if and only if $2H > r$, i.e.\ $p < 1 - e^{-2/r}$. In particular:
+\begin{itemize}[nosep]
+\item $r = 4$ loses all-phase uniformity at $p = 1 - e^{-1/2} = 0.393469\ldots$, and fails at every phase at $p = \frac{1}{2}$ (where $2H - 3 - x = -0.114609\ldots - x < 0$);
+\item $r = 3$ loses all-phase uniformity at $p = 1 - e^{-2/3} = 0.486582\ldots < \frac{1}{2}$, failing at $p = \frac{1}{2}$ for $x > 2/\ln 2 - 2 = 0.885390\ldots$;
+\item $r = 2$ retains a strictly positive gap across all $x \in [0, 1]$ precisely up to $p = 1 - e^{-1} = 0.632120\ldots$.
+\end{itemize}
+\item For $p > 1 - e^{-2} = 0.864664\ldots$ ($2H < 1$), on every phase $x \in (2H, 1)$ the cap-$(\alpha_+ - 1)$ centring band $|n/k - s_0| = o(1)$ is impossible whp: with no $(\alpha_+ + 1)$-sets and $o(k)$ available $\alpha_+$-sets, the average class size of any $k$-partition is at most $\alpha_+ - 1 + o(1) < s_0$.
+\end{enumerate}
+\end{proposition}
+
 Two consequences of the earlier theorems complete the list.
 
 \begin{corollary}[All sequences up to $4/\ln n$]\label{cor:v3-zerogap}
@@ -614,20 +696,20 @@ Let $p = c/\ln n$ with $c > 2$ fixed. As $n \to \infty$ through all integers, $\
 \begin{remark}[Scope]\label{rem:v3-scope}
 (1)~Theorem~\ref{thm:v3-transition}\textup{(b)} concerns a guarantee for \emph{all} $n$ along one smooth family of densities. It is not a monotone threshold for each individual $n$: by~(c), at the same density $3/\ln n$ both behaviours occur on sets of positive density.
 (2)~Parts~\ref{it:v3-gauss} and~\ref{it:v3-window2} of Theorem~\ref{thm:v3-dense} together with Theorems~\ref{thm:v4-width} and~\ref{thm:v4-gauss} cover every sequence with $p\ln n \ge 4 + A'\frac{\ln\ln n}{\ln n}$, $A' > 52$, and $p \to 0$: the width is known up to $n^{o(1)}$ for every $n$, and the limit law is known except at phases $x_n \to 0$ or $x_n \to 1$ when~\eqref{eq:v4-cheap} fails.
-(3)~Theorem~\ref{thm:v3-dense}\ref{it:v3-plant} concerns some $n$ (for each model separately), not every $n$. The density $p$ is fixed while $n$ ranges over $[n_*/(\ln n_*)^7, n_*]$. Between $p_*$ and $\frac{1}{2}$ it is the only result proved here.
-(4)~All statements are asymptotic. At $c = 3$ the scale $\sigma_n$ is still below one colour at $n = 10^{30}$, and some estimates behind Theorem~\ref{thm:v4-compare} take effect only for far larger $n$. The most demanding one is the bound for intermediate columns in the proof of Lemma~\ref{lem:v4-near}, where the exponent $-0.000018 + o(1)$ has to be below $-0.00001$. As explained there, at $H = 6$ this needs $\ln n$ of order $10^{11}$.
+(3)~At constant density $p \in (0, p_{\max}]$, Theorems~\ref{thm:v4-compare} and~\ref{thm:v4-width} (both lower and upper width exponents) hold on every phase $x \in [0, 1]$ through all integers $n$. Theorem~\ref{thm:v4-gauss}\textup{(c)} gives the Gaussian limit law on the entire strict unpacked interior $(x_c(H), 1)$ throughout $2.86 \le 2H \le 13$ (overlapping $p_*$ and covering $p = \frac{1}{2}$), and retains the printed range $(0.002, 1)$ for $2H > 13$ (extending the CLT down to $x_c(H)$ for $2H > 13$ is expected to follow the same method but is not carried out here). On fixed $x \in (0, x_c(H)]$ the limit distribution and exact subpolynomial scale remain open (even though the width exponent $\varpi_n = (1 - x)/2 + o(1)$ is settled by Theorem~\ref{thm:v4-width}). Theorem~\ref{thm:v3-dense}\ref{it:v3-plant} is retained because it gives an independent planting-only proof (with no second moment of colourings) for selected $n$ across $(4 + \varepsilon)/\ln n_* \le p \le \frac{1}{2}$.
+(4)~All statements are asymptotic. At $c = 3$ the scale $\sigma_n$ is still below one colour at $n = 10^{30}$, and some estimates behind Theorem~\ref{thm:v4-compare} take effect only for far larger $n$. The most demanding one is the bound for intermediate columns in the proof of Lemma~\ref{lem:v4-near}, where the exponent $-0.000018 + o(1)$ has to be below $-0.00001$. As explained there, at $H = 6$ this needs $\ln n$ of order $10^{11}$, and at $H = 1.43$ ($p = p_{\max}$) roughly $1.1 \times 10^{12}$ (while the high-branch creation exponent $-0.00096$ in Section~\ref{subsec:v5-replace} beats $(\ln n)^8$ beyond $\ln n \sim 10^5$). Finite-$n$ experiments are not evidence for these asymptotic theorems.
 \end{remark}
 
 \begin{remark}[Relation to earlier work]\label{rem:v3-credit}
-Non-concentration of $\chi$ at constant density was discovered by Heckel~\cite{Heckel2021} for $p = \frac{1}{2}$ and sharpened by Heckel and Riordan~\cite[Theorem~5]{HeckelRiordan2023} to every fixed exponent below $1/2$ for every fixed $p \in (0, 1)$, in both cases for infinitely many $n$. The planting argument behind Theorem~\ref{thm:v3-dense}\ref{it:v3-plant} is theirs, combined here with a slope identity valid as $p \to 0$. For $p = \frac{1}{2}$ and every $n$, Howe, Huffman, Kohlmeyer, and Kruer~\cite{HHKK2026} prove in a recent preprint an anti-concentration lower bound at the scale $n^{1/4 - \varepsilon}$, and Chan~\cite{Chan2026} announces a proof of the zigzag conjecture~\cite[Conjecture~10]{HeckelRiordan2023} on the width of $\chi$. Both preprints use weighted sums over families of large independent sets and insertion arguments. The method of Sections~\ref{sec:v4-sum}--\ref{sec:v4-endpoint} takes up two of their ideas, the uncovered sets and deletions of~\cite{Chan2026} and the root of a matching sum of~\cite{HHKK2026}. We do not use any theorem from either paper. Our results for every $n$ above $1/\ln\ln n$ stop at $p_*$, while Theorem~\ref{thm:v3-dense}\ref{it:v3-plant} includes $p = \frac{1}{2}$ for selected $n$ only. For $p = c/\ln n$ the width follows an analogous curve, given in~\eqref{eq:v3-zigzag}. For very dense graphs with $1 - p \to 0$, Surya and Warnke~\cite{SuryaWarnke2024} and Yan~\cite{Yan2024} prove non-concentration in subranges of polynomial decay, and Yan~\cite{Yan2024,Yan2026} proves central limit theorems in corresponding very dense subranges. We are not aware of earlier non-concentration results for $\chi(G(n, p))$ with $p \to 0$.
+Non-concentration of $\chi$ at constant density was discovered by Heckel~\cite{Heckel2021} for $p = \frac{1}{2}$ and sharpened by Heckel and Riordan~\cite[Theorem~5]{HeckelRiordan2023} to every fixed exponent below $1/2$ for every fixed $p \in (0, 1)$, in both cases for infinitely many $n$. The planting argument behind Theorem~\ref{thm:v3-dense}\ref{it:v3-plant} is theirs, combined here with a slope identity valid as $p \to 0$. For $p = \frac{1}{2}$ and every $n$, Howe, Huffman, Kohlmeyer, and Kruer~\cite{HHKK2026} prove in a recent preprint an anti-concentration lower bound at the scale $n^{1/4 - \varepsilon}$, and Chan~\cite{Chan2026} proves the full zigzag conjecture~\cite[Conjecture~10]{HeckelRiordan2023} on both width exponents of $\chi(G(n, 1/2))$ across every $n$ (all phases $x \in [0, 1]$, accompanied by a Lean~4 formalisation of the width theorem). Both preprints use weighted sums over families of large independent sets and insertion arguments, and both contain normal approximations for phases $x > \frac{1}{3}$ in their written proofs (\cite[eqs.\ XI(15), X(4)]{Chan2026} and \cite[(4.1), (5.1)]{HHKK2026}, outside the Lean formalisation of~\cite{Chan2026}). The method of Sections~\ref{sec:v4-sum}--\ref{sec:v5-phalf} takes up two of their structural ideas, the uncovered sets and deletions of~\cite{Chan2026} and the root of a matching sum of~\cite{HHKK2026}, without using any theorem from either paper. Our proof is independent of both~\cite{Chan2026} and~\cite{HHKK2026}. To state priority precisely at constant density: at $p = \frac{1}{2}$, Chan~\cite{Chan2026} established both width exponents for every $n$ with a Lean~4 formalisation prior to our Section~\ref{sec:v5-phalf} extension, and normal limits for $x > \frac{1}{3}$ appear in the written proofs of~\cite{Chan2026,HHKK2026}. What is new here at constant density is: (i)~at $p = \frac{1}{2}$, the explicit Gaussian limit law $(\chi - z_n)/\hat\sigma_n \xrightarrow{d} \mathcal{N}(0, 1)$ on the interval $x_c(1/\ln 2) < x \le \frac{1}{3}$ ($x_c(1/\ln 2) = 0.029054\ldots$), together with a single unified discrete normaliser $\hat\sigma_n$ across all of $(x_c, 1)$ and transfer to $G(n, m)$; (ii)~all constant-density results (comparison, both width exponents across all $n$ and every $x \in [0, 1]$, and the Gaussian limit law on $(x_c(H), 1)$) for every constant $p \in (p_*, p_{\max}] \setminus \{\frac{1}{2}\}$ in both $G(n, p)$ and $G(n, m)$, together with the packed-phase upper width on $(0, 0.002]$ for $p \le p_*$; and (iii)~the exact typical colour-class profile, the sharp first-order packing threshold $x_c(H)$ in the class profile, the hard packing ceiling and empirical profile freeze for every near-optimal colouring, the exact centre $z_n$ to $o(n/(\ln n)^3)$, quantitative equitable separation $\Omega(n/(\ln n)^3)$, and the explicit constant-density endpoint collapse subsequences at $x \in \{0, 1\}$. For $p = c/\ln n$ the width follows an analogous curve, given in~\eqref{eq:v3-zigzag}. For very dense graphs with $1 - p \to 0$, Surya and Warnke~\cite{SuryaWarnke2024} and Yan~\cite{Yan2024} prove non-concentration in subranges of polynomial decay, and Yan~\cite{Yan2024,Yan2026} proves central limit theorems in corresponding very dense clique windows (bounded independence number). We are not aware of earlier non-concentration results for $\chi(G(n, p))$ with $p \to 0$.
 \end{remark}
 
 \begin{remark}[Four questions from the literature]\label{rem:v3-questions}
 The results above answer the following questions, in the ranges of $p$ stated.
 \begin{enumerate}[label=\textup{(\arabic*)},nosep]
 \item Surya and Warnke~\cite[Theorem~3 and following discussion]{SuryaWarnke2024} proved concentration on intervals of length $\omega\sqrt{n}\,p/\ln n$ for $n^{-1/2 + \delta} \ll p \le 1 - \delta$ and left open whether their upper bounds are close to best possible for $n^{-1/2} \le p \ll 1$. Within the range of their Theorem~3 (as well as below it), for $p \le \frac{1}{\ln n}(2 + A\frac{\ln\ln n}{\ln n})$ with fixed $A < 17$ they are not, since two values suffice; for $p = c/\ln n$ with fixed $c > 2$ they are too large by a power of $n$; and if $p\ln n \to \infty$ and $p \to 0$ they are best possible up to a factor $n^{o(1)}$ exactly along those $n$ whose phase $x_n$ tends to $0$ or $1$, by Theorem~\ref{thm:v4-width}.
-\item Heckel~\cite[\S3]{Heckel2021} asked whether non-concentration extends to other densities $p = p(n)$, in particular to $p$ close to $n^{-1/2}$. Near $n^{-1/2}$ it does not. On the line $p = \frac{1}{\ln n}(2 + A\frac{\ln\ln n}{\ln n})$ it occurs, for infinitely many $n$, exactly when $A \ge 17$. For constant $p \le p_*$ Theorem~\ref{thm:v4-width} gives it for every $n$.
-\item Coja-Oghlan, Isaev, Kang, and Zakharov~\cite[\S\S1 and~2.7]{COIKZ2026} left open whether $\chi(G(n, m))$ is still concentrated on two values, or on an interval of bounded length, when $m = \Omega(n^{3/2})$. Corollary~\ref{cor:v3-zerogap} decides this for every sequence with $m \le \frac{4}{\ln n}\binom{n}{2}$, and in particular two values suffice as long as $m \le \frac{2}{\ln n}\binom{n}{2}$. By Theorems~\ref{thm:v3-dense} and~\ref{thm:v4-width} the answer is negative, for every $n$, if $p\ln n \ge 4 + A'\frac{\ln\ln n}{\ln n}$ with any fixed $A' \ge 52$ and $p \le p_*$.
+\item Heckel~\cite[\S3]{Heckel2021} asked whether non-concentration extends to other densities $p = p(n)$, in particular to $p$ close to $n^{-1/2}$. Near $n^{-1/2}$ it does not. On the line $p = \frac{1}{\ln n}(2 + A\frac{\ln\ln n}{\ln n})$ it occurs, for infinitely many $n$, exactly when $A \ge 17$. For constant $p \in (0, p_{\max}]$ (including $p = \frac{1}{2}$) Theorem~\ref{thm:v4-width} gives it for every $n$.
+\item Coja-Oghlan, Isaev, Kang, and Zakharov~\cite[\S\S1 and~2.7]{COIKZ2026} left open whether $\chi(G(n, m))$ is still concentrated on two values, or on an interval of bounded length, when $m = \Omega(n^{3/2})$. Corollary~\ref{cor:v3-zerogap} decides this for every sequence with $m \le \frac{4}{\ln n}\binom{n}{2}$, and in particular two values suffice as long as $m \le \frac{2}{\ln n}\binom{n}{2}$. By Theorems~\ref{thm:v3-dense} and~\ref{thm:v4-width} the answer is negative, for every $n$, if $p\ln n \ge 4 + A'\frac{\ln\ln n}{\ln n}$ with any fixed $A' \ge 52$ and $p \le p_{\max}$.
 \item Heckel~\cite[\S6]{Heckel2020} asked for a concentration result for $\chi_{\mathrm{eq}}$ that holds for all $n$, or for other functions $p(n)$ or $m(n)$. For constant $p < 1 - 1/e$ and all $n$ this was done in $G(n, m)$ by Heckel and Panagiotou~\cite[Theorem~1.3]{HeckelPanagiotou2023}. Theorem~\ref{thm:v3-equitable} gives two explicit values for all $n$ and in both models when $n^{-2/3}(\ln n)^2 \ll p \le C/\ln n$.
 \end{enumerate}
 \end{remark}
@@ -669,12 +751,15 @@ Above $4/\ln n$ two sizes matter, and we replace the conditioning by a normalisa
 \item \textbf{From $1/\ln\ln n$ to $p_*$ (Sections~\ref{sec:v4-sum}--\ref{sec:v4-endpoint}).}
 Here $e^{-H}$ is no longer smaller than every power of $\ln n$, and three layers of independent sets are needed. The upper bound for $\Prob(\chi \le k)$ is again a first-moment bound normalised by a monotone sum (Section~\ref{sec:v4-sum}). For the lower bound we plant a partition in a graph of slightly larger density. The deletion of all edges inside random classes is replaced by \emph{independent} deletions of the same frequency, inside the expectation of the reciprocal of the sum. This is Lemma~\ref{lem:v4-replace}; it only uses that single deletions change the reciprocal by a small proportion and that mixed second differences are bounded by the product of these proportions (Lemma~\ref{lem:v4-mixed}). An exponential tilt restores the original density. In the second moment the four terms of order $H(\ln n)^2$ cancel exactly (Lemma~\ref{lem:v4-small}), pairs with large common parts are controlled by their entropy, and nearly equal pairs by a direct count (Section~\ref{sec:v4-pairs}). The sum itself is studied for independent labels (Section~\ref{sec:v4-fluct}). A random label fits into a typical matching with nearly deterministic probability if $p \to 0$ and the phase stays inside the cycle, or if $p$ is constant and $x \in (0.002, 1)$; this gives the normal limits. At every phase, removing a few labels at random moves the logarithm of the sum by $n^{\varpi_n - o(1)}$, which excludes concentration on shorter intervals. In the endpoint window a packing bound shows that most labels are useless (Section~\ref{sec:v4-endpoint}).
 
+\item \textbf{From $p_*$ past $p = \frac{1}{2}$ to $p_{\max}$ and the packing transition (Section~\ref{sec:v5-phalf}).}
+To cross $p = \frac{1}{2}$ ($H = 1/\ln 2 \approx 1.4427$) on the overlapping range $2.86 \le 2H \le 13$, we replace the two cutoffs and fixed three-layer cap of Sections~\ref{sec:v4-sum}--\ref{sec:v4-pairs} by a single phase-dependent hard cutoff: three label sizes with $\kappa_n = 0.468$ for $X_n \le 0.16$, and two label sizes with $\kappa_n = \min(0.497 X_n, 0.39)$ for $X_n > 0.16$. The supply tail is proved directly on the absolute scale $e^{S_b - kD_*}$ by solving the exact annealed multinomial variational problem under the hard packing bound $t \le t_p(x)$ and matching it with a Paley--Zygmund + tensorised-entropy lower bound on $\ln R$. Crucially, the denominator matching sum uses only the deterministic hard cutoff $m_0$ (preserving exact deletion monotonicity under arbitrary deletion sets $\mathsf{S}$), while the high-probability good-profile restriction enters only in the numerator and passes cleanly through reverse sampling. A maximal $<20$-intersection subfamily and $m$-tuple moment bound sharpen the one-defect degree test to $\max_v \mathcal{D}_v \le n^{0.474}$, allowing $n^{0.49}$ pins; one-row creations use $v_{\min} = n - am_0$; and a $\theta$-interpolation transfer averages prospective prices on a common unconditioned list to reduce the transfer error to $n^{\max(0, 3\kappa_n - 1) + o(1)}$. The pair sum splits at $y_0 = 0.66/(2H)$ and $1 - e^{-40}$, with convex-order discrete-Gaussian moment bounds, summed label choices on macroscopic far pairs, and updated near-pair constants, all certified by outward-rounded interval arithmetic (\texttt{scripts/verify\_p\_half\_ball.py}). The same variational and two-draw arguments yield the full Gaussian CLT on $(x_c(H), 1)$ for $2.86 \le 2H \le 13$, the all-phase lower width and endpoint upper width, the probe obstruction on $(0, x_c(H))$, and the explicit fixed-$p$ endpoint-collapse subsequences.
+
 \item \textbf{Planting and equitable colourings (Sections~\ref{sec:v3-planting} and~\ref{sec:v3-equitable}).}
-Section~\ref{sec:v3-planting} contains the planting argument, which needs no second moment of colourings, and Section~\ref{sec:v3-equitable} the extension for $\chi_{\mathrm{eq}}$.
+Section~\ref{sec:v3-planting} contains the independent planting argument, which needs no second moment of colourings, and Section~\ref{sec:v3-equitable} the extension for $\chi_{\mathrm{eq}}$.
 \end{enumerate}
 
 \medskip\noindent\textbf{Reader's guide.}
-Sections~\ref{sec:setup-lemmaA}--\ref{sec:harvest} prove the explicit two-point theory up to $(2 - \varepsilon)/\ln n$ and can be taken as a black box for what follows. Sections~\ref{sec:breakdown}--\ref{sec:v3-twolayer} treat the breakdown of moments at $2/\ln n$ and the windows at $2/\ln n$ and $4/\ln n$; a reader who wants that argument starts at Section~\ref{sec:v3-tools}, which needs only the notation and Theorem~\ref{thm:opt-match} from the first half. Sections~\ref{sec:v4-sum}--\ref{sec:v4-endpoint} treat the range from $c/\ln\ln n$ to $p_*$. They use the notation and the elementary location estimates of Sections~\ref{sec:v3-tools} and~\ref{sec:v3-twolayer}, and Theorem~\ref{thm:v3-dense} only where $p = o(1/\ln\ln n)$. Section~\ref{sec:v3-planting} is a separate planting argument and gives the only result above $p_*$. Section~\ref{sec:v3-equitable} extends the equitable theory from $(2 - \varepsilon)/\ln n$ to $C/\ln n$. Table~\ref{tab:dependency} lists the ingredients of each main result.
+Sections~\ref{sec:setup-lemmaA}--\ref{sec:harvest} prove the explicit two-point theory up to $(2 - \varepsilon)/\ln n$ and can be taken as a black box for what follows. Sections~\ref{sec:breakdown}--\ref{sec:v3-twolayer} treat the breakdown of moments at $2/\ln n$ and the windows at $2/\ln n$ and $4/\ln n$; a reader who wants that argument starts at Section~\ref{sec:v3-tools}, which needs only the notation and Theorem~\ref{thm:opt-match} from the first half. Sections~\ref{sec:v4-sum}--\ref{sec:v4-endpoint} treat the fixed three-layer regime from $c/\ln\ln n$ to $p_* = 1 - e^{-1/6}$ (matching the Lean~4 library). Section~\ref{sec:v5-phalf} extends this theory across $2.86 \le 2H \le 13$ past $p = \frac{1}{2}$ to $p_{\max} = 1 - e^{-100/143}$ and proves Theorem~\ref{thm:v5-packing}, Corollary~\ref{cor:v5-hard-ceiling}, and Propositions~\ref{prop:v5-wall}--\ref{prop:v5-barriers}. Section~\ref{sec:v3-planting} is an independent planting argument, and Section~\ref{sec:v3-equitable} extends the equitable theory from $(2 - \varepsilon)/\ln n$ to $C/\ln n$. Table~\ref{tab:dependency} lists the ingredients of each main result.
 
 \begin{table}[htbp]
 \centering
@@ -705,13 +790,17 @@ Thm.~\ref{thm:v3-dense}\ref{it:v3-plant} & $\frac{4 + \varepsilon}{\ln n_*} \le 
 \addlinespace[2pt]
 Thm.~\ref{thm:v3-equitable} & $n^{-2/3}(\ln n)^2 \ll p \le \frac{C}{\ln n}$ & Thm.~\ref{thm:equitable}\textup{(a)}, Prop.~\ref{prop:v3-cap}, Lem.~\ref{lem:step-eq} \\
 \addlinespace[2pt]
-Thm.~\ref{thm:v4-compare} & $\frac{c}{\ln\ln n} \le p \le p_*$ & Lems.~\ref{lem:v4-saddle}--\ref{lem:v4-cutoff} (saddle, cutoff), Lems.~\ref{lem:v4-replace} and~\ref{lem:v4-mixed} (replacement), Lems.~\ref{lem:v4-first} and~\ref{lem:v4-edge} (tilt), Lems.~\ref{lem:v4-small}, \ref{lem:v4-large}, \ref{lem:v4-near} (pairs) \\
+Thm.~\ref{thm:v4-compare} & $\frac{c}{\ln\ln n} \le p \le p_{\max}$ & \S\S\ref{sec:v4-sum}--\ref{sec:v4-pairs} ($p \le p_*$); \S\ref{sec:v5-phalf} (phase-dependent cutoff, variational profile, sharper transfer, and pair bounds for $2.86 \le 2H \le 13$) \\
 \addlinespace[2pt]
-Thm.~\ref{thm:v4-width} & $\frac{1}{\ln n}\bigl(4 + A'\frac{\ln\ln n}{\ln n}\bigr) \le p \le p_*$, fixed $A' > 52$ & Thms.~\ref{thm:v3-dense} and~\ref{thm:v4-compare}, Prop.~\ref{prop:v4-anti} (all phases), Lem.~\ref{lem:v4-gnm} \\
+Thm.~\ref{thm:v4-width} & $\frac{1}{\ln n}\bigl(4 + A'\frac{\ln\ln n}{\ln n}\bigr) \le p \le p_{\max}$, fixed $A' > 52$ & Thms.~\ref{thm:v3-dense} and~\ref{thm:v4-compare}, Prop.~\ref{prop:v4-anti}, Lem.~\ref{lem:v4-gnm}, \S\ref{subsec:v5-fluct} \\
 \addlinespace[2pt]
-Thm.~\ref{thm:v4-gauss} & $\frac{1}{\ln n}\bigl(4 + A'\frac{\ln\ln n}{\ln n}\bigr) \le p \le p_*$, fixed $A' > 52$, subject to \textup{(a)}--\textup{(c)} & Thms.~\ref{thm:v3-dense} and~\ref{thm:v4-compare}, Props.~\ref{prop:v4-clt} and~\ref{prop:v4-discrete}, \S\ref{subsec:v4-cheap} \\
+Thm.~\ref{thm:v4-gauss} & $\frac{1}{\ln n}\bigl(4 + A'\frac{\ln\ln n}{\ln n}\bigr) \le p \le p_{\max}$, fixed $A' > 52$, subject to \textup{(a)}--\textup{(c)} & Thms.~\ref{thm:v3-dense} and~\ref{thm:v4-compare}, Props.~\ref{prop:v4-clt} and~\ref{prop:v4-discrete}, \S\ref{subsec:v4-cheap}, \S\ref{subsec:v5-fluct} \\
 \addlinespace[2pt]
 Thm.~\ref{thm:v4-endpoint} & $\frac{c}{\ln\ln n} \le p = o(1)$ & Thm.~\ref{thm:v4-compare}, packing bound and~\eqref{eq:v4-collapse}, \S\ref{subsec:v4-realize} \\
+\addlinespace[2pt]
+Thm.~\ref{thm:v5-packing}, Cor.~\ref{cor:v5-hard-ceiling} & constant $p \in (0, p_{\max}]$ & \S\ref{sec:v5-phalf} (exact limiting saddles, hard packing bound, variational profile, centre, equitable gap, interval certificate) \\
+\addlinespace[2pt]
+Props.~\ref{prop:v5-wall}--\ref{prop:v5-barriers} & constant $p \in (0, p_{\max}]$ (Prop.~\ref{prop:v5-barriers}: $p \in (0, 1)$) & \S\ref{sec:v5-phalf} (probe obstruction on $(0, x_c(H))$, endpoint collapse at $x \in \{0, 1\}$, exact saddle barriers) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -4026,7 +4115,7 @@ The first line drops the condition of passing and one reciprocal. The second use
 This completes the proof of~\eqref{eq:v4-second} and of Theorem~\ref{thm:v4-compare}.
 
 \begin{remark}[Which constraints are real]\label{rem:v4-farslack}
-The threshold $H \ge 6$ enters through the numerical inequalities of Sections~\ref{subsec:v4-saddle}--\ref{sec:v4-pairs}. The tightest is the supply bound $1.01\,\mathfrak{b}(H) < 0.31\nu$ in~\eqref{eq:v4-annealed}, which first fails near $H = 5.986$. The entropy margin $-0.04g$ in Lemma~\ref{lem:v4-large} comes from the three crude ranges of $y$ used there, and we have not tried to optimise it.
+In Sections~\ref{sec:v4-sum}--\ref{sec:v4-pairs}, the threshold $H \ge 6$ enters through the fixed three-layer cutoff~\eqref{eq:v4-aux}. The tightest inequality there is the supply bound $1.01\,\mathfrak{b}(H) < 0.31\nu$ in~\eqref{eq:v4-annealed}, which first fails near $H = 5.985915\ldots$ ($p = 0.153850\ldots$). Section~\ref{sec:v5-phalf} removes this barrier and crosses $p = \frac{1}{2}$ up to $p_{\max} = 1 - e^{-100/143} = 0.503067\ldots$.
 \end{remark}
 
 % =====================================================================
@@ -4211,13 +4300,13 @@ Neither case requires $x > \kappa$, so the proposition covers all phases also wh
 \label{subsec:v4-inversion}
 
 \begin{lemma}[Transfer to $G(n, m)$]\label{lem:v4-gnm}
-Assume~\eqref{eq:v4-range}. The graphs $G(n, p)$ and $G(n, m)$, $m = \lfloor pN\rfloor$, can be coupled such that whp their chromatic numbers differ by at most $L^5$ and, for every deterministic $k$ in the band, the corresponding values of $\mathfrak{F}_k$ differ by at most $n^{2\kappa + o(1)}$, and by at most $n^{o(1)}$ if $H \to \infty$. In particular this holds for the two centred variables $\mathfrak{F}_k - \Exp_p[\mathfrak{F}_k]$, with the same product-model centre.
+Let $\frac{c}{\ln\ln n} \le p \le p_{\max}$ for a fixed $c > 0$. The graphs $G(n, p)$ and $G(n, m)$, $m = \lfloor pN\rfloor$, can be coupled such that whp their chromatic numbers differ by at most $L^5$. Moreover, under~\eqref{eq:v4-range} ($H \ge 6$, where $\kappa = 0.002$), for every deterministic $k$ in the band the corresponding values of $\mathfrak{F}_k$ in~\eqref{eq:v4-Fintro} differ by at most $n^{2\kappa + o(1)}$, and by at most $n^{o(1)}$ if $H \to \infty$ (in particular, the same holds for the two centred variables $\mathfrak{F}_k - \Exp_p[\mathfrak{F}_k]$, with the same product-model centre).
 \end{lemma}
 
 \begin{proof}
-Give the pairs independent uniform weights, and let $p_\pm' := p \pm 2\ln L\sqrt{p/N}$. Whp both graphs lie between $G(n, p_-') \subseteq G(n, p_+')$. In $G(n, p_-')$ the independence number is at most $a$ whp, since $\mu_{a + 1}$ changes by a factor $1 + o(1)$. An optimal colouring of it has at most $na$ pairs inside classes, and each becomes an edge of $G(n, p_+')$ with probability $O(\sqrt{p}\ln L/n)$. Giving one endpoint of each such edge a new colour and using Markov's inequality, we see that the chromatic numbers differ by at most $L^5$.
+Give the pairs independent uniform weights, and let $p_\pm' := p \pm 2\ln L\sqrt{p/N}$. Whp both graphs lie between $G(n, p_-') \subseteq G(n, p_+')$. For every $p \le p_{\max}$, $1 - p$ is bounded away from $0$ and $B_{a + 1}(p_+' - p_-') = O(L^2\ln L/n) = o(1)$, so in $G(n, p_-')$ the independence number is at most $a$ whp because $\mu_{a + 1}$ changes by a factor $1 + o(1)$. An optimal colouring of it has at most $na$ pairs inside classes, and each becomes an edge of $G(n, p_+')$ with probability $O(\sqrt{p}\ln L/n)$. Giving one endpoint of each such edge a new colour and using Markov's inequality, we see that the chromatic numbers differ by at most $L^5$.
 
-For the matching sum put $G_\pm := G(n, p_\pm')$ in this coupling, and freeze the label sizes, the weights $w_M$, and the cutoff $m_0$ at the density $p$. Passing from $G_+$ to $G_-$ makes further labels available. Insert these labels one at a time. By Lemma~\ref{lem:v4-insert} each insertion of a label of size $u$ increases the \emph{logarithm} of the auxiliary sum by at most $P_u$, a deterministic price that does not depend on the labels present. Since a given set of size $u$ is independent in $G_-$ but not in $G_+$ with probability $(1 - p_-')^{B_u} - (1 - p_+')^{B_u}$,
+For the matching sum under~\eqref{eq:v4-range} ($H \ge 6$), put $G_\pm := G(n, p_\pm')$ in this coupling, and freeze the label sizes, the weights $w_M$, and the cutoff $m_0$ at the density $p$. Passing from $G_+$ to $G_-$ makes further labels available. Insert these labels one at a time. By Lemma~\ref{lem:v4-insert} each insertion of a label of size $u$ increases the \emph{logarithm} of the auxiliary sum by at most $P_u$, a deterministic price that does not depend on the labels present. Since a given set of size $u$ is independent in $G_-$ but not in $G_+$ with probability $(1 - p_-')^{B_u} - (1 - p_+')^{B_u}$,
 \begin{equation}\label{eq:v4-gnmlog}
 \begin{aligned}
 0 \le \Exp\bigl[\ln R(G_-) - \ln R(G_+)\bigr]
@@ -4230,7 +4319,7 @@ The last step is~\eqref{eq:v4-pricebounds}. (There is no such bound for the sums
 It remains to pass from $\ln R = \mathfrak{F}_k^\circ$ to $\mathfrak{F}_k$. At the outer densities the annealed weight of matchings of size $t$ changes by a factor of at most $\exp(O(ta^2\sqrt{p}\ln L/n))$, which preserves the tail in~\eqref{eq:v4-annealed}. So $\mathfrak{F}_k - \mathfrak{F}_k^\circ = o(1)$ whp in both $G_-$ and $G_+$. Finally, $\mathfrak{F}_k$ is non-increasing in the edge set. Hence, on the event that $G(n, p)$ and $G(n, m)$ both lie between $G_-$ and $G_+$, both values of $\mathfrak{F}_k$ lie between $\mathfrak{F}_k(G_+)$ and $\mathfrak{F}_k(G_-)$.
 \end{proof}
 
-This error is far below $n^{1/4 - o(1)}$, and the limit theorems in $G(n, m)$ have the same centre $z_n$. The first limit in Theorem~\ref{thm:v4-endpoint}\textup{(a)}, for the centred matching sum itself, also passes to $G(n, m)$, because $D\sigma_{\mathrm{tot}} = n^{1/2 + o(1)}$ in the endpoint window.
+For $H \ge 6$ ($\kappa = 0.002$), the error $n^{2\kappa + o(1)}$ is far below $n^{1/4 - o(1)}$, and the limit theorems in $G(n, m)$ have the same centre $z_n$. The first limit in Theorem~\ref{thm:v4-endpoint}\textup{(a)}, for the centred matching sum itself, also passes to $G(n, m)$, because $D\sigma_{\mathrm{tot}} = n^{1/2 + o(1)}$ in the endpoint window. (For $2.86 \le 2H \le 13$, where $\kappa_n$ can reach $0.468$, the crude bound~\eqref{eq:v4-gnmlog} is not used: all chromatic-number statements transfer directly via the $L^5$ chromatic half above, and Proposition~\ref{prop:v5-wall}\textup{(b)} transfers $\mathfrak{F}_k$ via the sharper $L^5$ edge-insertion coupling of Section~\ref{subsec:v5-profile}, Step~5.)
 
 \begin{proof}[Proof of Theorem~\ref{thm:v4-width}]
 It suffices to prove the statements along subsequences on which either $p\ln\ln n \to 0$ or $p\ln\ln n \ge c$ for some fixed $c > 0$.
@@ -4239,7 +4328,7 @@ It suffices to prove the statements along subsequences on which either $p\ln\ln 
 
 \emph{The case $c/\ln\ln n \le p \le p_*$.} Here $h_n = O(\ln L/L)$ and $\varpi_n = \frac{1}{2}\max(x_n, 1 - x_n) + o(1)$. Lemma~\ref{lem:v4-transfer} and Lemma~\ref{lem:v4-cutoff} give $\mathfrak{F}_{z_n} = O_{\Prob}(n^{0.6})$, and $\mathfrak{F}_{z_n} = O_{\Prob}(n^{\varpi_n + \varepsilon/2})$ if $H \to \infty$. As the slope in $k$ is $(1 + o(1))D$, Theorem~\ref{thm:v4-compare} localises $\chi$ whp strictly inside the band, and proves the upper bound~\eqref{eq:v4-widthupper} if $p \to 0$. For the lower bound, since $\varpi_n \ge \frac{1}{4} - o(1)$ and shrinking $\varepsilon$ only strengthens the conclusion, we may assume $0 < \varepsilon < \frac{1}{8}$. Consider an interval with integer endpoints $i \le j$ inside the band, $j - i \le 2n^{\varpi_n - \varepsilon}$. Since $\chi$ lies whp in a narrower band, with a smaller constant in place of $C_{\mathrm b}$, we may assume that $i - 1$ is in the band as well. Applying Theorem~\ref{thm:v4-compare} at $j$ and at $i - 1$, and the slope bound, we see that $\Prob_p(i \le \chi \le j)$ is at most the probability that $\mathfrak{F}_j$ lies in some interval of length $2L^{12} + 2D(j - i + 1)$, plus $o(1)$. Since $D = L^{O(1)}$, this tends to $0$ by Proposition~\ref{prop:v4-anti} with $\varepsilon/2$ in place of $\varepsilon$. All errors are uniform over deterministic tests, so the supremum over $y$ is covered. Lemma~\ref{lem:v4-gnm} transfers both statements to $G(n, m)$: an interval that contains $\chi(G(n, m))$ has to be enlarged by $L^5$ on both sides, and the additional length $2L^5$ is absorbed by the factor $2$ above.
 
-\emph{One centre for three theorems.} The same centre is used in Theorems~\ref{thm:v4-width}, \ref{thm:v4-gauss}, and~\ref{thm:v4-endpoint}. It is defined here by a diagonal argument, using the limit laws proved in the next two subsections. For every fixed $j \ge 1$ the upper bound above (if $p \to 0$) and the limit laws of Theorem~\ref{thm:v4-gauss} proved below hold, with $z_n$ the zero of $\Exp_p[\mathfrak{F}_k]$, along $\{n : p\ln\ln n \ge 1/j\}$. For~(a) the convergence is uniform over $x_n \in [1/j, 1 - 1/j]$, and for~(b) it is uniform as the left side of~\eqref{eq:v4-cheap} tends to infinity, since otherwise a subsequence would contradict it. So a diagonal argument gives $c_n \to 0$ such that all these statements hold along $\{n : p\ln\ln n \ge c_n\}$. Let $z_n$ be the zero of $\Exp_p[\mathfrak{F}_k]$ if $p\ln\ln n \ge c_n$, and the centre of Theorem~\ref{thm:v3-dense} otherwise; along the latter $n$ we have $p\ln\ln n \to 0$. In particular, if $p \ge c/\ln\ln n$ for a fixed $c > 0$, then $z_n$ is the zero of $\Exp_p[\mathfrak{F}_k]$ for all large $n$.
+\emph{One centre for three theorems.} The same centre is used in Theorems~\ref{thm:v4-width}, \ref{thm:v4-gauss}, and~\ref{thm:v4-endpoint}. It is defined here by a diagonal argument, using the limit laws proved in the next two subsections and in Section~\ref{sec:v5-phalf}. For every fixed $j \ge 1$ the upper bound above (if $p \to 0$) and the limit laws of Theorem~\ref{thm:v4-gauss} hold, with $z_n$ the zero of $\Exp_p[\mathfrak{F}_k]$ (using~\eqref{eq:v4-Fintro} when $p \le p_*$ and~\eqref{eq:v5-F} when $p_* < p \le p_{\max}$), along $\{n : p\ln\ln n \ge 1/j\}$. For~(a) the convergence is uniform over $x_n \in [1/j, 1 - 1/j]$, and for~(b) it is uniform as the left side of~\eqref{eq:v4-cheap} tends to infinity, since otherwise a subsequence would contradict it. So a diagonal argument gives $c_n \to 0$ such that all these statements hold along $\{n : p\ln\ln n \ge c_n\}$. Let $z_n$ be the zero of $\Exp_p[\mathfrak{F}_k]$ (under~\eqref{eq:v5-F} if $p > p_*$, and under~\eqref{eq:v4-Fintro} if $c_n/\ln\ln n \le p \le p_*$), and the centre of Theorem~\ref{thm:v3-dense} if $p < c_n/\ln\ln n$; along the latter $n$ we have $p\ln\ln n \to 0$. In particular, if $p \ge c/\ln\ln n$ for a fixed $c > 0$, then $z_n$ is the zero of $\Exp_p[\mathfrak{F}_k]$ for all large $n$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:v4-gauss}\textup{(a)} and~\textup{(c)}]
@@ -4346,14 +4435,441 @@ for every fixed $c_0 \ge 2$. The ratios $\mu_{i + 1}/\mu_i$ decrease in $i$, so 
 The window can also be realised for prescribed $n$ by choosing the density. Start with $H^\circ$, let $T^\circ$ be the value of $T$ at $H^\circ$, take $u$ to be the integer nearest to the large real root of $\mu_i = T^\circ$, and set $q := (\ln\binom{n}{u} - \ln T^\circ)/B_u$ and $p := 1 - e^{-q}$. Rounding gives $q - 1/H^\circ = O(L/u^2)$, so $H - H^\circ = O(1/L)$ and $T \sim T^\circ = \mu_u$. The next mean satisfies $\mu_{u + 1} \asymp e^{-2H}/\sqrt{H}$, and $\mu_{u + 2} = n^{-1 + o(1)}$. With $H^\circ = \frac{1}{2}\ln L$ or $\frac{1}{4}\ln L$ we get $\mu_{u + 1} = o(1/\ln L)$, hence $u = \alpha_+$ and $x_n \to 1$. With $H^\circ = \frac{1}{4}\ln\ln L$ we get $\mu_{u + 1}\ln L \to \infty$, hence $u = \alpha_+ - 1$ and $x_n \to 0$. So both ends of the cycle occur. There is no contradiction to Theorem~\ref{thm:v4-width}: on these sequences $\sigma_{\mathrm{tot}} = n^{\varpi_n + o(1)}$, and the collapse takes place within the factor $n^{o(1)}$.
 \end{remark}
 
-\begin{remark}[Scope]\label{rem:v4-scope}
-The proofs in Sections~\ref{sec:v4-sum}--\ref{sec:v4-endpoint} use three label sizes and the residual cap $\alpha_+ - 3$. Two obstacles separate $p_*$ from $\frac{1}{2}$.
-\begin{enumerate}[label=\textup{(\arabic*)},nosep]
-\item \emph{The price of coverage.} Every union bound charges the factor $n^\kappa$ of~\eqref{eq:v4-kappa} for fitting a new label next to the worst matching. This exponent grows with the proportion $\nu$ of vertices that a matching below the cutoff may cover. It is at most $0.002$ for $H \ge 6$. At $p = \frac{1}{2}$, where $H = 1/\ln 2 = 1.4427\ldots$, the literal cutoff~\eqref{eq:v4-aux} still has $\nu < 1$ and a finite price, but it fails the supply test $1.01\,\mathfrak{b}(H) < 0.31\nu$ on which~\eqref{eq:v4-annealed} rests. The formula~\eqref{eq:v4-b}, extrapolated to this $H$, would require $\nu > 1.24$. A cutoff enlarged accordingly admits matchings that cover all vertices, and for these the worst price is infinite. An argument at $p = \frac{1}{2}$ would have to replace the worst price by a typical one that remains valid for all deletion sets in Lemma~\ref{lem:v4-replace}.
-\item \emph{The residual cap.} We have $d - s = 2H - 2 - x_n + o(1)$. At $p = \frac{1}{2}$ this is negative as soon as $x_n \to x > \frac{2}{\ln 2} - 2 = 0.8853\ldots$, and then the empty matching has no saddle. A cap that works must depend on the phase.
-\end{enumerate}
-Whether the numerical inequalities for far pairs in Section~\ref{sec:v4-pairs} can be extended to $p = \frac{1}{2}$ we have not examined.
+\begin{remark}[Scope of the fixed three-layer proof]\label{rem:v4-scope}
+Sections~\ref{sec:v4-sum}--\ref{sec:v4-endpoint} use a fixed three-layer cutoff and the residual cap $\alpha_+ - 3$ ($H \ge 6$, matching our Lean~4 formalisation). Two obstacles prevent that fixed template from reaching $p = \frac{1}{2}$: (1)~extrapolating the factorial supply test $1.01\,\mathfrak{b}(H) < 0.31\nu$ to $p = \frac{1}{2}$ ($H = 1/\ln 2 = 1.442695\ldots$) requires $\nu > 1.2488$, which exceeds $1$ and makes the worst-case coverage price infinite; and (2)~the fixed three-layer gap $d - s = 2H - 2 - x_n + o(1)$ turns negative at $p = \frac{1}{2}$ once $x > 2/\ln 2 - 2 = 0.885390\ldots$. Section~\ref{sec:v5-phalf} resolves both obstacles on the overlapping range $2.86 \le 2H \le 13$ (up to $p_{\max} = 1 - e^{-100/143} = 0.503067\ldots > \frac{1}{2}$) and identifies the genuine structural packing phase $x_c(H)$.
 \end{remark}
+
+% =====================================================================
+\section{Phase-Dependent Matching Sums Past \texorpdfstring{$p = 1/2$}{p = 1/2} and the Packing Transition}
+\label{sec:v5-phalf}
+% =====================================================================
+
+This section extends Theorems~\ref{thm:v4-compare}--\ref{thm:v4-gauss} across the overlapping bounded-density range
+\begin{equation}\label{eq:v5-Hrange}
+2.86 \;\le\; 2H \;\le\; 13, \qquad\text{that is,}\qquad 1 - e^{-2/13} \;\le\; p \;\le\; p_{\max} := 1 - e^{-100/143} = 0.5030673123\ldots,
+\end{equation}
+which overlaps the $H \ge 6$ range of Sections~\ref{sec:v4-sum}--\ref{sec:v4-endpoint} on $6 \le H \le 6.5$ and covers $p = \frac{1}{2}$ ($2H = 2/\ln 2 = 2.88539008\ldots$). Here $p_{\max}$ is a sufficient ceiling of our two-branch argument rather than a natural threshold (at $2H = 2.83$, $x = 0.158$, i.e.\ $p = 0.506737\ldots$, our sufficient tests fail, leaving $(0.503067, 0.506738)$ unresolved for them). This section also proves Theorem~\ref{thm:v5-packing}, Corollary~\ref{cor:v5-hard-ceiling}, and Propositions~\ref{prop:v5-wall} and~\ref{prop:v5-barriers}, and closes the packed-phase and endpoint upper width of Theorem~\ref{thm:v4-width} for every bounded $H \ge 1.43$ (including $2H > 13$). All printed lemmas from Sections~\ref{sec:v4-sum}--\ref{sec:v4-fluct} that rely on $H \ge 6$ are explicitly replaced below for $2.86 \le 2H \le 13$.
+
+We retain the notation of Sections~\ref{sec:v4-sum}--\ref{sec:v4-endpoint}: $L := \ln n$, $q := q_p = 1/H$, $B_i := \binom{i}{2}$, $s := n/k$, $s_0 = 2H\ln(n/s_0) \sim 2HL$, $D := qs_0^2/2 = (1 + o(1))s_0 L$, $a := \alpha_+$, $b := a - 1$, $b_2 := a - 2$, $d := a - r$, and $x_n := \ln\mu_a / L$. In the band $|s - s_0| \le C_{\mathrm b}\ln L / L$ we have $a - s = 2H + 1 - x_n + o(1)$ and $\mu_{a - i} = n^{x_n + i + o(1)}$. All numerical inequalities in this section are certified by deterministic outward-rounded interval arithmetic in \texttt{scripts/verify\_p\_half\_ball.py} (Section~\ref{subsec:scripts}).
+
+% ---------------------------------------------------------------------
+\subsection{Exact Limiting Saddles and Density Barriers}
+\label{subsec:v5-barriers}
+% ---------------------------------------------------------------------
+
+Recall the discrete Gaussian partition function $Z_H(z) := \sum_{j \ge 0} e^{zj - j^2/(2H)}$ and the probability law $P_{H, m}(j) := e^{zj - j^2/(2H)} / Z_H(z)$ for $m > 0$, where $z = z(H, m) \in \mathbb{R}$ is the unique tilt solving $(\ln Z_H)'(z) = m$; the same formula at negative integers $j < 0$ defines its extrapolation.
+
+\begin{lemma}[Uniform convergence to the limiting saddle]\label{lem:v5-limitsaddle}
+Let $H$ and $m$ range over compact subsets of $(0, \infty)$, and let $h = a - r$ be a cap with $h - s' = m + o(1)$, where $s' = v/j$ lies within $O(1)$ of $s_0$. Then the exact saddle distribution $\pi^{[h]}(v, j)$ of~\eqref{eq:v4-saddle} satisfies
+\[
+\pi^{[h]}_{h - i}(v, j) \;=\; \bigl(1 + o(1)\bigr)\,P_{H, m}(i)
+\]
+uniformly over each fixed integer $i \in \mathbb{Z}$ (including extrapolated indices $i < 0$), with uniform convergence of all fixed exponential moments and variances.
+\end{lemma}
+
+\begin{proof}
+Because $Z_H$ has strictly positive variance, $(\ln Z_H)'$ is strictly increasing and maps $\mathbb{R}$ onto $(0, \infty)$, so $z(H, m)$ exists and is unique. Dividing the weights of~\eqref{eq:v4-saddle} by the weight at the cap $h$ expresses the ratio at index $h - j$ ($j \ge 0$) as $e^{\zeta j - j^2/(2H)}(h)_j / h^j$, where $\zeta := q(h - \frac{1}{2}) + \ln h - \tau$. The factor $(h)_j / h^j$ lies in $[0, 1]$ and tends to $1$ for each fixed $j$, while for fixed negative $j$ the corresponding factorial ratio $(h + |j|)_{|j|}/h^{|j|}$ also tends to $1$. Bracketing the tilt $\zeta$ against $z(H, m) \pm \varepsilon$ and applying Gaussian domination $e^{\zeta j - j^2/(2H)}$ yields uniform convergence of all fixed exponential moments, variances, and point masses on compact sets of $(H, m)$.
+\end{proof}
+
+Define the worst-case coverage price exponent $K_H(t) := -2H\ln(1 - t)$ ($t \in [0, 1)$), the packing rate $I(t) := t + (1 - t)\ln(1 - t)$, and $J_H(t) := 2H I(t)/t = 2H\sum_{j \ge 1} t^j/[j(j + 1)]$ ($t \in (0, 1]$, $J_H(0) := 0$). Note that $0 < J_H(t) < K_H(t)$ for every $t \in (0, 1)$. For $x \in [0, 1]$ set
+\begin{equation}\label{eq:v5-BC}
+B_H(x) := P_{H, 2H - x}(0), \qquad C_H(x) := P_{H, 2H - x}(1), \qquad
+E_r(H, x) := \sum_{i = 1}^r P_{H, 2H + 1 - r - x}(-i) .
+\end{equation}
+At fixed cap, the extrapolated mass $E_r$ increases in $x$ (since decreasing the mean gap decreases the tilt $z$). Lowering the cap increases all previous upper extrapolations at the same mean by removing normalising mass and raising $\tau$.
+
+\begin{proof}[Proof of Proposition~\ref{prop:v5-barriers}]
+\textup{(a)}~The exact finite saddle condition in~\eqref{eq:v4-saddle} is $1 < s' < d$. For the empty matching, $d - s_0 = (a - r) - s_0 = 2H + 1 - r - x_n + o(1)$. For this gap to remain strictly positive uniformly across all limiting phases $x \in [0, 1]$, it is necessary and sufficient that $2H + 1 - r - 1 = 2H - r > 0$, i.e.\ $q = 1/H < 2/r$, or $p = 1 - e^{-q} < 1 - e^{-2/r}$. Substituting $r = 4, 3, 2$ gives $1 - e^{-1/2} = 0.393469\ldots$, $1 - e^{-2/3} = 0.486582\ldots$, and $1 - e^{-1} = 0.632120\ldots$. At $p = \frac{1}{2}$ ($2H = 2/\ln 2 = 2.885390\ldots$), the $r = 4$ gap is $-0.114609\ldots - x < 0$ at every phase, and the $r = 3$ gap is $0.885390\ldots - x$, which turns negative for $x > 2/\ln 2 - 2$.
+
+\textup{(b)}~Suppose $p > 1 - e^{-2}$ ($2H < 1$) and $x_n \to x \in (2H, 1)$. Whp there are no independent sets of size $a + 1$ (since $\mu_{a + 1} < 1/\ln L \to 0$) and at most $n^{x + o(1)} = o(k)$ independent sets of size $a$. Any proper $k$-colouring therefore has average class size at most $b + o(1) = s_0 + 2H - x + o(1) < s_0 - \frac{1}{2}(x - 2H)$, so no proper $k$-colouring can exist in the band $|n/k - s_0| = o(1)$.
+\end{proof}
+
+\begin{remark}[Why constant-cutoff factorial templates stall below $p = \frac{1}{2}$]\label{rem:v5-walls}
+In the fixed-cap factorial-series comparison~\eqref{eq:v4-annealed} against the empty matching, the limiting insertion majorant is $kE_r(H, x)$ and the sharp strict test is $eE_r(H, 1) < \nu$. Under the uniform-phase transfer budget $K_H(2\nu) \le \frac{1}{8}$ (so $\nu \le (1 - e^{-1/(8H)})/2$), outward-rounded interval arithmetic certifies that the three-size factorial majorant fails below $H = 3.6150\ldots$ ($p = 0.2416\ldots$) without $H^{-4}$, and below $H = 4.5944\ldots$ ($p = 0.1955\ldots$) with $H^{-4}$; the four-size test fails below $p = 0.2011\ldots$; and even the two-size test alone stalls at $p = 0.3088\ldots$ (and loses the large residual-cell estimate at small $x$). Overcoming this barrier requires replacing both the empty-matching comparison (using the exact annealed variational law) and the fixed three-layer cap (switching between $r = 3$ and $r = 2$ by phase).
+\end{remark}
+
+% ---------------------------------------------------------------------
+\subsection{The Phase-Dependent Matching Sum and Interval Certificate}
+\label{subsec:v5-cert}
+% ---------------------------------------------------------------------
+
+For $2.86 \le 2H \le 13$, replace the two cutoffs $m_*, m_0$ of Section~\ref{sec:v4-sum} by the \emph{single} hard cutoff $m_0 := \lfloor n\nu/s_0\rfloor$ of~\eqref{eq:v5-branch-intro}--\eqref{eq:v5-F}, independent of the integer test $k$:
+\begin{itemize}[nosep]
+\item \emph{Low-phase branch ($X_n \le 0.16$):} $r = 3$, labels $\mathcal{L} = \{a, b, b_2\}$, residual cap $d = a - 3$, price budget $\kappa_n := 0.468$.
+\item \emph{High-phase branch ($X_n > 0.16$):} $r = 2$, labels $\mathcal{L} = \{a, b\}$, residual cap $d = a - 2$, price budget $\kappa_n := \min(0.497 X_n, 0.39)$.
+\end{itemize}
+Here $\nu := 1 - e^{-\kappa_n/(2H)}$, so $K_H(\nu) = \kappa_n$ identically, $R := \sum_{M\text{ available},\,|M| \le m_0} e^{S_d(|V(M)|,\, k - |M|)}$, and $\mathfrak{F}_k := \ln R$. Let $z_n$ denote the unique zero of $k \mapsto \Exp_p[\mathfrak{F}_k]$ in the band.
+
+\smallskip\noindent\emph{One centre on the overlap.} For $p \le p_*$ and $H \le 6.5$ the centre fixed in Section~\ref{subsec:v4-inversion} is the zero belonging to~\eqref{eq:v4-Fintro}, not to~\eqref{eq:v5-F}. If $X_n \le 0.16$, the two zeros differ by $o(\hat\sigma_n)$, so the results below hold with either. Indeed, both sums then have the same three label sizes, the same cap $a - 3$, and the same summands, and only the cutoffs differ; the smaller one is $n/(s_0H^4)$. The typical label coverage is at most $B_H(0.16) + P_{H, 2H - 1.16}(0) < 2 \cdot 10^{-5} < H^{-4}$. So by Steps~1--3 of Section~\ref{subsec:v5-profile}, under $\Prob_I$ and outside a stretched exponentially small probability, the two sums differ by a factor $1 + O(e^{-ck})$. Their logarithms differ by at most $n^{O(1)}$ for every list, so their means under $\Prob_I$ differ by $o(1)$. By Lemmas~\ref{lem:v4-cutoff}, \ref{lem:v4-transfer}, and~\ref{lem:v5-transfer} their means under $\Prob_p$ differ by at most $n^{0.404 + o(1)} = o(D\hat\sigma_n)$, because $D\hat\sigma_n \ge n^{0.42 - o(1)}$ here, and the slope $(1 + o(1))D$ gives the claim. If $X_n > 0.16$ and $p \le p_*$, we use only the sum~\eqref{eq:v4-Fintro} and its auxiliary version~\eqref{eq:v4-aux}.
+
+\begin{lemma}[Certified continuum margins and uniqueness of $x_c(H)$]\label{lem:v5-cert}
+The following inequalities hold across $2.86 \le 2H \le 13$:
+\begin{enumerate}[label=\textup{(\arabic*)},nosep]
+\item On $0 \le x \le 0.16$, $K_H(B_H(x) + C_H(x)) < 0.4679 < 0.468$.
+\item On $0 \le x \le 0.04$, $K_H(B_H(x) + P_{H, 2H - x - 1}(0)) < 0.4679 < 0.468$.
+\item On $0.04 \le x \le 0.16$, $J_H(B_H(x)) < x - 0.0001$.
+\item On $0.16 \le x \le 1$, $K_H(B_H(x)) < \min(0.497 x, 0.39) - 0.0001$ (and hence $J_H(B_H(x)) < x$).
+\item For every $H \ge 1.43$, the equation $J_H(B_H(x)) = x$ has a unique solution $x_c(H) \in (0, 0.04)$, with $J_H(B_H(x)) > x$ on $[0, x_c(H))$ and $J_H(B_H(x)) < x$ on $(x_c(H), 1]$. At $p = \frac{1}{2}$, $x_c(1/\ln 2) = 0.02905439186640361859\ldots$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Items~(1)--(4) are certified by outward-rounded interval arithmetic (\texttt{scripts/verify\_\allowbreak p\_half\_\allowbreak ball.py}) via recursive rational covers of $[2.86, 13] \times [x_{\min}, x_{\max}]$ using $54$, $45$, $49$, and $116$ rectangles ($264$ total). Since $(\ln Z_H)'(z)$ increases separately in $H$ and $z$ by monotone likelihood ratio, certifying $\Exp_{H_{\mathrm{hi}}, z_*}[J] < m_{\min}$ on a rectangle gives a rigorous lower tilt $z_*$, and evaluating $P(0)$ and $P(0) + P(1)$ at $(H_{\mathrm{lo}}, z_*)$ yields certified upper bounds across the entire rectangle; infinite tails $j \ge 64$ are enclosed by twice the first omitted weight (or first omitted moment) once the certified ratio bound holds. Both $K_H(t)$ and $J_H(t)$ increase in $H$ and $t$.
+
+For~(5), differentiate $\Exp_{H, z}[J] = 2H - x$ in $x$ to obtain $B_H'(x) = B_H(x)(2H - x)/\Var_{H, z}(J)$. From the power series $J_H'(t) = 2H\sum_{j \ge 1} t^{j - 1}/(j + 1) \le H/(1 - t)^2$, we get
+\[
+\frac{d}{dx}J_H\bigl(B_H(x)\bigr) \;\le\; \frac{H}{(1 - B_H(x))^2}\cdot\frac{B_H(x)\cdot 2H}{\Var_{H, z}(J)} .
+\]
+For $H \ge 6$, Lemma~\ref{lem:v4-saddle} gives $\Var_{H, z}(J) \ge 0.99H$ and $B_H(x) \le \mathfrak{b}(6) < 0.0001$, making the right side strictly below $0.001 < 1$ on all of $[0, 1]$. For $2.86 \le 2H \le 13$, using $\Var(J) \ge 4 P(j_0)P(j_0 + 2)$ with $j_0 = \max(0, \lfloor 2H \rfloor - 1)$, outward-rounded interval arithmetic certifies $\frac{d}{dx} J_H(B_H(x)) < 0.99 < 1$ across $[2.86, 13] \times [0, 0.04]$ in $212$ boxes. Thus $x \mapsto J_H(B_H(x)) - x$ is strictly decreasing on $[0, 0.04]$ with positive value at $x = 0$, and strictly negative on $[0.04, 1]$ by~(3)--(4), proving uniqueness for every $H \ge 1.43$. Interval bisection at $2H = 2/\ln 2$ encloses $x_c(1/\ln 2)$ to $20$ decimal places.
+\end{proof}
+
+Tables~\ref{tab:v5-half-profile} and~\ref{tab:v5-xc-curve} record certified values of the limiting profile at $p = \frac{1}{2}$ and the packing threshold $x_c(H)$ across $p \in [0.15, 0.50]$.
+
+\begin{table}[htbp]
+\centering
+\caption{Certified limiting profile values at $p = \frac{1}{2}$ ($H = 1/\ln 2$), rounded to $6$ decimal places. Here $t = \min(B_H(x), t_p(x))$ is the typical fraction of size-$(\alpha_+ - 1)$ classes, $\nu_{\mathrm{typ}} = t + \bfone_{r = 3} u$ is the typical total label fraction, and packing binds strictly ($J_H(B) > x$) precisely below $x_c(1/\ln 2) = 0.029054\ldots$.}
+\label{tab:v5-half-profile}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$x$ & $B_H(x)$ & $C_H(x)$ & actual $t$ & $\nu_{\mathrm{typ}}$ & $J_H(B_H(x)) - x$ \\
+\midrule
+$0.00$ & $0.018859$ & $0.098027$ & $0.000000$ & $0.108598$ & $+0.027381$ \\
+$0.01$ & $0.019247$ & $0.099338$ & $0.006915$ & $0.113161$ & $+0.017947$ \\
+$0.02$ & $0.019641$ & $0.100660$ & $0.013799$ & $0.117730$ & $+0.008524$ \\
+$0.03$ & $0.020042$ & $0.101992$ & $0.020042$ & $0.122035$ & $-0.000890$ \\
+$0.04$ & $0.020451$ & $0.103336$ & $0.020451$ & $0.123787$ & $-0.010293$ \\
+$0.08$ & $0.022155$ & $0.108820$ & $0.022155$ & $0.130974$ & $-0.047799$ \\
+$0.16$ (low branch) & $0.025924$ & $0.120302$ & $0.025924$ & $0.146226$ & $-0.122272$ \\
+$0.25$ & $0.030796$ & $0.134015$ & $0.030796$ & $0.030796$ & $-0.205108$ \\
+$0.50$ & $0.048471$ & $0.176062$ & $0.048471$ & $0.048471$ & $-0.428913$ \\
+$0.75$ & $0.073712$ & $0.222410$ & $0.073712$ & $0.073712$ & $-0.640942$ \\
+$0.90$ & $0.093343$ & $0.251143$ & $0.093343$ & $0.093343$ & $-0.760937$ \\
+$1.00$ & $0.108598$ & $0.270204$ & $0.108598$ & $0.108598$ & $-0.837324$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Certified packing threshold $x_c(H)$, critical fraction $B_H(x_c)$, and endpoint label coverages $\nu_{\mathrm{typ}}(0) = \nu_{\mathrm{typ}}(1) = B_H(1)$ across constant densities $p \in [0.15, 0.50]$.}
+\label{tab:v5-xc-curve}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$p$ & $H = -1/\ln(1 - p)$ & $x_c(H)$ & $B_H(x_c)$ & $\nu_{\mathrm{typ}}(0)$ & $\nu_{\mathrm{typ}}(1)$ \\
+\midrule
+$0.15$ & $6.15313$ & $0.000004476$ & $0.000000727$ & $0.000004956$ & $0.000004956$ \\
+$0.20$ & $4.48142$ & $0.000108201$ & $0.000024144$ & $0.000159598$ & $0.000159598$ \\
+$0.25$ & $3.47606$ & $0.000712904$ & $0.000205076$ & $0.00131383$ & $0.00131383$ \\
+$0.30$ & $2.80367$ & $0.00246877$ & $0.000880289$ & $0.00546303$ & $0.00546303$ \\
+$0.35$ & $2.32135$ & $0.00595165$ & $0.00256168$ & $0.0153964$ & $0.0153964$ \\
+$0.40$ & $1.95762$ & $0.0114907$ & $0.00585828$ & $0.0340841$ & $0.0340841$ \\
+$0.45$ & $1.67270$ & $0.0191958$ & $0.0114321$ & $0.0643156$ & $0.0643156$ \\
+$0.50$ & $1.44270$ & $0.0290544$ & $0.0200042$ & $0.108598$ & $0.108598$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ---------------------------------------------------------------------
+\subsection{Typical Gibbs Profile, Packing Ceiling, and Denominator Lower Bound}
+\label{subsec:v5-profile}
+% ---------------------------------------------------------------------
+
+Throughout $2.86 \le 2H \le 13$, every matching $M$ with $|M| \le m_0$ satisfies $a|M|/n \le \nu + o(1)$, so
+\begin{equation}\label{eq:v5-vmin}
+v_{\min} := n - am_0 \;\ge\; \bigl(e^{-\kappa_n/(2H)} - o(1)\bigr)n \;>\; 0.848n .
+\end{equation}
+The initial gap $d - s_0$ is at least $2.86 - 2 - 0.16 - o(1) = 0.70 - o(1)$ in the low-phase branch and at least $2.86 - 1 - 1 - o(1) = 0.86 - o(1)$ in the high-phase branch, while removing at most $m_0$ labels lowers the residual mean $s' = v/j$ by $O(1)$ on arbitrary lists. Lemma~\ref{lem:v5-limitsaddle} therefore applies uniformly to every used saddle. The derivative calculation of Lemma~\ref{lem:v4-insert} gives, uniformly for every fitting label $W$ of size $\ell \in \mathcal{L}$ with $|M| < m_0$,
+\begin{equation}\label{eq:v5-insert}
+Q_\ell(V(M))\,\frac{w_{M \cup \{W\}}}{w_M} \;=\; \bigl(1 + O(L^2/n)\bigr)\,\frac{j\pi^{[d]}_\ell(v, j)}{\mu_\ell} \;\asymp\; \frac{k}{\mu_\ell},
+\end{equation}
+with implied constants depending only on the compact parameter range. Defining the deterministic worst-case price
+\begin{equation}\label{eq:v5-price}
+P_\ell := \ln\Bigl(1 + C_0\frac{k}{\mu_\ell}\max_{|M| \le m_0} Q_\ell(V(M))^{-1}\Bigr) \;\le\; n^{\min(0,\, 1 - \log_n\mu_\ell + \kappa_n) + o(1)},
+\end{equation}
+making one label of size $\ell$ available increases $\mathfrak{F}_k$ by at most $P_\ell$, with $P_\ell = O(L)$ and $\mu_\ell P_\ell \le n^{1 + \kappa_n + o(1)}$ for every list of available labels. Since each summand has logarithmic $k$-derivative $(1 + o(1))D$, the functions $\mathfrak{F}_k$ and $\Exp_p[\mathfrak{F}_k]$ have slope $(1 + o(1))D$. The annealed extension series gives $S_d(n, k) \le \Exp_p[\mathfrak{F}_k] \le S_d(n, k) + O(k)$, and the Stirling expansion of Lemma~\ref{lem:v4-cutoff} gives opposite signs at the ends of the band and a unique zero $z_n$.
+
+\smallskip\noindent\emph{Step 1: Packing upper bound (proof of Corollary~\ref{cor:v5-hard-ceiling}).}
+Under both $G(n, p)$ and independent labels, the expected number of pairwise disjoint collections of $j$ independent $\ell$-sets is
+\[
+\frac{\mu_\ell^j}{j!}\cdot\frac{(n)_{\ell j}}{(n)_\ell^j} .
+\]
+For $j/k \to y \in (0, 1]$, Stirling's formula gives logarithm divided by $n$ equal to $y(\log_n\mu_\ell - 1)/(2H) - I(y) + o(1)$ (also at $y = 1$ by continuity). For $\ell = a$, $\log_n\mu_a - 1 \le 0$ and $I(\varepsilon) > 0$, so outside probability $e^{-\Omega_\varepsilon(n)}$ no matching (and hence no proper $k$-colouring) contains $\ge \varepsilon k$ independent $a$-sets. For $\ell = b$, $\log_n\mu_b - 1 = x + o(1)$, and $yx/(2H) - I(y) < 0$ for every $y > t_p(x) = J_H^{-1}(x)$, so testing the first integer above $(t_p(x) + \varepsilon)k$ excludes more than $(t_p(x) + \varepsilon)k$ disjoint independent $b$-sets outside probability $e^{-\Omega_\varepsilon(n)}$. In $G(n, m)$ the same expectation bound holds up to a factor $e^2$ by~\eqref{eq:v3-fixm}. This proves Corollary~\ref{cor:v5-hard-ceiling}.
+
+\smallskip\noindent\emph{Step 2: Exact annealed variational problem.}
+For label counts $(j_\ell)_{\ell \in \mathcal{L}}$ leaving residue $(v, j)$, the annealed weight is exactly
+\[
+\frac{n!}{v!\prod_{\ell \in \mathcal{L}} j_\ell!\,(\ell!\,e^{qB_\ell})^{j_\ell}}\,e^{S_d(v, j)} .
+\]
+Writing $J := b - i$ and $P := P_{H, 2H - x}$, for full class-size frequencies $f = (f_j)_{j \ge 0}$ with $\sum f_j = 1$, $\sum j f_j = 2H - x$, and no $a$-mass, inserting the minimising residual tilt shows that the limiting log-weight relative to $S_b(n, k)$, divided by $k$, is $-D_{\mathrm{KL}}(f \,\|\, P)$. Maximising over residual frequencies for a prescribed $b$-fraction $y \in [0, 1)$ gives the unique optimiser $f^y$ with mass $y$ at $j = 0$ and $(1 - y)P_{H, (2H - x)/(1 - y) - 1}(j - 1)$ at $j \ge 1$. The minimal cost $y \mapsto D_{\mathrm{KL}}(f^y \,\|\, P)$ is strictly convex with unique unconstrained minimum $0$ at $y = B_H(x)$, so minimising subject to the packing constraint $y \le t_p(x)$ yields $f^t$ with $t = \min(B_H(x), t_p(x))$ and optimal cost $D_* := D_{\mathrm{KL}}(f^t \,\|\, P)$. By Lemma~\ref{lem:v5-cert}(1),(2),(4), the typical label coverage $\nu_{\mathrm{typ}} = t + \bfone_{r = 3} u$ lies strictly inside the cutoff $\nu$ with fixed margin (for $0 \le x \le 0.04$ with $t \le B_H(x)$, $(2H - x)/(1 - t) - 1 \ge 2H - x - 1$, so $u \le P_{H, 2H - x - 1}(0)$ and test~(2) applies).
+
+To obtain uniform upper bounds away from $f^t$ without assuming compactness on the infinite mean constraint, tilt the weight of size $b$ by a multiplier $\lambda \le 1$ and adjust the ordinary size tilt to preserve the mean $s = n/k$ so as to realise $f^t$ (for $0 < t < B_H(x)$, $\lambda < 1$ since $\ln\lambda$ is the derivative of the minimal cost; at $t = 0$, take a small trial $t' > 0$ first and let $\varepsilon \downarrow 0$, using $t'|\ln\lambda(t')| \to 0$). The resulting multinomial upper bound has log-constant $-kD_* + o(k)$ at $j_b = tk$, while the extra penalty $-(j_b - tk)\ln\lambda$ is at most $O(\varepsilon k)$ on the packing event, and at most $\varepsilon k$ top labels of size $a$ contribute $O(k\varepsilon\ln(1/\varepsilon))$. Since this upper bound drops the total-size constraint after taking the tilt, it also bounds counts of full proper $k$-colourings without any cutoff. Thus every fixed deviation of label proportions from $f^t$ or any matching exceeding the cutoff $m_0$ has annealed weight at most $\exp(S_b(n, k) - kD_* - ck)$ on the packing event.
+
+\smallskip\noindent\emph{Step 3: Typical denominator lower bound.}
+Work first with independent labels. Choose rounded counts at $f^y$ with $0 < y \le B_H(x)$, $J_H(y) < x$, and $y$ arbitrarily close to $t$ (at $x = 0$ take $y = 0$ and omit size $b$), taking no $a$-labels and the conditional $b_2$-count when $r = 3$. In the strict unpacked interior ($J_H(B_H(x)) < x$) we may take the rounded finite cap-$b$ means directly, with only an $O(L)$ multinomial loss. Let $Z$ be the matching sum restricted to this single count vector, so $\ln\Exp_I[Z] = S_b(n, k) - kD_{\mathrm{KL}}(f^y \,\|\, P) + o(k)$ (and $S_b(n, k) - O(L)$ in the unpacked interior). For two independent uniform disjoint collections at this count vector, expanding the same-menu factor $\prod_\ell p_\ell^{-Z_\ell}$ over $i_\ell$ marked coincidences ($\ell \in \{b, b_2\}$, $h = \sum \ell i_\ell$) gives relative contribution at most
+\[
+\frac{1}{(n)_h}\prod_{\ell \in \{b, b_2\}}\frac{k^{2i_\ell}(\ell!/p_\ell)^{i_\ell}}{i_\ell!} .
+\]
+At coincidence fractions $z_\ell = i_\ell/k$ bounded away from $0$ in total, the logarithm divided by $n$ is at most
+\[
+I(z_b + z_{b_2}) - \frac{x z_b + (1 + x) z_{b_2}}{2H} + o(1) .
+\]
+This is strictly negative: at $z_{b_2} = 0$, monotonicity of $J_H$ and $J_H(y) < x$ give strict negativity, and each increase in $z_{b_2}$ has scaled derivative $K_H(z_b + z_{b_2}) - (1 + x) \le \kappa_n - 1 < 0$ (which also covers $x = 0, z_b = 0$). Compactness yields a uniform margin for any fixed positive total coincidence fraction. For small total, $(n)_h \ge (n - h)^h$ loses at most $n^{\delta\sum i_\ell}$ with $\delta$ below half the smallest active density surplus ($x$ or $1 + x$), so the factorial sum is at most $\exp(n^{1 - \eta})$ for some $\eta > 0$. By Paley--Zygmund, $\Prob_I(R \ge \Exp_I[Z]/2) \ge \exp(-2n^{1 - \eta})$.
+
+To upgrade this to a high-probability bound, observe that deleting an available label $W$ reduces $\mathfrak{F}_k$ by $d_W := -\ln(1 - \Prob_{\mathrm{Gibbs}}(W \in M)) \le P_{|W|} \le CL$. Using $1 - e^{-d} \ge d/(1 + d)$ gives $d_W \le (1 + CL)\Prob_{\mathrm{Gibbs}}(W \in M)$, whence the \emph{pointwise} sum-of-squares bound
+\begin{equation}\label{eq:v5-dWsq}
+\sum_W d_W^2 \;\le\; CL(1 + CL)\sum_W \Prob_{\mathrm{Gibbs}}(W \in M) \;\le\; C' kL^2
+\end{equation}
+holds deterministically for every list (taking $d_W = 0$ on absent labels). Tensorising entropy at the value with $W$ absent yields
+\[
+\mathrm{Ent}(e^{h\mathfrak{F}_k}) \;\le\; \Exp_I\Bigl[e^{h\mathfrak{F}_k}\sum_W\bigl(hd_W - 1 + e^{-hd_W}\bigr)\Bigr] \;\le\; C'' kL^2 h^2\,\Exp_I[e^{h\mathfrak{F}_k}]
+\]
+for $|h| \le 1/(CL)$. Integrating as in Lemma~\ref{lem:v4-entropy} gives $\Prob_I(|\mathfrak{F}_k - \Exp_I[\mathfrak{F}_k]| > u) \le 2\exp(-c u^2/(kL^2))$ for $u \le k$. Comparing with the Paley--Zygmund lower tail at $u = n^{1 - \eta'}$ ($\eta' > 0$ small) forces $\Exp_I[\mathfrak{F}_k] \ge \ln\Exp_I[Z] - O(u)$ and hence $\mathfrak{F}_k \ge \ln\Exp_I[Z] - O(u)$ with stretched exponentially small failure probability. Letting $y \to t$ proves $\mathfrak{F}_k \ge S_b(n, k) - kD_* - o_{\Prob}(k)$ under $\Prob_I$. The crude $n^{2\kappa_n + o(1)}$ transfer (Lemma~\ref{lem:v4-transfer} with $\kappa_n$) already satisfies $2\kappa_n \le 0.936 < 1$ (and Lemma~\ref{lem:v5-transfer} below sharpens this error to $n^{0.404 + o(1)}$), transferring $\mathfrak{F}_k \ge S_b(n, k) - kD_* - o_{\Prob}(k)$ to $G(n, p)$.
+
+Combining Steps~1--3 with Markov's inequality proves Theorem~\ref{thm:v5-packing}\textup{(b)}: off an $o(1)$ graph event, the Gibbs mass outside any fixed tolerance of $f^t$ is at most $e^{-ck}$. It also proves the upper comparison in Theorem~\ref{thm:v4-compare} for $2.86 \le 2H \le 13$: if $S_b(n, k) - kD_*$ exceeds half the cutoff entropy gap times $k$, then $\mathfrak{F}_k > 0$ whp; otherwise the expected number of proper $k$-colourings satisfying the packing bounds and exceeding the cutoff $m_0$ tends to $0$, and~\eqref{eq:v4-mean} plus Markov's inequality on $\{\mathfrak{F}_k < -L^{12}\}$ finishes the upper bound without ever dividing by the probability of the packing event.
+
+\smallskip\noindent\emph{Step 4: Proof of Corollary~\ref{cor:v5-hard-ceiling}\textup{(b)--(d)}.}
+Once the comparison theorem (Section~\ref{subsec:v5-pairs}) and concentration at radius $n^{1/2 + \varepsilon}$ (Section~\ref{subsec:v5-fluct}) are established, we obtain $\chi(G) - z_n = O_{\Prob}(n^{1/2 + \varepsilon}) = o_{\Prob}(k_0/D)$ and $\mathfrak{F}_{z_n} = o_{\Prob}(k_0)$, whereas Steps~2--3 give $\mathfrak{F}_k = S_b(n, k) - kD_* + o_{\Prob}(k_0)$. Hence $S_b(n, z_n) = z_n D_* + o(k_0)$. Expanding $S_b(n, k)/k$ at the cap $b$ by Stirling's formula with $\tau = q(b - \frac{1}{2}) + \ln b - z + o(1)$ yields
+\[
+\frac{S_b(n, k)}{k} \;=\; (s - 1)\Bigl(\ln k - \frac{s}{2H}\Bigr) + 1 - \tfrac{1}{2}\ln(2\pi s) + \frac{m^2}{2H} + \ln Z_H(z) - zm + o(1),
+\]
+whose leading term is $D(k - k_0)/k_0 + o(1)$. Solving $S_b(n, z_n) = z_n D_* + o(k_0)$ gives~\eqref{eq:v5-centre-asymp}, where $D_*'(x_c) = 0$ by stationarity of the unconstrained minimum $D_{\mathrm{KL}}(f^y \,\|\, P_{H, m})$ at $y = B_H(x)$.
+
+For part~(b), localise $\chi$ whp inside a deterministic window around $z_n$ of radius $o(k_0/D)$, throughout which $S_b(n, k) - kD_* = o(k_0)$. Exclude independent $(a + 1)$-sets whp and enforce the packing bounds of Step~1. For any fixed tolerance, choose finitely many coordinates $j = b - i$ capturing all but a smaller fraction of $f^t$; any total-variation deviation forces a fixed deviation on one of these coordinates. Retaining those coordinates in the tilted multinomial upper bound of Step~2 for full partitions (before dropping the total-size constraint) saves $e^{-ck_0}$ by Hoeffding's inequality, absorbing the packing slack and the union over at most $n$ integer tests $k$ (and conditioning on the fixed edge count in $G(n, m)$, using the outer-density sandwich separately for the absence of $(a + 1)$-sets). Vertex fractions follow since $i/s = 1 + o(1)$ on finitely many coordinates. The strict downward slope jump of $t(x)$ at $x_c(H)$ follows immediately from the certified derivative bound $J_H'(B_H(x_c)) B_H'(x_c) < 0.99 < 1$ of Lemma~\ref{lem:v5-cert}(5), which gives $B_H'(x_c) < 1/J_H'(B_H(x_c))$.
+
+For part~(d), observe that $m = 2H - x > 1$ (since $2H \ge 2.86$ and $x \le 1$), so the equitable limit distribution $g$ on $\{\lfloor m\rfloor, \lceil m\rceil\}$ has $g_0 = 0$ and is distinct from $f^t$ (even at $t = 0$, $f^0$ is supported on all $j \ge 1$); strict convexity of $D_{\mathrm{KL}}(\cdot \,\|\, P_{H, m})$ therefore gives $D_{\mathrm{KL}}(g \,\|\, P_{H, m}) > D_*$. For every integer $k$ from the lower edge of the localisation window through $z_n + [D_{\mathrm{KL}}(g \,\|\, P_{H, m}) - D_* - \varepsilon]k_0/D$, every equitable $k$-colouring has class sizes $\le b$, and the cap-$b$ tilt with Stirling's formula bounds its expected count by $\exp(S_b(n, k) - kD_{\mathrm{KL}}(g \,\|\, P_{H, m}) + o(k)) = e^{-\Omega_\varepsilon(k)}$. Summing over $k$ proves~\eqref{eq:v5-eqgap} in both models.
+
+\smallskip\noindent\emph{Step 5: Direct $L^5$ coupling for $\mathfrak{F}_k$ (and $\chi$) between $G(n, p)$ and $G(n, m)$.}
+For chromatic-number statements, the $L^5$ half of Lemma~\ref{lem:v4-gnm} already holds for all $p \le p_{\max}$ without needing any bound on $\mathfrak{F}_k$. To transfer $\mathfrak{F}_k$ itself in Proposition~\ref{prop:v5-wall}\textup{(b)} (where the crude $n^{2\kappa_n}$ bound of~\eqref{eq:v4-gnmlog} is too large), freeze all parameters of~\eqref{eq:v5-F} (or of~\eqref{eq:v4-Fintro} if $p \le p_*$) at density $p$ and realise $G(n, m)$ and $G(n, p)$ along the same uniform random ordering $(e_1, \dots, e_N)$ of the $N = \binom{n}{2}$ pairs: $G_t$ has edge set $\{e_1, \dots, e_t\}$, $G(n, m) = G_m$, and $G(n, p) = G_M$ with $M \sim \mathrm{Bin}(N, p)$ independent of the ordering. Put $h := \lfloor nL\rfloor$; the event $\mathcal{E} := \{|M - m| \le h\}$ fails with probability at most $2e^{-cL^2}$. On $\mathcal{E}$, monotonicity of $\mathfrak{F}_k$ gives
+\[
+\bigl|\mathfrak{F}_k(G_M) - \mathfrak{F}_k(G_m)\bigr| \;\le\; \sum_{t = m - h}^{m + h - 1}\bigl(\mathfrak{F}_k(G_t) - \mathfrak{F}_k(G_{t + 1})\bigr) .
+\]
+Conditionally on $G_t$, the next edge $e_{t + 1}$ is uniform among the $N - t = \Theta(n^2)$ non-edges of $G_t$, and inserting a non-edge $e$ reduces $\mathfrak{F}_k(G_t)$ by $d_e := -\ln(1 - r_e)$, where $r_e$ is the Gibbs probability in $G_t$ that a matching uses a label containing $e$. Removing that unique label bounds $r_e / (1 - r_e)$ by the sum of worst-case insertion ratios over all candidate labels containing $e$; there are at most $3n^a = e^{O(L^2)}$ such candidates and each ratio is $n^{O(1)}$ by~\eqref{eq:v5-insert} (or Lemma~\ref{lem:v4-insert}), so $r_e/(1 - r_e) \le M_0 := e^{O(L^2)}$. Because $r \mapsto -\ln(1 - r)/r$ is increasing on $(0, 1)$, its value on $[0, M_0/(1 + M_0)]$ is at most $(1 + M_0^{-1})\ln(1 + M_0) \le 2 + 2\ln(1 + M_0) = O(L^2)$, whence $d_e \le O(L^2) r_e$ deterministically. Since every pair inside a label of $G_t$ is a non-edge of $G_t$ and $\sum_{e \notin E(G_t)} r_e \le k\binom{a}{2} = O(nL)$, we obtain $\Exp[\mathfrak{F}_k(G_t) - \mathfrak{F}_k(G_{t + 1}) \mid G_t] \le O(L^3/n)$. Summing over $2h \le 2nL$ steps yields expected total difference $O(L^4)$ on $\mathcal{E}$, so Markov's inequality gives $|\mathfrak{F}_k(G(n, p)) - \mathfrak{F}_k(G(n, m))| \le L^5$ whp at every deterministic test $k$ in the band.
+
+% ---------------------------------------------------------------------
+\subsection{Deletions, One-Defect Degree, Creations, and Sharper Transfer}
+\label{subsec:v5-replace}
+% ---------------------------------------------------------------------
+
+\smallskip\noindent\emph{1. Monotonicity and passing graphs.}
+For every artificial deletion set $\mathsf{S}$ in Lemma~\ref{lem:v4-replace}, every matching in the denominator $R$ satisfies $|M| \le m_0$, so $|V_i| > 0.848n$ and $|V_1 \cap V_2| > 0.696n$. By~\eqref{eq:v5-price} and downward closure of $\{|M| \le m_0\}$, Lemma~\ref{lem:v4-mixed} holds verbatim with $C_{\mathrm{mix}} = 8$. Crucially, \emph{no two-draw or profile restriction is placed into the denominator $R$}: keeping only the deterministic hard cutoff $m_0$ preserves monotonicity of $R$ under arbitrary edge deletions.
+
+Define $\mathcal{C}(G)$ and $\mathcal{D}_v(G)$ as in~\eqref{eq:v4-tests} with the prices~\eqref{eq:v5-price}, and say that $G$ \emph{passes} if $\mathcal{C}(G) \le n^{1.48}$ and $\max_v \mathcal{D}_v(G) \le n^{0.48}$. We claim that the stronger bounds $\mathcal{C}(G) \le n^{1.474}$ and $\max_v \mathcal{D}_v(G) \le n^{0.474}$ hold whp under $\Prob_{p'}$ ($p \le p' \le p + O(pa/n)$). For $\mathcal{C}$, $\Exp[\mathcal{C}(G)] \le n^{1 + \kappa_n + o(1)} \le n^{1.468 + o(1)}$ suffices by Markov. For $\max_v \mathcal{D}_v(G)$, we replace the second-moment bound of Lemma~\ref{lem:v4-pass} by an $m$-tuple moment bound on separated representatives:
+\begin{itemize}[nosep]
+\item Fix a label size $\ell \in \mathcal{L}$ with $\mu_\ell = n^{u + o(1)}$ ($u \le 3$). For sets with at most one defect edge, the overlap calculation of Lemma~\ref{lem:v4-pass} shows that whp no pair intersects in $h \in [20, \ell - 20]$ vertices (the endpoints contribute at most $n^{2u - 20 + o(1)}$ and $n^{u - 20 + o(1)}$).
+\item At each vertex $v$, choose a maximal subfamily of available or one-defect $\ell$-sets containing $v$ with pairwise intersections $< 20$. Every available or one-defect $\ell$-set containing $v$ lies within replacement distance $< 20$ of some representative. Fix a centre $U$ of size $\ell$ and a replacement distance $1 \le j < 20$: every outside vertex used has at most $j + 1$ neighbours in $U$, and conditionally on the internal edges of $U$, the count of such outside vertices is binomial of mean $n^{-1 + o(1)}$ (since $q\ell = (2 + o(1))L$). Summing the probability of $\ge 10$ such outside vertices over eligible centres costs at most $n^{u - 10 + o(1)} = o(1)$. Hence every $< 20$-replacement neighbourhood has size $L^{O(1)} = n^{o(1)}$ whp.
+\item For any fixed integer $m \ge 1$, the expected number of ordered $m$-tuples of representatives at a fixed vertex $v$ is at most $n^{m(u - 1) + o(1)}$: duplicate pairs across the $m$ sets cost at most $e^{q\binom{m}{2}\binom{20}{2}} = O_m(1)$, and one-defect choices cost $L^{O(m)}$. Taking $m > 3/\varepsilon$ shows by Markov and a union bound over $v \in [n]$ that the number of available or one-defect $\ell$-sets at every vertex is at most $n^{(u - 1)_+ + \varepsilon}$ whp.
+\end{itemize}
+Multiplying by $P_\ell \le n^{\min(0, 1 - u + \kappa_n) + o(1)}$ gives $\max_v \mathcal{D}_v(G) \le n^{\kappa_n + o(1)} \le n^{0.474}$ whp. On any passing graph we have $\sum h_e \le n^{1.49}$ and $\Delta \le n^{0.49}$, allowing up to $2n^{0.49}$ pins in Lemma~\ref{lem:v4-replace} (since $0.49 + 0.49 < 1$, $2(0.49) < 1$, and $1.49 + 0.49 < 2$). For $2n^{0.49}$ pins the cross-incidence tolerance $n^{0.8}$ in Lemma~\ref{lem:v4-small} still has exception probability $\le e^{-n^{0.5}}$, leaving $\le e^{-n^{0.495}}$ after $e^{O(L^2)}$ factors.
+
+\smallskip\noindent\emph{2. One-row creations and tilt.}
+In the envelope~\eqref{eq:v4-envelope}, replace $v_0$ by the one-row lower bound $v_{\min} = n - am_0$ (a single component only requires slots in one permutation). For $h = d - j \ge 0.85s$, the geometric tail argument of Lemma~\ref{lem:v4-envelopes} gives activity sum at most $n^{1 + \kappa_n + o(1)}/\mu_d$, while smaller components cost $n^{-2 + o(1)}$ ($3 \le h < 0.85s$) and $n^{-1 + o(1)}$ (pairs or thinned edges). Thus the three envelope sums of~\eqref{eq:v4-threeenv} have expectations at most
+\[
+n^{-1 + \kappa_n + o(1)} + n^{2 + 2\kappa_n - r - x_n + o(1)}, \qquad
+n^{\kappa_n + o(1)}, \qquad
+n^{\kappa_n + o(1)} .
+\]
+In the first bound, the large-component expectation $n^{2 + 2\kappa_n - r - x_n + o(1)}$ is $o(1)$ precisely when $\kappa_n < (r + x_n - 2)/2$ (which is why the high branch uses the factor $0.497$): the exponent $2 + 2\kappa_n - r - x_n$ is at most $2 + 0.936 - 3 = -0.064$ in the low-phase branch ($r = 3$) and at most $2 + 0.994 X_n - 2 - X_n = -0.006 X_n \le -0.00096$ in the high-phase branch ($r = 2$, $X_n > 0.16$). (By contrast, the single-mark intensity $n^{2 + \kappa_n - r - x_n + o(1)}$ in Section~\ref{subsec:v5-pairs} requires only the weaker condition $\kappa_n < r + x_n - 2$.) Defining a \emph{strong} graph using thresholds $n^{-0.0003}$ (first envelope) and $n^{0.474}$ (second and third envelopes, plus $\mathcal{C} \le n^{1.474}$ and $\max_v \mathcal{D}_v \le n^{0.474}$), Markov, pin removal, and reverse sampling hold exactly as in Section~\ref{sec:v4-replace}. Taking $p_+ := p(40a/n)$ dominates the double tilt since $f_i \le 2a/n$ and $1/(1 - p) < 3$; $O(pa^2/n^2)$ independent-bit adjustments cost $o(1)$ since $\sum h_e \le n^{1.49}$; independent multiple creations cost $\mathsf{r}^2\mathcal{C} = o(1)$; and Jensen's bound gives $\Exp_{\mathrm{thin}}[(R + \mathsf{B})^{-2}] \ge \exp(-n^{0.482})(R(G_+) + \mathsf{B})^{-2}$ on every passing base graph.
+
+\smallskip\noindent\emph{3. Sharper $\theta$-interpolation transfer.}
+Since $\kappa_n$ can reach $0.468$, the crude $n^{2\kappa_n + o(1)}$ transfer bound of Lemma~\ref{lem:v4-transfer} no longer sits below the fluctuation scale $n^{\varpi_n} \ge n^{1/4 - o(1)}$. The next lemma sharpens the exponent to $\max(0, 3\kappa_n - 1)$ ($\le 0.404 < 0.42 \le \varpi_n$ on $X_n \le 0.16$, and $\le 0.17 < 0.25 \le \varpi_n$ on $X_n > 0.16$).
+
+\begin{lemma}[Sharper transfer by $\theta$-interpolation]\label{lem:v5-transfer}
+Assume~\eqref{eq:v5-Hrange}, and let $g : \mathbb{R} \to \mathbb{R}$ be twice differentiable with bounded derivatives. Uniformly over $k$ in the band,
+\begin{equation}\label{eq:v5-transfer}
+\bigl|\Exp_p[g(\mathfrak{F}_k)] - \Exp_I[g(\mathfrak{F}_k)]\bigr| \;\le\; \bigl(\|g'\|_\infty + \|g''\|_\infty\bigr)\,n^{\max(0,\, 3\kappa_n - 1) + o(1)} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $\theta \in [0, 1]$, independently for each candidate label $W$ use its graph indicator with probability $\theta$ and an independent Bernoulli($p_{|W|}$) bit otherwise. Differentiate $\theta \mapsto \Exp_\theta[g(\mathfrak{F}_k)]$ and integrate over $\theta \in [0, 1]$. For a fixed label $W$, erase all other graph-sourced labels sharing a pair with $W$; on this background the derivative contribution of $W$ vanishes by independence. Restoring the erased neighbours $W'$ in a fixed order costs, at each step, the mixed difference of $g(\mathfrak{F}_k)$ (bounded as in Lemma~\ref{lem:v4-transfer} by $(\|g'\|_\infty + \|g''\|_\infty) l_W l_{W'}$ on the intermediate list) times the probability that $W'$ is graph-present and either the graph indicator or independent bit of $W$ is present (at most twice the graph joint probability). Keep $\theta$ fixed so that a single hybrid reference list $B_0$ serves all ordered pairs $(W, W')$.
+
+For any list $B_0$, let $v_W(B_0)$ be the sum of $w_{M \cup \{W\}}$ over fitting matchings $M \subseteq B_0$ with $|M| < m_0$, divided by $R(B_0)$ (well-defined even if $W \in B_0$), and put $l_W(B_0) := \ln(1 + v_W(B_0)) \le P_{|W|}$. For any second list $B_1$,
+\begin{equation}\label{eq:v5-dom}
+v_W(B_1) \;\le\; v_W(B_0)\exp\!\left(\sum_{U \in B_0 \setminus B_1} P_{|U|} + \sum_{\substack{U \in B_1 \setminus B_0\\ U \cap W = \emptyset}} P_{|U|}\right) .
+\end{equation}
+Indeed, removing lost labels $B_0 \setminus B_1$ lowers the denominator by at most $\exp(\sum_{B_0 \setminus B_1} P_{|U|})$; in the numerator, only added labels $U \in B_1 \setminus B_0$ disjoint from $W$ can enter a matching containing $W$, and deleting them maps onto matchings in $B_0$ with fibres bounded by the product of insertion bounds. Writing $s \ge 0$ for the exponent in~\eqref{eq:v5-dom}, for $s \le 1$ concavity of $u \mapsto \ln(1 + u)$ at $0$ and $v_W(B_0)e^s$ yields $\ln(1 + v_W(B_0)e^s) \le e^s \ln(1 + v_W(B_0))$, so $l_W(B_1) - l_W(B_0) \le (e^s - 1)l_W(B_0) \le 1.72\,s\,P_{|W|} \le 2s P_{|W|}$; for $s > 1$ the uniform bound $l_W(B_1) \le P_{|W|}$ gives at most $P_{|W|}$. Hence $(l_W(B_1) - l_W(B_0))_+ \le 2P_{|W|}\min(1, s)$.
+
+Couple the conditional intermediate list $B_1$ (conditioned on the graph-availability of $W'$ and, if applicable, $W$) to the ordinary hybrid list $B_0$ by forcing the relevant graph pairs absent, suppressing the not-yet-restored neighbours of $W$, and zeroing both distinguished coordinates (drawing fresh ordinary source coins for them in $B_0$). Lost labels in $B_0 \setminus B_1$ cost at most $n^{-1 + \kappa_n + o(1)}$ in expectation, since a random label hits a specified pair with probability $n^{-2 + o(1)}$ and $\sum_\ell \mu_\ell P_\ell \le n^{1 + \kappa_n + o(1)}$. Additions $U \in B_1 \setminus B_0$ disjoint from $W$ can use only forced pairs inside $W' \setminus W$, which has size at most $a - 2 = b_2$. Enlarging $W' \setminus W$ to a fixed $b_2$-set, candidate labels of size $\ell \ge b_2$ meeting it in $h \ge 2$ vertices contribute at most
+\[
+\sum_{h = 2}^{b_2} P_\ell\binom{b_2}{h}\binom{n - b_2}{\ell - h} e^{-q(B_\ell - B_h)} .
+\]
+By the overlap ratio of Lemma~\ref{lem:v4-pass}, the low end sums to $P_\ell \mu_\ell n^{-2 + o(1)} \le n^{-1 + \kappa_n + o(1)}$ and the high end sums to $P_\ell n^{-(\ell - b_2) + o(1)} \le n^{-1 + \kappa_n + o(1)}$ (including containment at $\ell = b_2$, where $P_{b_2} \le n^{-1 - x_n + \kappa_n + o(1)}$). Interchanging $W$ and $W'$ gives the same bound for $l_{W'}$. Summing the resulting product error $O(P_{|W|} P_{|W'|}) n^{-1 + \kappa_n + o(1)}$ against~\eqref{eq:v4-overlap} gives $n^{-1 + 3\kappa_n + o(1)}$.
+
+It remains to sum the reference products $\Exp_\theta[l_W(B_0) l_{W'}(B_0)]$ over ordered pairs $(W, W')$ with $|W \cap W'| = h \ge 2$. Conditionally on sizes $\ell, \ell'$ and $h$, $(W, W')$ is uniform. By~\eqref{eq:v5-insert}, $l_W(B_0) \le (C_0 k/\mu_\ell)\langle \bfone_{W \subseteq V} / Q_\ell(V)\rangle$. At $h = 2$, taking two Gibbs draws $V, V'$ on $B_0$ and assigning the two shared vertices first gives fitting probability at most $(|V|/n)^{\ell - 2}(|V'|/n)^{\ell' - 2}(1 + O(a^2/n))$; dividing by $Q_\ell(V)Q_{\ell'}(V')$ and using $v_{\min} > 0.848n$ yields an average of $n^{o(1)}$, so $h = 2$ contributes $n^{o(1)}$ after multiplying by $\mu_\ell \mu_{\ell'} / n^2$. Intersections $3 \le h \le \min(\ell, \ell') - 3$ contribute $n^{-1 + 2\kappa_n + o(1)} = o(1)$ even with worst-case prices. At the upper end ($h \ge \min(\ell, \ell') - 2$), average one prospective price and keep the other at its worst-case price: for $\ell = \ell'$ this gives $n^{o(1)}(\mu_\ell/n)(k/\mu_\ell)P_\ell = n^{o(1)}$, and for $\ell > \ell'$ averaging the smaller set gives $n^{o(1)}\mu_\ell P_\ell (k/\mu_{\ell'}) = n^{o(1)}$. Integrating over $\theta \in [0, 1]$ proves~\eqref{eq:v5-transfer}.
+\end{proof}
+
+% ---------------------------------------------------------------------
+\subsection{Pair Estimates Across All Overlap Scales and Comparison}
+\label{subsec:v5-pairs}
+% ---------------------------------------------------------------------
+
+We now establish the second moment $\Exp_p[Y^2] \le \Exp_p[(R/(R + \mathsf{B}))^2] + o(1)$ and complete the proof of Theorem~\ref{thm:v4-compare} for $2.86 \le 2H \le 13$.
+
+\smallskip\noindent\emph{1. Convex ordering, discrete-Gaussian MGF, and deterministic good numerator.}
+Let $f^t$ be the limiting completed class-size distribution of Section~\ref{subsec:v5-profile} (in the variable $J = b - i$). We claim that $f^t$ is smaller in convex order than the unrestricted discrete Gaussian on $\mathbb{Z}$ with precision $q = 1/H$ and the same mean $2H - x$. Indeed, on $j \ge 1$ the likelihood ratio of $f^t$ to that unrestricted law is log-affine with nonpositive slope: conditioning the unrestricted law on $j \ge 0$ raises its mean, so restoring the mean requires tilting down, and suppressing the mass at $j = 0$ from $B_H(x)$ to $t \le B_H(x)$ lowers the tilt further because $(2H - x)/(1 - t) - 1$ increases in $t$. At $j = 0$ there is an additional multiplier $\lambda \le 1$, and on $j < 0$ the ratio vanishes. Hence $f^t - P_{\mathrm{unres}}$ is positive on at most one contiguous interval and nonpositive outside it; subtracting a secant of any convex function across that interval and using equal total mass and equal mean proves the convex ordering (also at $t = 0$ by continuity).
+
+For the unrestricted discrete Gaussian on $\mathbb{Z}$ with parameter $H \ge 1.43$, Poisson summation (as in Lemma~\ref{lem:v4-saddle}) with $w := e^{-2\pi^2 H}$ bounds the periodic normaliser below by $1 - 2w/(1 - w)$ and the magnitude of its second derivative in the centre above by $8\pi^2 w/(1 - 4w)$ (using $r^2 \le 4^{r - 1}$). Interval arithmetic certifies that the relative variance error is strictly below $0.001$ for all $2H \ge 2.86$, so the variance at every real tilt is at most $1.001H$. Integrating twice gives the centred moment generating function bound $\Exp[e^{h(T - \Exp T)}] \le e^{1.001 H h^2 / 2}$ for every $h \in \mathbb{R}$, and convex ordering transfers this bound directly to $f^t$.
+
+Use the rounded histogram of Section~\ref{sec:v4-sum} (correcting at $\lfloor s'\rfloor, \lfloor s'\rfloor + 1$; Lemma~\ref{lem:v5-limitsaddle} gives $c_M \le e^{L^4}$ and $o(1)$ omitted lower tail at distance $10\sqrt{HL}$). Call a matching $M$ with $|M| \le m_0$ \emph{good} if its rounded completed histogram satisfies, under both the uniform-class and size-biased class laws (with $T$ the sampled class size),
+\begin{equation}\label{eq:v5-good}
+\begin{gathered}
+\bigl|\Exp[T - s]\bigr| \le L^{-1/4}, \qquad
+\Exp[(T - s)^2] \le 1.002H,\\
+\Exp[e^{h(s - T)}] \le e^{1.001 H h^2 / 2} + 0.0001 \qquad (0 \le h \le 10) .
+\end{gathered}
+\end{equation}
+Any fixed sufficiently small deviation of the label counts from $f^t$ satisfies~\eqref{eq:v5-good} (for the first bound, the uniform mean is exact and the size-biased shift is $\Var(T)/s = O(1/L)$). Notice the crucial structural separation: \emph{we restrict the numerator sum $Y$ of~\eqref{eq:v4-Y} to good matchings $M$, while keeping the denominator $R$ as the full hard-cutoff sum over all $|M| \le m_0$}. Because membership in the good set is a deterministic property of the matching $M$ unaffected by edge deletions, the denominator $R$ remains strictly monotone under every deletion set $\mathsf{S}$ in Lemma~\ref{lem:v4-replace}. Reverse sampling~\eqref{eq:v4-reverse} in the first-moment proof (Lemma~\ref{lem:v4-first}) then gives, for every floor $\mathsf{f} > 0$,
+\[
+\Exp_p[Y(\mathsf{f})] \;=\; \Exp_p\Bigl[\frac{R_{\mathrm{good}}}{R + \mathsf{f}}\Bigr] + o(1) \;=\; \Exp_p\Bigl[\frac{R}{R + \mathsf{f}}\Bigr] + o(1),
+\]
+because after reverse sampling the missing normalised weight $(R - R_{\mathrm{good}})/(R + \mathsf{f})$ is at most the bad posterior probability in $G(n, p)$, which is $o(1)$ by Theorem~\ref{thm:v5-packing}\textup{(b)}. We never require deleted graphs to retain the original Gibbs law.
+
+\smallskip\noindent\emph{2. Small and intermediate overlaps ($y < y_0 := 0.66/(2H)$).}
+Set $\delta := e^{-40}$, keep the $0.85s$ large-cell threshold, and let $y$ be the total vertex fraction covered by all large cells (ordinary, mixed, and label-label) of the completed pair. For $y < y_0$ we condition on both good matchings $M_1, M_2$ as in Section~\ref{sec:v4-pairs}.
+\begin{itemize}[nosep]
+\item \emph{Small specifications ($\mathsf{M}_0 + \mathsf{M}_1 + \mathsf{M}_2 \le n^{0.49}$):} Apply Lemma~\ref{lem:v4-small} with the pin threshold $n^{0.49}$ and relative factorial error $O(n^{-0.02})$. Since $w/(v_1 v_2) \le 1/v_{\min}$ and $1/v_i \le 1/v_{\min}$, the large single-mark intensity is at most $n^{2 + \kappa_n - r - x_n + o(1)} = o(1)$, $3 \le h < 0.85s$ sums to $n^{-1 + o(1)}$, and the four terms of order $pa^2$ cancel identically as in~\eqref{eq:v4-intensity}--\eqref{eq:v4-edge}, yielding $(1 + o(1))\Exp_{\mathrm{thin}}[(R + \mathsf{B})^{-2}] + e^{-n^{0.495}}(R(G_+) + \mathsf{B})^{-2}$.
+\item \emph{Intermediate specifications ($\mathsf{M}_0 + \mathsf{M}_1 + \mathsf{M}_2 > n^{0.49}$ and $y < y_0$):} Cancel $(w)_{\mathsf{M}_0}$ against $(v_1 - \mathsf{M}_1)_{\mathsf{M}_0}$ in~\eqref{eq:v4-alloc}. Let $g \le y_0 n$ be the combined mass of all marks of size $\ge 0.85s$ (including exact large ordinary cells) and $t'$ all other marked mass. Concatenating the large marks first in $(v_1)_{\mathsf{M}_1}(v_2)_{\mathsf{M}_0 + \mathsf{M}_2}$ gives a denominator at least $(v_{\min})_g((v_{\min} - g)/e)^{t'}$. With $g \le y_0 n$, the small marks (ordinary and mixed) still have full sum $\exp(L^{O(1)})$ even with an extra $e^{t'}$, yielding an exponential tail in $t'$. For $g \le \varepsilon n$ (fixed small $\varepsilon > 0$), replacing $(v_{\min})_g$ by $((v_{\min}/n - \varepsilon)n)^g$ keeps the single large-mark weight $n^{-\Omega(1)}$ (as $\kappa_n < r + x_n - 2$), giving a factorial tail $\exp(-\Omega(n^{0.49}))$ for $g > n^{0.49}/2$. For $\varepsilon n \le g \le y_0 n$, counting $m$ large marks by $(3n^2 a)^m/m!$ costs $m(L + O(\ln L))$, and each mark of size $h \le d$ contributes $h! e^{q' B_h}\binom{a}{h}^2$; the loss from replacing $(v_{\min})_g$ by $n^g$ is $(\kappa_n + J_H(g/v_{\min}))/(2H) + o(1)$ per vertex, so the total logarithm per marked vertex is at most
+\[
+\frac{\kappa_n + J_H\bigl((g/n)e^{\kappa_n/(2H)}\bigr) - (r + x_n - 1)}{2H} + o(1) .
+\]
+By the positive series $J_H(t) = 2H\sum_{j \ge 1} t^j/[j(j + 1)]$, every term of $J_H(0.66 e^{\kappa_n/(2H)}/(2H))$ has factor $0.66^j e^{j\kappa_n/(2H)}/(2H)^{j - 1}$, which is strictly decreasing in $2H$ and strictly increasing in $\kappa_n$; hence $\kappa_n + J_H(0.66 e^{\kappa_n/(2H)}/(2H))$ is maximised over $[2.86, 13] \times [0, 0.468]$ at the corner $\kappa_n = 0.468, 2H = 2.86$ (and is also directly enclosed across the full rectangle in \texttt{scripts/verify\_p\_half\_ball.py}), where interval arithmetic certifies it is strictly below $0.898$, whereas $r + x_n - 1 \ge 1.16$ in both branches. Thus the entire intermediate region contributes at most $e^{-n^{0.485}}(R(G_+) + \mathsf{B})^{-2}$, which is absorbed by Jensen's lower bound $e^{-n^{0.482}}(R(G_+) + \mathsf{B})^{-2}$ on $\Exp_{\mathrm{thin}}[(R + \mathsf{B})^{-2}]$.
+\end{itemize}
+
+\smallskip\noindent\emph{3. Macroscopic far pairs ($y_0 \le y \le 1 - \delta$).}
+Here we \emph{sum over the label choices as well} instead of conditioning on two arbitrary matchings. Bound $(R + \mathsf{B})^{-2} \le e^{-2S_d(n, k)}$, drop passing, bound the free tilt integral by $e^{O_p(a^2)}$ (as in Lemma~\ref{lem:v4-near}), and charge $e^{2L^4}$ for the two rounding corrections. By the initial tilt, the expected total number of individual partitions with class sizes $\le a$ is at most $e^{S_d(n, k)}(1 + \sum_{\ell = d + 1}^a \pi^{[d]}_\ell)^k = e^{S_d(n, k) + O(k)}$. Conditionally on the two good full histograms, the reference pair consists of two independent uniform partitions of $[n]$, with interaction $e^{q|E(\sigma) \cap E(\sigma')|}$ (now including label-label overlaps).
+
+Record all large cells ($h_i \ge 0.85s$, total mass $yn$) exactly in distinct rows and columns, and bound the remaining small marks with denominator $((n - yn)/e)^{t'}$, which sums to $\exp(L^{O(1)})$ since $\delta = e^{-40}$ is fixed. With row sizes $T_i$ and large-cell sizes $h_i$ (or $0$), Stirling's formula bounds the logarithm of the large-cell list divided by $n$ by
+\begin{equation}\label{eq:v5-macro}
+(1 - y)\ln(1 - y) + \frac{1}{2H}\sum_{i = 1}^k \frac{h_i}{n}(T_i - s) + o(1) .
+\end{equation}
+Indeed, $+yn$ cancels $-h$ in $\ln h!$, $\ln(n/s) = s/(2H) + o(1)$ leaves $h(h - s)/(2H) + h\ln(h/s) + L - h/(2H)$ per cell, replacing $h - s$ by $T_i - s$ spends the saving $h(T_i - h)/(2H)$ on $O((T_i - h)\ln a)$ plus $(T_i - h)/(2H)$, and $h\ln(h/s) = O(1)$ for $h \le a$. Writing $U_i := h_i/T_i \in [0, 1]$ under the size-biased row law (so $\Exp[U] = y$):
+\begin{itemize}[nosep]
+\item For $y_0 \le y \le \frac{1}{2}$, Cauchy--Schwarz and~\eqref{eq:v5-good} give $\Exp[U(T - s)] \le \sqrt{1.002 H y(1 - y)} + o(1)$. For~\eqref{eq:v5-macro} to be strictly negative, it suffices that $4H(1 - y)\ln^2(1 - y)/y > 1.002$. Substituting $z = -\ln(1 - y) \in (0, \ln 2]$, the factor $z^2/(e^z - 1)$ increases on $(0, \ln 2]$ (since $2(1 - e^{-z}) > z$ there), and at $y_0 = 0.66/(2H)$ interval arithmetic certifies $4H(1 - y_0)(y_0 + y_0^2/2)^2/y_0 > 1.14 > 1.002$.
+\item For $\frac{1}{2} \le y \le 1 - \delta$, set $z := \ln(1/(1 - y)) \ge \ln 2$ and apply Jensen's inequality to the omitted fraction $1 - U$ (of expectation $1 - y$) with $h := \sqrt{2z/(1.001H)} < 10$ (since $z \le 40$ and $H \ge 1.43$): using~\eqref{eq:v5-good} and $\ln(e^z + 0.0001) \le z + 0.0001$, the linear term in~\eqref{eq:v5-macro} is bounded by
+\[
+(1 - y)\sqrt{\frac{1.001 z}{2H}}\Bigl(1 + \frac{0.0001}{2z}\Bigr) + o(1) .
+\]
+Since $2Hz \ge 2.86\ln 2 > 1.9$, this is strictly below $(1 - y)z$ with uniform slack on $[\frac{1}{2}, 1 - \delta]$.
+\end{itemize}
+Hence~\eqref{eq:v5-macro} is at most $-c$ for a fixed $c > 0$, absorbing the $\exp(O(k) + L^{O(1)})$ prefactors and giving an integrated $o(1)$ contribution to $\Exp_p[Y^2]$.
+
+\smallskip\noindent\emph{4. Near pairs ($y > 1 - \delta$) and assembly.}
+Follow the maximum-trace orientation, marking ($m_{ij} \ge 7$), and column summation of Lemma~\ref{lem:v4-near}, replacing the $H \ge 6$ moment bounds by~\eqref{eq:v5-good}. Since $4q = 4/H < 10$ and $\ln(1 + e^{16.016/(2H)}) < 7$ (certified for $2H \ge 2.86$), we have $\overline{e^{4q(s - T)_+}} \le e^7$. In light columns ($e_j + c_j \le 0.1s$), $e^{0.06 + 3q} = O_p(1)$ replaces $2s/k$ and $10s$ by $C_p s/k$ and $C'_p s$, keeping the $k^{-0.89}$ exponent. Marked and intermediate columns use only $qs \sim 2\ln k$ and the same rational constants ($0.29 + 2(0.018) + 0.004 < \frac{1}{3}$, $7(0.29) > 2$). In heavy columns, $0.025 + 1 + 0.06 + 6/(2H) < 3.2$ and $\ln(k(a + 1)^2)/s \to 1/(2H) < 0.36$; with $y' = M'/n \le e^{-40}$, the per-column Jensen sum in units of $s$ is at most
+\[
+3.2 + 0.36 + 0.126 \cdot 7 - 0.871 \cdot 40 \;<\; -20,
+\]
+plus $0.047 M'$ ($0.047 < 0.06$). Thus the near sum is $e^{O_p(s)}$, and replacing the $H \ge 6$ bound $1 - p_+ \ge \frac{1}{2}$ in Lemma~\ref{lem:v4-near} by $1 - p_+ \ge c_p > 0$ gives tilt and restoration costs $e^{O_p(a^2)}$ (in place of $e^{40pa^2}$), which the floor $\mathsf{B} = e^{L^{10}}$ still absorbs to make the near contribution $o(1)$.
+
+Applying~\eqref{eq:v4-reverse} to the small/intermediate bound and adding the integrated $o(1)$ macroscopic and near contributions gives $\Exp_p[Y^2] \le \Exp_p[(R/(R + \mathsf{B}))^2] + o(1)$. Repeating the floor-differentiation argument at the end of Section~\ref{sec:v4-replace} yields $\Exp_p[(Y(\mathsf{B}) - U)^2] = o(1)$ for $U = R/(R + \mathsf{B})$, completing the proof of Theorem~\ref{thm:v4-compare} for $2.86 \le 2H \le 13$.
+
+% ---------------------------------------------------------------------
+\subsection{Fluctuations: Gaussian CLT, All-Phase Lower Width, and Endpoint Upper Width}
+\label{subsec:v5-fluct}
+% ---------------------------------------------------------------------
+
+Let $H \ge 1.43$ be bounded (either in the $2.86 \le 2H \le 13$ regime above or in the $H \ge 6$ regime of Sections~\ref{sec:v4-sum}--\ref{sec:v4-pairs}), let $x_n \to x \in [0, 1]$, and put $\beta := \frac{1}{2}\max(x, 1 - x)$ and $\hat A := D\hat\sigma_n = n^{\beta + o(1)}$ at the centre $z_n$.
+
+\smallskip\noindent\emph{1. Gaussian CLT across the unpacked interior ($2.86 \le 2H \le 13$, $x_c(H) < x < 1$).}
+Assume $2.86 \le 2H \le 13$ and $x_c(H) < x < 1$, so $J_H(B_H(x)) < x$. Under $\Prob_I$, let $M_1, M_2$ be two independent Gibbs draws with uncovered sets $V_1, V_2$. Discard the $a$-layer first: its count is at most $n^{x + \varepsilon}$ outside stretched exponentially small probability, shifting intersections by $O(a n^{x + \varepsilon})$ and weights by $\exp(O(Ln^{x + \varepsilon}))$. Using the rounded finite-mean lower bound $\ln R \ge S_b(n, k) - n^{1 - \eta'}$ of Section~\ref{subsec:v5-profile} (Step~3) together with Hoeffding's inequality on the multinomial upper bound at tolerance $1/(2L)$ excludes both cutoff saturation and any histogram deviation $> k/L$ from the finite cap-$b$ means with stretched exponential saving $\exp(-\Omega(k/L^2))$. \emph{Restrict both count vectors to this $k/L$-neighbourhood before expanding common labels}: then every macroscopic coincidence fraction $(z_b, z_{b_2})$ satisfies the strict packing inequality $I(z_b + z_{b_2}) - [x z_b + (1 + x) z_{b_2}]/(2H) < 0$ (even if the hard cutoff alone would not force it). For smaller coincidence fractions, the factorial parameter is at most $n^{1 - \xi}$ ($\xi > 0$); coincidences above $n^{1 - 3\eta}$ save $\Omega(Ln^{1 - 3\eta})$, while below $n^{1 - 3\eta}$ the two uncovered sets are independent uniform subsets of the remaining $n - O(a n^{1 - 3\eta})$ vertices, so hypergeometric concentration saves $\exp(-\Omega(n^{1 - 2\eta}))$ for $| |V_1 \cap V_2| - |V_1||V_2|/n | > n^{1 - \eta}$. Choosing $4\eta < \min(\xi, \eta', 1 - x - \varepsilon)$ proves that~\eqref{eq:v4-twodraws} holds outside stretched exponentially small probability, and therefore the normalised probe $\mathcal{P}_W$ of~\eqref{eq:v4-probe} converges to $1$ in $L^2$.
+
+On typical matchings, centred class differences $\ell - s = O(1)$ give $j\pi^{[d]}_\ell(v, j) = (1 + o(1))k\pi^{[b]}_\ell(n, k)$ (as in Proposition~\ref{prop:v4-discrete}), so~\eqref{eq:v4-es} and~\eqref{eq:v4-concave} yield
+\[
+\Var_I\Bigl(\mathfrak{F}_k - \sum_{\ell \in \mathcal{L}}\ln\bigl(1 + k\pi^{[b]}_\ell/\mu_\ell\bigr) N_\ell\Bigr) \;=\; o(\hat A^2) .
+\]
+The $b_2$-term (when $r = 3$) has variance $n^{-x + o(1)} = o(\hat A^2)$. The remaining independent binomials $N_a, N_b$ yield the Gaussian CLT under $\Prob_I$; Lemma~\ref{lem:v5-transfer} (where $\max(0, 3\kappa_n - 1) < \beta$ strictly in both branches, with worst margin $0.016$ at $x = 0.16$) transfers it to $\Prob_p$, including the mean. Theorem~\ref{thm:v4-compare} and the slope $(1 + o(1))D$ yield $(\chi(G(n, p)) - z_n)/\hat\sigma_n \xrightarrow{d} \mathcal{N}(0, 1)$, and the chromatic-number half of Lemma~\ref{lem:v4-gnm} transfers the limit to $G(n, \lfloor pN\rfloor)$. Together with Proposition~\ref{prop:v4-discrete} (for $2H > 13$ and $0.002 < x < 1$), this proves Theorem~\ref{thm:v4-gauss}\textup{(c)} (and hence also the matching upper width~\eqref{eq:v4-widthupper} on $(x_c(H), 1)$ for $2.86 \le 2H \le 13$ and on $(0.002, 1)$ for $2H > 13$).
+
+\smallskip\noindent\emph{2. All-phase lower width and endpoint upper width.}
+To prove~\eqref{eq:v4-widthlower} for every $n$ across $2.86 \le 2H \le 13$:
+\begin{itemize}[nosep]
+\item On $x_c(H) < x < 1$, anti-concentration on $n^{\varpi_n - \varepsilon}$ follows immediately from the CLT above.
+\item On $0 < x \le x_c(H)$ ($t = t_p(x) > 0$, $x < 0.04$), Theorem~\ref{thm:v5-packing}\textup{(b)} shows that whp under $\Prob_I$, matchings with fewer than $tk/2$ labels of size $b$ carry posterior mass at most $e^{-\Omega(k)}$. Deleting $\lfloor \sqrt{\mu_b}/L\rfloor$ uniformly random available $b$-labels (as in Proposition~\ref{prop:v4-anti}) changes the law of $N_b$ by $o(1)$ in total variation and drops $\mathfrak{F}_k$ by $n^{(1 - x)/2 - o(1)}$ whp.
+\item At $x = 0$ (take target size $\ell = b$, dense layer $\mathcal{L}' = \{b_2\}$) and at $x = 1$ (take $\ell = a$, $\mathcal{L}' = \{b\}$), we have $\mu_\ell = n^{1 + o(1)}$ and dense mean $n^{2 + o(1)}$. The greedy construction of Case~1 in Proposition~\ref{prop:v4-anti} with $j_0 = \lfloor\min(\mu_\ell/32, k/L^6)\rfloor$ builds at least $(\mu_\ell/4)^{j_0}/(2j_0!)$ disjoint $j_0$-collections whp. For each fixed collection, the expected weight of its $\mathcal{L}'$-extensions is at least $(c_1 k/\mu_\ell)^{j_0}(1 - o(1))$ times the unforced $\mathcal{L}'$-only expectation (the $\mathcal{L}'$-only saddle is cap $b_2$ at $x = 0$ and cap $b$ at $x = 1$, whose typical coverage lies strictly inside the cutoff by Lemma~\ref{lem:v5-cert}(2),(4)). Lemma~\ref{lem:v4-entropy} (with $C_0$ from~\eqref{eq:v5-insert}) has MGF parameter at most $n^{\kappa_n + o(1)}$, giving log-loss at most $n^{0.55}$ whp; hence $\ln(R/R_{\mathcal{L}'}) \ge 4j_0 \ln L$ whp, forcing at least $j_0/L^2$ target labels in a typical matching and giving the drop $n^{1/2 - o(1)}$ upon deleting $\lfloor \sqrt{\mu_\ell}/L\rfloor$ labels.
+\end{itemize}
+In every case Lemma~\ref{lem:v5-transfer} transfers interval probabilities on scale $n^{\varpi_n - \varepsilon/2}$ to $\Prob_p$, and Theorem~\ref{thm:v4-compare} plus the direct $L^5$ coupling of Step~5 in Section~\ref{subsec:v5-profile} give~\eqref{eq:v4-widthlower} in both models.
+
+Finally, for the matching upper width across the remaining phases $x \in [0, x_c(H)] \cup \{1\}$ (for every bounded $H \ge 1.43$), the endpoints $x \in \{0, 1\}$ follow immediately from the pointwise deletion bound~\eqref{eq:v5-dWsq}: Efron--Stein gives $\Var_I(\mathfrak{F}_k) \le C' kL^2 = O(nL)$ (for the single-cutoff sum~\eqref{eq:v5-F} when $p > p_*$, and for the auxiliary sum $\mathfrak{F}_k^\circ$ of~\eqref{eq:v4-aux} when $p \le p_*$), and Lemma~\ref{lem:v5-transfer} (or Lemma~\ref{lem:v4-transfer} for $p \le p_*$) transfers concentration around $\Exp_p[\mathfrak{F}_{z_n}] = 0$ (using $g(y) = y$ for the mean shift $|\Exp_p[\mathfrak{F}_k] - \Exp_I[\mathfrak{F}_k]| \le n^{\max(0, 3\kappa_n - 1) + o(1)}$ and smooth interval indicators at scale $n^{1/2 + \varepsilon/2}$). By the slope $(1 + o(1))D$, Theorem~\ref{thm:v4-compare}, and the direct $L^5$ coupling of Step~5 in Section~\ref{subsec:v5-profile}, $|\chi(G) - z_n| \le n^{1/2 + \varepsilon}$ whp in both models, matching $\varpi_n = \frac{1}{2} + o(1)$ at $x \in \{0, 1\}$.
+
+The packed interval $0 < x \le x_c(H)$ (and $0 < x \le 0.002$ when $2H > 13$) is closed by the following resampling, overlap-gap, and hypercontractivity lemma, which proves $\Var_I(\mathfrak{F}_k) \le n^{1 - x + o(1)}$ without requiring probe convergence.
+
+\begin{lemma}[Packed-phase variance via resampling and hypercontractivity]\label{lem:v5-packed-var}
+Let $p \in (0, p_{\max}]$ be fixed (so $H \ge 1.43$), and let $x_n \to x \in (0, x_c(H)]$ (or $x \in (0, \frac{1}{2})$ when $2H > 13$). Use the independent-label law $\Prob_I$ and any deterministic integer $k$ in the band, with the single-cutoff sum $\mathfrak{F}_k$ of~\eqref{eq:v5-F} for $2.86 \le 2H \le 13$ (where $r = 3$, $\kappa_n = 0.468$, $\nu = 1 - e^{-\kappa_n/(2H)} < 0.153$) and the auxiliary sum $\mathfrak{F}_k^\circ$ of~\eqref{eq:v4-aux} for $2H > 13$ (where $r = 3$, $\kappa = 0.002$, $\nu = \min(H^{-4}, 0.00098/H)$). Then
+\begin{equation}\label{eq:v5-packed-var}
+\Var_I(\mathfrak{F}_k) \;\le\; n^{1 - x + o(1)} \qquad (\text{respectively } \Var_I(\mathfrak{F}_k^\circ) \le n^{1 - x + o(1)}) .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $F$ for $\mathfrak{F}_k$ (or $\mathfrak{F}_k^\circ$ when $2H > 13$), $K := \kappa_n$ (or $K := 0.002$), and $t := t_p(x) = J_H^{-1}(x) > 0$, so $I(t) = xt/(2H)$ (including at criticality $x = x_c(H)$). By variance tensorisation over the three label layers $\{a, b, b_2\}$, the layers $a$ and $b_2$ contribute at most $\mu_a P_a^2 + \mu_{b_2} P_{b_2}^2 \le n^{x + o(1)} + n^{-x + 2K + o(1)} = o(n^{1 - x})$ (since $x < \frac{1}{2}$ and $2K < 1$). Condition on the $a$- and $b_2$-layers, holding them common.
+
+\smallskip\noindent\emph{Step 1: Resampling interpolation.}
+For $\rho \in [0, 1]$, let $(X, Y)$ be a pair of $b$-menus whose independent Bernoulli($p_b$) coordinates are copied with probability $\rho$ and independently refreshed with probability $1 - \rho$. Expanding $F$ in the orthonormal product basis of standardised $b$-bits gives $\Exp[F(X)F(Y)] = \sum_S \rho^{|S|} \hat F(S)^2$, whose derivative is $\sum_S |S|\rho^{|S| - 1}\hat F(S)^2 \ge 0$; integrating from $0$ to $1$ yields
+\begin{equation}\label{eq:v5-chatterjee}
+\begin{aligned}
+\Exp\bigl[\Var_I(F \mid a, b_2)\bigr]
+&\;=\; \sum_{|W| = b} p_b(1 - p_b)\int_0^1 \Exp\bigl[\Delta_W F(X)\,\Delta_W F(Y)\bigr]\,d\rho \\
+&\;\le\; 2\sum_{|W| = b} p_b\int_{1/2}^1 \Exp\bigl[\Delta_W F(X)\,\Delta_W F(Y)\bigr]\,d\rho,
+\end{aligned}
+\end{equation}
+where $\Delta_W F := F_{W = 1} - F_{W = 0} \in [0, P_b]$ ignores the coordinate $W$, and the inequality uses monotonicity of the integrand on $[0, 1]$. For each $W$, let $E_W := \{X_W = 1 \text{ or } Y_W = 1\}$, so $\Prob(E_W) \le 2p_b$. The event $E_W$ contributes at most $2\mu_b p_b P_b^2 = e^{-\Omega(L^2)}$ to~\eqref{eq:v5-chatterjee}. On $E_W^c$ we have $X = X^{W = 0}$ and $Y = Y^{W = 0}$, so the insertion bound~\eqref{eq:v5-insert} (or Lemma~\ref{lem:v4-insert}) bounds $\Delta_W F(X)$ by $C(k/\mu_b)\langle \bfone_{W \subseteq V_1}/Q_b(V_1)\rangle_X$ under the \emph{actual} menu $X$ (and similarly for $Y$). Dropping the indicator $\bfone_{E_W^c}$ on the nonnegative upper bound lets one pair of independent Gibbs draws $(M_1, M_2)$ (with uncovered sets $V_1, V_2$ of sizes $v_1, v_2$) serve all $W$, and summing over $W$ inside the expectation gives
+\begin{equation}\label{eq:v5-U-int}
+\Exp\bigl[\Var_I(F \mid a, b_2)\bigr] \;\le\; e^{-\Omega(L^2)} + \frac{C' k^2}{\mu_b}\int_{1/2}^1 \Exp[U]\,d\rho, \qquad
+U := \frac{(|V_1 \cap V_2|)_b (n)_b}{(v_1)_b (v_2)_b} .
+\end{equation}
+Since $(|V_1 \cap V_2|)_b \le (v_1)_b$, we have the deterministic bound $U \le (n)_b/(v_2)_b \le n^{K + o(1)}$. Because $k^2/\mu_b = n^{1 - x + o(1)}$, it suffices to show $\int_{1/2}^1 \Exp[U]\,d\rho \le n^{o(1)}$.
+
+\smallskip\noindent\emph{Step 2: Small or intermediate common $b$-labels.}
+Fix parameters in the order $d$, then $\varepsilon$, then $\alpha$: choose $0 < d < t/20$ (if $2H > 13$ and $t > \nu$, choose $0 < d < t - \nu$ so that Step~3 below is vacuous), then any fixed $\varepsilon \in (0, 1)$, and then a sufficiently small $\alpha = \alpha(d, \varepsilon) > 0$. We claim that uniformly in $\rho \in [1/2, 1]$,
+\begin{equation}\label{eq:v5-small-common}
+\Prob\Bigl(|M_{1, b} \cap M_{2, b}| \le (t - d)k,\ \ |V_1 \cap V_2| > \frac{v_1 v_2}{n} + \varepsilon n\Bigr) \;=\; e^{-\Omega(n)} .
+\end{equation}
+In the union menu $X \cup Y$ (with independent marginals at most $2p_i$), the packing bound of Step~1 in Section~\ref{subsec:v5-profile} excludes more than $\alpha k$ disjoint $a$-labels outside probability $e^{-\Omega_\alpha(n)}$. Bound each denominator below by $e^{S_d(n, k)}$; the single annealed matching sum divided by $e^{S_d(n, k)}$ is $e^{O(k)}$ by averaged insertion. For a pair of matchings $(M_1, M_2)$, a label shared by $M_1$ and $M_2$ has joint probability $p_i$ (for $i \in \{a, b_2\}$, held common) or $p_b(\rho + (1 - \rho)p_b) \le p_b$ (for $i = b$), so relative to separate menus each common label costs at most $1/p_i$ uniformly in $\rho$. Summing over the \emph{exact} set of $j_i$ common labels (of total vertex count $h = \sum i j_i$) and then relaxing the exclusion of further coincidences gives a pair factor at most $\frac{1}{(n)_h}\prod_{i \in \{a, b, b_2\}} (k^2 i!/p_i)^{j_i}/j_i!$. Writing $z_i := j_i/k$ and $z := \sum z_i$, Stirling's formula bounds the logarithm of this factor divided by $n$ by
+\[
+I(z) - \frac{(x - 1)z_a + x z_b + (1 + x)z_{b_2}}{2H} + o(1) \;\le\; C_1\alpha - c_d(z_b + z_{b_2}) + o(1),
+\]
+because $J_H(t - d) < x$, $z_b \le t - d$, $z \le \nu + o(1)$, and $2H I'(z) = K_H(z) \le K + o(1) < 1 + x$. Conditionally on the matched slots, $V_1$ and $V_2$ are independent uniform subsets of the remaining $n - h$ vertices. If $h \le \varepsilon n/4$, the conditional mean $v_1 v_2/(n - h)$ differs from $v_1 v_2/n$ by at most $h \le \varepsilon n/4$, so hypergeometric concentration saves $e^{-c_\varepsilon n}$. If $h > \varepsilon n/4$, choosing $\alpha$ small enough forces $z_b + z_{b_2} \ge \varepsilon/8$ and yields an $e^{-\Omega(n)}$ rate, which absorbs the $e^{O(k)}$ single-side factor and polynomial count-vector choices. This proves~\eqref{eq:v5-small-common}. Outside~\eqref{eq:v5-small-common} on $\{|M_{1, b} \cap M_{2, b}| \le (t - d)k\}$, $v_i > 0.84n$ gives $U \le \exp(O(\varepsilon b + b^2/n)) = n^{O(\varepsilon)}$.
+
+\smallskip\noindent\emph{Step 3: Large common $b$-labels via overlap gap and Boolean hypercontractivity.}
+Assume $t \le \nu$ (otherwise $|M_{1, b} \cap M_{2, b}| \le m_0 < (t - d)k$ and this event is empty). Generate $(X, Y)$ from two independent $b$-menus $B^{(+1)}, B^{(-1)}$ (each with marginal $p_b$) using pairs of fair $\pm 1$ signs $(\sigma_W, \sigma'_W)$ with correlation $r := 2\rho - 1 \in [0, 1]$: set $X_W := B^{(\sigma_W)}_W$ and $Y_W := B^{(\sigma'_W)}_W$, so $X_W$ and $Y_W$ copy the same source with probability $\rho$ and use independent sources with probability $1 - \rho$. Outside probability $\mu_b p_b = e^{-\Omega(L^2)}$, $B^{(+1)}$ and $B^{(-1)}$ share no available $b$-label. In their union $B^{(+1)} \cup B^{(-1)}$ (marginal $\le 2p_b$), we claim that outside probability $e^{-\Omega(n)}$:
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item no disjoint $b$-collection has size exceeding $(t + d)k$; and
+\item no two disjoint $b$-collections of sizes $uk, vk \in [(t - d)k, (t + d)k]$ share $yk \in [tk/4, 3tk/4]$ labels.
+\end{enumerate}
+Item~(i) is Step~1 of Section~\ref{subsec:v5-profile} with mean $\le 2\mu_b$. For~(ii), the same slot count as in Step~2 bounds the logarithm of the expected pair count divided by $n$ by $\varphi(u) + \varphi(v) - \varphi(y) + o(1)$, where $\varphi(w) := xw/(2H) - I(w)$ is concave with $\varphi(t) = 0$. Since $|\varphi'(t)| = \sum_{j \ge 1} t^j/(j + 1) \le t/(2(1 - t))$, we have $\varphi(u), \varphi(v) \le dt/(2(1 - t))$ for $|u - t|, |v - t| \le d$; meanwhile, on $[t/4, 3t/4]$, $\varphi(y) = y\sum_{j \ge 1} (t^j - y^j)/[j(j + 1)] \ge y(t - y)/2 \ge 3t^2/32$. Hence $\varphi(u) + \varphi(v) - \varphi(y) \le dt/(1 - t) - 3t^2/32 < 0$ for every $d < 3t(1 - t)/32$, which exceeds $t/20$ because $t \le \nu < 0.153$. A union bound proves~(ii).
+
+On this good base-menu event (which depends only on $B^{(\pm 1)}$, never on the signs), sharing more than $3tk/4$ labels is an equivalence relation on the family of disjoint $b$-collections of size in $[(t - d)k, (t + d)k]$: if $M_1, M_2$ and $M_2, M_3$ each share $> 3tk/4$ labels, then $M_1$ and $M_3$ share more than $2(3t/4)k - (t + d)k > tk/4$ labels, and~(ii) forces their overlap above $3tk/4$. Moreover, $|M_{1, b} \cap M_{2, b}| > (t - d)k > 3tk/4$ implies that $M_{1, b}$ and $M_{2, b}$ lie in the same equivalence class $C$. For each class $C$, let $f_C(\sigma) \in [0, 1]$ be the Gibbs probability (given $B^{(\pm 1)}$ and the $a, b_2$ layers) that $M_{1, b} \in C$, and fix a representative $M_C \in C$. Whenever $f_C(\sigma) > 0$, some collection in $C$ is available under $\sigma$, so $\sigma$ must select more than $3tk/4$ of the at most $(t + d)k$ labels in $M_C$; since $B^{(+1)}$ and $B^{(-1)}$ share no available label, each selected label requires a distinct prescribed sign. As $0.75 / 1.05 > \frac{1}{2}$, Hoeffding's inequality gives $m_C := \Exp_\sigma[f_C(\sigma)] \le e^{-ck}$ for an explicit $c = c(t) > 0$, with $\sum_C m_C \le 1$.
+
+Now apply Boolean noise hypercontractivity for $r = 2\rho - 1 \in [0, 1]$: for any nonnegative function $f$ on $\{-1, +1\}^M$ and $s := 1 + r \in [1, 2]$, $\Exp[f(\sigma)f(\sigma')] \le \|f\|_s^2$. (On one bit, writing $f = u \pm v$, the function $v \mapsto (\Exp[(u \pm v)^s])^{2/s}$ has vanishing first derivative at $v = 0$ and second derivative at least $2(s - 1)(\Exp f^s)^{(2 - s)/s}\Exp f^{s - 2} \ge 2(s - 1)$ by Jensen's inequality; integrating twice from $0$ yields the one-bit bound, which tensorises by conditioning on the first coordinate, Cauchy--Schwarz for the positive-semidefinite noise operator with eigenvalues $r^{|S|} \ge 0$, and induction.) Using $f_C^s \le f_C$ (as $f_C \in [0, 1]$) and $(1 - r)/(1 + r) = (1 - \rho)/\rho \ge 1 - \rho$, we obtain
+\[
+\Prob\bigl(|M_{1, b} \cap M_{2, b}| > (t - d)k \mid B^{(\pm 1)}, a, b_2\bigr)
+\;\le\; \sum_C \Exp\bigl[f_C(\sigma)f_C(\sigma')\bigr]
+\;\le\; \sum_C m_C^{2/(1 + r)}
+\;\le\; e^{-ck(1 - \rho)} .
+\]
+Integrating against $U \le n^{K + o(1)}$ over $\rho \in [1/2, 1]$ contributes at most $n^{K + o(1)}(O(1/k) + e^{-\Omega(L^2)}) = o(1)$ (since $K < 1$). Letting $\varepsilon \downarrow 0$ in Step~2 gives $\int_{1/2}^1 \Exp[U]\,d\rho \le n^{o(1)}$, proving~\eqref{eq:v5-packed-var}.
+\end{proof}
+
+Applying Chebyshev's inequality to~\eqref{eq:v5-packed-var} at $z_n$, transferring both the mean (via Lemma~\ref{lem:v5-transfer} or Lemma~\ref{lem:v4-transfer} with $g(y) = y$, error $n^{\max(0, 3K - 1) + o(1)} \ll n^{(1 - x)/2}$) and smooth interval indicators at scale $n^{(1 - x)/2 + \varepsilon/2}$ to $\Prob_p$, and invoking the slope $(1 + o(1))D$, Theorem~\ref{thm:v4-compare} at the rounded integer tests nearest to $z_n \pm n^{(1 - x)/2 + \varepsilon}$, and the $L^5$ chromatic coupling of Lemma~\ref{lem:v4-gnm} yields $|\chi(G) - z_n| \le n^{(1 - x)/2 + \varepsilon}$ whp in both models on $0 < x \le x_c(H)$ (for $2.86 \le 2H \le 13$) and on $0 < x \le 0.002$ (for $2H > 13$).
+
+\smallskip\noindent\emph{3. Arbitrary varying sequences $p(n) \le p_{\max}$ and completion of Theorem~\ref{thm:v4-width}.}
+Let $p(n)$ be any sequence as in Theorem~\ref{thm:v4-width}. To verify~\eqref{eq:v4-widthlower} and~\eqref{eq:v4-widthupper} along all integers, pass to any subsequence along which $(H_n, x_n) \to (H, x) \in [1.43, \infty] \times [0, 1]$ and both $\bfone\{p(n) \le p_*\}$ and (when $p(n) > p_*$) $\bfone\{X_n \le 0.16\}$ are constant. If $H = \infty$ ($p(n) \to 0$), Sections~\ref{sec:v4-sum}--\ref{sec:v4-fluct} apply. If $H \in [1.43, 6.5]$ and $p(n) > p_*$, every continuum margin in Lemma~\ref{lem:v5-cert} and every saddle and pair estimate of Sections~\ref{subsec:v5-profile}--\ref{subsec:v5-fluct} holds uniformly on the closed rectangle $[2.86, 13] \times [0, 1]$ for the active branch, so the CLT on $(x_c(H), 1)$, the endpoint bound at $\{0, 1\}$, Lemma~\ref{lem:v5-packed-var} on $(0, x_c(H)]$, and the all-phase lower bound all apply along the subsequence. If $H \ge 6$ and $p(n) \le p_*$, Sections~\ref{sec:v4-sum}--\ref{sec:v4-fluct} give the lower bound on $[0, 1]$ and the upper bound on $(0.002, 1)$, while the endpoint bound at $\{0, 1\}$ and Lemma~\ref{lem:v5-packed-var} on $(0, 0.002]$ close the remaining phases (uniformly for bounded $H$, and for $H \to \infty$ as already proved). The piecewise centre $z_n$ of Section~\ref{subsec:v4-inversion} serves every subsequence simultaneously, completing the proof of Theorem~\ref{thm:v4-width} (and its immediate quantile consequence) across every integer $n$ and every $p \le p_{\max}$ in both models.
+
+% ---------------------------------------------------------------------
+\subsection{Packing Obstruction Below \texorpdfstring{$x_c(H)$}{x\_c(H)} and Constant-Density Endpoint Collapse}
+\label{subsec:v5-wall}
+% ---------------------------------------------------------------------
+
+\begin{proof}[Proof of Proposition~\ref{prop:v5-wall}]
+\textup{(a)}~Let $0 < x < x_c(H)$, so $0 < t = t_p(x) < B_H(x)$ and the tilt multiplier $\lambda < 1$ of Section~\ref{subsec:v5-profile} satisfies $B_{\mathrm{ext}} := (1 - t)P_{H, (2H - x)/(1 - t) - 1}(-1) = t/\lambda > t$. On the typical profile of Theorem~\ref{thm:v5-packing}\textup{(b)}, the normalised insertion coefficient~\eqref{eq:v5-insert} for a random $b$-set $W$ is $(1 + o(1))k B_{\mathrm{ext}} / \mu_b$; atypical matchings contribute $o_{\Prob}(1)$ to the probe $\mathcal{P}_W$ because their posterior mass is $e^{-\Omega(k)}$ whp while $Q_b^{-1}$ is polynomially bounded. Consequently, if $\mathcal{P}_W \xrightarrow{\Prob} 1$ under $\Prob_I$, then the relative increment $\delta_W$ of $R$ upon adding $W$ would satisfy $\delta_W / (k B_{\mathrm{ext}} / \mu_b) \xrightarrow{\Prob} 1$. Since $k/\mu_b \to 0$, the exact count identity $\Exp_I[\langle |M_b| \rangle] = \mu_b \Exp_I[\delta_W / (1 + \delta_W)]$ and Fatou's lemma would force $\liminf \Exp_I[\langle |M_b| \rangle]/k \ge B_{\mathrm{ext}} > t$, contradicting Theorem~\ref{thm:v5-packing}\textup{(b)}. At $x = x_c(H)$, $\lambda = 1$ so $B_{\mathrm{ext}} = t$, but the all-$b$ two-draw coincidence rate $I(t) - xt/(2H)$ vanishes.
+
+\textup{(b)}~Fix $p \in (0, p_{\max}]$, and set $d' := 0$ (for $x_n \to 0$) or $d' := \frac{1}{4}$ (for $x_n \to 1$). For each large integer $\ell$, solve $\mu_\ell(n) = (n/s_0(n))L^{-d'}$ in real $n$: by Stirling's formula, the large root satisfies $\ln n = \ell/(2H) + O(\ln\ell)$ with positive logarithmic derivative $\ell - 1 + o(1)$ in $\ln n$, so rounding $n$ to the nearest integer shifts $\mu_\ell$ by $1 + o(1)$. By~\eqref{eq:v4-location}, $\ell = s_0 + 2H + o(1)$, and consecutive ratios give $\mu_{\ell + 1} \asymp L^{-d'}$ and $\mu_{\ell + 2} = o(1/\ln L)$. Hence:
+\begin{itemize}[nosep]
+\item for $d' = 0$: $\mu_{\ell + 1} = \Theta(1) \ge 1/\ln L > \mu_{\ell + 2}$, so $\alpha_+ = \ell + 1$, $\ell = b$, $\mu_b \sim n/s_0$, and $x_n = \ln\mu_a / L \to 0$;
+\item for $d' = \frac{1}{4}$: $\mu_{\ell + 1} \asymp L^{-1/4} = o(1/\ln L)$, so $\alpha_+ = \ell = a$, $\mu_a \sim (n/s_0)L^{-1/4}$, and $x_n \to 1$.
+\end{itemize}
+Set $T' := n/s_0$, $P' := T'\ell^2 / n \asymp L$, and $h' := \ln P'/P' \asymp (\ln L)/L$. In both sequences $h' \ll \mu_\ell / T' \ll 1/\sqrt{h'}$ and $\hat A^2 \asymp \mu_\ell \ln^2(1 + T'/\mu_\ell)$ (equal to $\Theta(n/s_0)$ for $d' = 0$ and $\Theta((n/s_0)L^{-1/4}(\ln L)^2)$ for $d' = \frac{1}{4}$). The variance collapse estimate~\eqref{eq:v4-collapse} in Section~\ref{sec:v4-endpoint} uses only the packing upper bound $\Exp_I[M_{\max}] \le 9 T' h'$, the averaged insertion bound $\Exp_I[\delta_W] = O(T'/\mu_\ell)$, and the identity $\Exp_I[\langle |M_\ell|\rangle] = \mu_\ell \Exp_I[\delta_W / (1 + \delta_W)]$; it therefore gives $\mu_\ell \Exp_I[\ln^2(1 + \delta_W)] = o(\hat A^2)$ in both sequences. By~\eqref{eq:v5-price}, the remaining layers in~\eqref{eq:v4-es} contribute at most $n^{2\kappa_n + o(1)} + n^{o(1)} = o(\hat A^2)$ (since $2\kappa_n \le 0.936 < 1$ in the low-phase branch and $2\kappa_n \le 0.78 < 1$ at $x_n \to 1$, and $2\kappa = 0.004 < 1$ for $H \ge 6$). Hence $\Var_I(\mathfrak{F}_k) = o(\hat A^2)$ at $k = z_n$ and at $z_n \pm \varepsilon\hat A/D$. Transferring to $G(n, p)$ via Lemma~\ref{lem:v5-transfer} (or Lemma~\ref{lem:v4-transfer}), applying Theorem~\ref{thm:v4-compare}, and passing both $\mathfrak{F}_{z_n}$ and $\chi(G)$ to $G(n, \lfloor pN\rfloor)$ via the direct $L^5$ coupling of Step~5 in Section~\ref{subsec:v5-profile} (avoiding the $n^{2\kappa}$ error of Lemma~\ref{lem:v4-gnm}) yields $(\mathfrak{F}_{z_n} - \Exp_p[\mathfrak{F}_{z_n}])/\hat A \xrightarrow{\Prob} 0$ and $(\chi(G) - z_n)/\hat\sigma_n \xrightarrow{\Prob} 0$ along both sequences.
+\end{proof}
 
 % =====================================================================
 \section{Non-Concentration Without a Second Moment of Colourings}
@@ -4567,8 +5083,10 @@ Equitable profiles satisfy $|a_i - s^*| < 1 \le t_\eta$ and $\sum_i(a_i - s^*)^2
 
 Most of the main results have been formalised in Lean~4.37.0 with Mathlib. The scope of the formalisation is not the whole paper, and this section states precisely what is covered. Table~\ref{tab:v3-status} gives the status of each result. The formal proofs form a single package, version~4.0 of the library \texttt{ChiGnpE2E}, which has been built and checked as a whole. It has $216$ Lean files with $270{,}621$ lines, all written for Lean's module system. Of these, $215$ files with $269{,}623$ lines contain the proofs, the axiom checks, and the wrappers; $207$ of them, with $259{,}196$ lines, are proof modules. The remaining file, \texttt{PalomarChallenge.lean}, only states the $78$ main theorems and leaves their proofs open by design. In the other $215$ files every theorem is proved without \texttt{sorry} and without \texttt{native\_\allowbreak decide}, from the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound} only.
 
-The following clauses are \emph{not} formalised. They are proved here by conventional mathematical argument only.
+The following clauses are \emph{not} formalised in Lean~4. They are proved here by conventional mathematical argument (together with the deterministic outward-rounded interval-arithmetic certificate \texttt{scripts/verify\_p\_half\_ball.py} for Section~\ref{sec:v5-phalf}).
 \begin{itemize}[nosep]
+\item The extension of Theorems~\ref{thm:v4-compare}--\ref{thm:v4-gauss} above $p_* = 1 - e^{-1/6}$ to $p_{\max} = 1 - e^{-100/143}$ (Section~\ref{sec:v5-phalf}), together with the extension of Theorem~\ref{thm:v4-gauss}\textup{(c)} to $(x_c(H), 0.002]$ on the overlap $1 - e^{-2/13} \le p \le p_*$ and the constant-density upper width of Theorem~\ref{thm:v4-width} on $\{0, 1\} \cup (0, 0.002]$ for $p \le p_*$.
+\item Theorem~\ref{thm:v5-packing}, Corollary~\ref{cor:v5-hard-ceiling}, and Propositions~\ref{prop:v5-wall} and~\ref{prop:v5-barriers}.
 \item Theorem~\ref{thm:v3-transition}\textup{(a)} in the middle band $\sqrt{n}/(\ln n)^4 < \mu \le n/(\ln n)^{50}$, and Theorem~\ref{thm:v3-transition}\textup{(c)}.
 \item In Theorem~\ref{thm:v3-dense}\ref{it:v3-gauss}, that the exponents at both ends are attained, and in Theorem~\ref{thm:v3-dense}\ref{it:v3-window2}, the Gaussian law along a set of $n$ of natural density~$1$.
 \item Theorem~\ref{thm:harvest} outside the ranges of $k$ and for the observables excluded in items~(ii)--(iv) under ``Scope and restrictions'' below.
@@ -4601,13 +5119,15 @@ Thm.~\ref{thm:v3-dense}\ref{it:v3-plant} & Proved in both models, in a slightly 
 \addlinespace[2pt]
 Thm.~\ref{thm:v3-equitable} & Proved in both models & Script (4): constant $A(C)$ in Region~III \\
 \addlinespace[2pt]
-Thm.~\ref{thm:v4-compare} & Proved in $G(n, p)$, as stated here, with both inclusions of events and both inequalities & Script (5) \\
+Thm.~\ref{thm:v4-compare} & Proved in Lean~4 in $G(n, p)$ for $p \le p_* = 1 - e^{-1/6}$ (both inclusions and inequalities); extension to $p_* < p \le p_{\max}$ is proved in Section~\ref{sec:v5-phalf} (not yet formalised) & Scripts (5), (6) \\
 \addlinespace[2pt]
-Thm.~\ref{thm:v4-width} & Proved in both models: the lower bound~\eqref{eq:v4-widthlower} and the upper bound~\eqref{eq:v4-widthupper}, with the exact exponent $\varpi_n$ & Script (5) \\
+Thm.~\ref{thm:v4-width} & Proved in Lean~4 in both models for $p \le p_*$ (lower bound for all $n$, upper bound for $p \to 0$); extension to $p_* < p \le p_{\max}$ and all-phase constant-density upper width are proved in Section~\ref{sec:v5-phalf} & Scripts (5), (6) \\
 \addlinespace[2pt]
-Thm.~\ref{thm:v4-gauss} & Parts~\textup{(a)}, \textup{(b)}, and~\textup{(c)} proved in both models. Also proved: the phases in~\textup{(a)} and~\textup{(c)} occur along infinitely many $n$. Not covered: the remark $\hat\sigma_n = (1 + o(1))\sigma_{\mathrm{tot}}$ for $p \to 0$ & Script (5) \\
+Thm.~\ref{thm:v4-gauss} & Parts~\textup{(a)}, \textup{(b)}, and~\textup{(c)} for $p \le p_*$ and $x \in (0.002, 1)$ proved in Lean~4 in both models (plus phase realisation). Extension to $2.86 \le 2H \le 13$ (up to $p_{\max}$) on $(x_c(H), 1)$ is proved in Section~\ref{sec:v5-phalf} & Scripts (5), (6) \\
 \addlinespace[2pt]
 Thm.~\ref{thm:v4-endpoint} & Parts~\textup{(a)} and~\textup{(b)} proved in both models, with the centre $z_n$ of Theorems~\ref{thm:v4-width} and~\ref{thm:v4-gauss} & Script (5) \\
+\addlinespace[2pt]
+Thm.~\ref{thm:v5-packing}, Cor.~\ref{cor:v5-hard-ceiling}, Props.~\ref{prop:v5-wall}--\ref{prop:v5-barriers} & Not yet formalised in Lean~4; proved in Section~\ref{sec:v5-phalf} with outward-rounded interval certification & Script (6) \\
 \addlinespace[2pt]
 Cors.~\ref{cor:v3-zerogap}, \ref{cor:v3-split} & Not formalised & none \\
 \bottomrule
@@ -4747,13 +5267,14 @@ All $216$ files & $270{,}621$ & \\
 \label{subsec:scripts}
 % ---------------------------------------------------------------------
 
-Five Python scripts in \texttt{scripts/} evaluate formulas and constants from the proofs. They do not replace any step of the proofs. All five are deterministic (the simulation in~(2) uses a fixed seed) and are run by \texttt{verify\_all.sh}.
+Six Python scripts in \texttt{scripts/} evaluate formulas, constants, and interval-certified inequalities from the proofs. Scripts (1)--(5) do not replace any step of the proofs; Script (6) provides the deterministic outward-rounded interval-arithmetic certificate for the finite inequalities of Section~\ref{sec:v5-phalf}. All six are deterministic (the simulation in~(2) uses a fixed seed) and are run by \texttt{verify\_all.sh} under \texttt{python3 -B -W error}.
 \begin{enumerate}[label=\textup{(\arabic*)},nosep]
 \item \texttt{verify\_first\_moment\_and\_harvest.py}: the expansion in Lemma~\ref{lem:A}(3) at $n = 10^{300}$ for $c \in \{0.5, 1, 1.99, 2.5\}$ (relative error below $3 \times 10^{-6}$); the local limit theorem for the tilted profile law at $n \in \{2 \times 10^5, 4 \times 10^5\}$; exact enumeration of all graphs with $n = 6$ and $4$, $6$, or $8$ edges for the posterior distribution in the planted model; the inequalities of Lemma~\ref{lem:step-eq} in rational arithmetic, together with the rectangular example in its proof, which shows that part~(3) needs $k' \le K_{\mathrm{eq}}$ or a bound on $q_pn/k'$; and the exceptional proportion for $\chi_{\mathrm{eq}}$ in $G(n, m)$ at $n \in \{10^4, 10^5, 10^6\}$ (between $0.82$ and $0.91$ times $1/\ln K$).
 \item \texttt{verify\_two\_1d\_engines.py}: the identities of Lemma~\ref{lem:kw-identities}, in exact rational arithmetic; Lemma~\ref{lem:overcap} at the largest allowed $\gamma'$; Lemma~\ref{lem:major-arc} by direct Fourier inversion; and the bound of Theorem~\ref{thm:engine2} by simulation.
 \item \texttt{verify\_unified\_landscape\_and\_breakdown.py}: the numerical constants in Sections~\ref{sec:landscape} and~\ref{sec:breakdown}, the change of sign at $c = 2$ in Theorem~\ref{thm:breakdown}\textup{(3)} at $n = 10^{10000}$ for $c \in \{1.99, 2.01\}$, and the parameters in Table~\ref{tab:audit}.
 \item \texttt{verify\_v3\_phase\_transition.py}: formulas from Sections~\ref{sec:v3-onelayer}--\ref{sec:v3-equitable} evaluated at $40$--$450$ digits depending on the check (using continuous phase-grid proxies where applicable). At $A = 17$ along tuned phases it checks the limit $T_a/(\ln n)^6 \to e^{1/2}/\sqrt{\pi}$ and, for $\rho = 1$, the limit $\sigma_n \to e^{1/4}(\ln 2)/\pi^{1/4}$; it also checks the maximiser $\varrho^* = 3.92155\ldots$ of $\ln(1 + \varrho)/\sqrt{\varrho}$, the exponents of $\sigma_n$ and $\sigma_{\mathrm{tot}}$, the slope identity of Lemma~\ref{lem:v3-slope} at $n = 10^{30}$, and the constant $A(C)$ of Section~\ref{sec:v3-equitable}. For Section~\ref{sec:v3-twolayer} it checks~\eqref{eq:v3-tl-insert} and~\eqref{eq:v3-tl-eight} at finite $n$, both bounds for $\sigma_{\mathrm{tot}}$ over continuous phase proxies of $\alpha_+$, the exponent $(A' - 52)/16$ and exact trough constants $r^* = 4.777557\ldots$ and $\liminf\sigma_{\mathrm{tot}} = 3.091134\ldots$ at $A' = 52$ of Section~\ref{subsec:v3-window2}, the cancellation of exponents in the second moment, and, in exact rational arithmetic on $36$ specified test instances over all graphs with $n \in \{4, 5\}$ using exact completion weights, the inequality $\Exp[Z_k/\mathfrak{R}_k] \le 1$. It does not sample $\chi$.
 \item \texttt{verify\_v4\_corridor.py}: checks for Sections~\ref{sec:v4-sum}--\ref{sec:v4-endpoint}, partly in exact rational arithmetic on small instances. They cover the mean bound~\eqref{eq:v4-mean}, the tilts and the reverse sampling~\eqref{eq:v4-reverse}, the pinning and replacement estimates of Lemma~\ref{lem:v4-replace} over all permutations of small sets, the cell expansion and the cancellation in Lemma~\ref{lem:v4-small}, the numerical margins at $H = 6$ in Sections~\ref{subsec:v4-saddle} and~\ref{sec:v4-pairs}, the two-copy count behind Lemma~\ref{lem:v4-twodraws}, the entropy bound of Lemma~\ref{lem:v4-entropy}, the comparison of $A$ and $\hat A$, the variance bounds on both sides of the window~\eqref{eq:v4-window}, explicit sequences at both ends of the cycle, and the crossing argument for Theorem~\ref{thm:v4-endpoint}\textup{(b)} at fixed $c_0 \in \{2, 2.01, 3, 10\}$. Some of the finite examples use parameters outside the range of the theorems. The checks cannot certify any asymptotic error term.
+\item \texttt{verify\_p\_half\_ball.py}: deterministic outward-rounded interval-arithmetic certificate (\texttt{mpmath.iv} at $60$-digit precision, with zero floating-point authority over any certified sign) for Section~\ref{sec:v5-phalf}. It certifies $p_{\max} = 1 - e^{-100/143} = 0.5030673123\ldots > \frac{1}{2}$, all $264$ rational rectangles covering the four continuum supply and packing inequalities of Lemma~\ref{lem:v5-cert}(1)--(4) across $2.86 \le 2H \le 13$, all $212$ rectangles certifying the derivative bound $\frac{d}{dx} J_H(B_H(x)) < 0.99$ on $[2.86, 13] \times [0, 0.04]$ (uniqueness of $x_c(H)$), the $20$-digit enclosure $x_c(1/\ln 2) = 0.02905439186640361859\ldots$ and Tables~\ref{tab:v5-half-profile}--\ref{tab:v5-xc-curve}, all exponent, micro-overlap, macroscopic far-pair, discrete-Gaussian Fourier variance, and near-pair margins, the fixed-cap scalar supply wall ($H = 5.985915\ldots$), the finite annealed check at $n = 34, k = 7, p = \frac{1}{2}$, and all $524{,}288$ exact rational insertion-domination comparisons behind~\eqref{eq:v5-dom}.
 \end{enumerate}
 
 \begin{table}[htbp]
@@ -4797,11 +5318,12 @@ All theorems are asymptotic, and we have not optimised constants. Some of the in
 \label{subsec:open-problems}
 % ---------------------------------------------------------------------
 
-The width of $\chi$ is now determined for every $n$ and all $p = o(1)$, up to factors $n^{o(1)}$, and bounded from below for constant $p \le p_*$. At constant $p \le p_*$ the matching upper bound is known only for phases $x \in (0.002, 1)$. No rate is claimed for any of the limit laws. The comparison in Theorem~\ref{thm:v4-compare} loses $O(1/\ln\ln n)$ from the probability of an independent set of size $\alpha_+ + 1$, and the argument gives no smaller error. The following questions remain.
+The width of $\chi$ is now determined up to factors $n^{o(1)}$ (both lower and upper bounds) for every $n$ and all densities from $p = 0$ through the sufficient ceiling $p_{\max} = 1 - e^{-100/143} = 0.503067\ldots > \frac{1}{2}$ in both $G(n, p)$ and $G(n, m)$, and the full Gaussian central limit theorem holds across $(x_c(H), 1)$ for $2.86 \le 2H \le 13$ (and $(0.002, 1)$ for $2H > 13$). No rate is claimed for any of the limit laws. The comparison in Theorem~\ref{thm:v4-compare} loses $O(1/\ln\ln n)$ from the probability of an independent set of size $\alpha_+ + 1$, and the argument gives no smaller error. The following questions remain.
 
 \begin{enumerate}[label=\textup{(\arabic*)},nosep]
-\item \emph{From $p_* = 0.1535\ldots$ to $\frac{1}{2}$.} Extend Theorems~\ref{thm:v4-compare}--\ref{thm:v4-gauss} to all constant $p \le \frac{1}{2}$, and connect them with the results announced at $p = \frac{1}{2}$~\cite{HHKK2026,Chan2026}. By Remark~\ref{rem:v4-scope} this needs two new ingredients: an average price for fitting a label next to a typical matching, robust under all deletions used in Section~\ref{sec:v4-replace}, and a residual cap that depends on the phase. At bounded density, also decide the phases $x \le 0.002$ and $x = 1$ in Theorem~\ref{thm:v4-gauss}\textup{(c)}, and find an upper bound for the width that holds at every phase.
-\item \emph{The law in the endpoint window.} In the window~\eqref{eq:v4-window} the variable $(\chi - z_n)/\sigma_{\mathrm{tot}}$ tends to $0$. Find the correct scale and the limit law there, and describe the transition between $T\alpha_+^2/n \to 0$ and $T\alpha_+^2/n \to \infty$, that is, the densities with $2H = \ln\ln n + \frac{1}{2}\ln H + O(1)$, which lie slightly below $2/\ln\ln n$. Is the law still normal?
+\item \emph{The limit law in the packed regime $0 < x \le x_c(H)$ at constant density (and $(x_c(H), 0.002]$ for $2H > 13$).} While Theorem~\ref{thm:v4-width} settles the two-sided width exponent $\varpi_n = (1 - x)/2 + o(1)$ throughout $(0, x_c(H)]$, determine the exact subpolynomial fluctuation scale and limit distribution of $\chi$ on $0 < x \le x_c(H)$ ($0 < x \le 0.029054\ldots$ at $p = \frac{1}{2}$), where disjoint packing strictly caps the proportion of size-$(\alpha_+ - 1)$ classes and the naive linearisation probe fails (Proposition~\ref{prop:v5-wall}\textup{(a)}). (For $2H > 13$, extending the Gaussian CLT from $(0.002, 1)$ down to $(x_c(H), 1)$ is expected to follow the same unpacked-interior argument as in Section~\ref{subsec:v5-fluct}.)
+\item \emph{Above $p_{\max} = 0.503067\ldots$.} Extend the constant-density matching-sum comparison, width exponent, and Gaussian limit law across the remaining range $p_{\max} < p < 1 - 1/e = 0.6321\ldots$ (where the two-layer saddle retains a positive gap across all phases by Proposition~\ref{prop:v5-barriers}), and formulate the appropriate centring above $1 - e^{-2} = 0.8647\ldots$, where the cap-$(\alpha_+ - 1)$ band fails on $2H < x < 1$.
+\item \emph{The law in the endpoint windows.} Both at $p = c_0/\ln\ln n$ ($c_0 \ge 2$, Theorem~\ref{thm:v4-endpoint}) and at every constant $p \in (0, p_{\max}]$ (Proposition~\ref{prop:v5-wall}\textup{(b)}), there exist infinite sequences at the cycle endpoints along which the centred chromatic number divided by $\sigma_{\mathrm{tot}}$ (respectively $\hat\sigma_n$) tends to $0$ in probability. Find the correct smaller scale and limit law on these sequences, and describe the transition at $2H = \ln\ln n + \frac{1}{2}\ln H + O(1)$.
 \item \emph{Equitable colourings of denser graphs.} Does two-point concentration of $\chi_{\mathrm{eq}}$ hold for all $p$ between $C/\ln n$ and the constant densities treated in~\cite{Heckel2020,HeckelPanagiotou2023}, in both models? Is $\chi_{\mathrm{eq}}$ concentrated on one value for almost all $n$ when $p = c/\ln n$ with $c \ge 2$?
 \end{enumerate}
 
@@ -4810,9 +5332,9 @@ The width of $\chi$ is now determined for every $n$ and all $p = o(1)$, up to fa
 
 This paper is the result of a research and formalisation effort in which AI systems did most of the technical work under the direction of the author. We describe the division of labour so that readers can judge the result accordingly.
 
-\smallskip\noindent\emph{The author} chose the problem and the sequence of goals, from two-point concentration below $2/\ln n$ through the two critical windows to the range up to $p_*$. The author also designed the workflow, in which independent instances of different model families act as provers, as critics, and as literature reviewers of each other's work, and decided which arguments to pursue, which standards of verification to apply, and when a result was ready to be included.
+\smallskip\noindent\emph{The author} chose the problem and the sequence of goals, from two-point concentration below $2/\ln n$ through the two critical windows and the $p \le p_*$ regime to the extension past $p = \frac{1}{2}$ and the packing phase transition $x_c(H)$. The author also designed the workflow, in which independent instances of different model families act as provers, as critics, and as literature reviewers of each other's work, and decided which arguments to pursue, which standards of verification to apply, and when a result was ready to be included.
 
-\smallskip\noindent\emph{The AI systems} were Claude (Anthropic), Astra (OpenAI), Gemini (Google), and Grok (xAI). They produced the proofs, the exposition, the verification scripts, and the Lean code. Theorems~\ref{thm:main1}--\ref{thm:v3-equitable} were reviewed by at least one model family that had not written their proofs. Theorems~\ref{thm:v4-compare}--\ref{thm:v4-endpoint} were drafted with Astra, went through two rounds of adversarial refereeing by Claude and a separate reading of an earlier version by Grok, and were revised in response. Claude wrote the final text of Sections~\ref{sec:v4-sum}--\ref{sec:v4-endpoint}, including Theorem~\ref{thm:v4-endpoint}\textup{(b)}, and the sharp argument for $p = c/(\ln n)^\alpha$ in Theorem~\ref{thm:equitable}\textup{(b)}.
+\smallskip\noindent\emph{The AI systems} were Claude (Anthropic), Astra (OpenAI), Gemini (Google), and Grok (xAI). They produced the proofs, the exposition, the verification scripts, and the Lean code. Theorems~\ref{thm:main1}--\ref{thm:v3-equitable} were reviewed by at least one model family that had not written their proofs. Theorems~\ref{thm:v4-compare}--\ref{thm:v4-endpoint} for $p \le p_*$ were drafted with Astra, went through two rounds of adversarial refereeing by Claude and a separate reading of an earlier version by Grok, and were revised in response; Claude wrote the final text of Sections~\ref{sec:v4-sum}--\ref{sec:v4-endpoint}, including Theorem~\ref{thm:v4-endpoint}\textup{(b)}, and the sharp argument for $p = c/(\ln n)^\alpha$ in Theorem~\ref{thm:equitable}\textup{(b)}. The extension to $p_{\max} > \frac{1}{2}$, the packed-phase variance closure (Lemma~\ref{lem:v5-packed-var}), and the exact packing theory of Section~\ref{sec:v5-phalf} were derived with Astra and Claude, certified by outward-rounded interval arithmetic, and audited by three independent adversarial referee passes from Claude (main proof and packed-phase closure) and Grok (main proof), whose required repairs (restricting~\eqref{eq:v4-gnmlog} to $H \ge 6$, tightening the piecewise definitions, priority attribution, and inherited $H \ge 6$ constants, and clarifying the $2H > 13$ CLT scope) were applied in full.
 
 \smallskip\noindent\emph{Last audits.} After these reviews, Astra and Grok independently audited a complete prepublication version of the present text. Both identified corrections. Among those found by Astra were two intermediate statements that were false as printed (in Lemma~\ref{lem:step-eq}(3) and Proposition~\ref{prop:extended-sm}) and gaps in the proofs of Theorem~\ref{thm:equitable}\textup{(b)} and Lemma~\ref{lem:v4-gnm}; the main results survived, with the hypothesis of Theorem~\ref{thm:v4-endpoint}\textup{(a)} stated more explicitly. Claude made the corrections, and Astra audited the resulting diff, verifying all mathematical repairs and flagging two remaining scope adjustments, which were then applied in this final build (those last two edits have not undergone a further cross-family pass).
 
