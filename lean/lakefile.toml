@@ -1,5 +1,5 @@
 name = "chi_gnp_e2e"
-version = "6.1.0"
+version = "6.2.0"
 defaultTargets = ["ChiGnpE2E", "ChiGnpPHalf", "ChiGnp", "PalomarSolution", "Audit"]
 
 [[require]]

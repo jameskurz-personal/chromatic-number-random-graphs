@@ -1,43 +1,31 @@
 cff-version: 1.2.0
-message: "If you use this work, please cite the paper."
+message: "If you use this manuscript, Lean 4 formalization, or verification scripts, please cite this work as below. Code and Lean files are licensed under MIT; manuscript text, PDF, figures, and documentation are licensed under CC BY 4.0 (see LICENSE and paper/LICENSE.md)."
 type: software
-title: "Sharp Fluctuations, Phase Transitions, and Exact Asymptotics for the Chromatic Number of Random Graphs: paper, Lean 4 formalization, and verification scripts"
-version: "6.1.0"
+title: "The Chromatic Number of Random Graphs: Fluctuations, Normal Limits, and the Complete Phase Diagram"
+version: "6.2.0"
 date-released: "2026-12-29"
+doi: "10.5281/zenodo.25644192"
 authors:
-  - family-names: Kurz
-    given-names: James
+  - family-names: "Kurz"
+    given-names: "James"
     affiliation: "Independent Researcher"
-    email: james.kurz@gmail.com
+    email: "james.kurz@gmail.com"
     orcid: "https://orcid.org/0009-0005-1784-7675"
-repository-code: "https://github.com/jameskurz-personal/chromatic-number-random-graphs"
-url: "https://doi.org/10.5281/zenodo.25644192"
-license:
-  - MIT
-  - CC-BY-4.0
+abstract: >-
+  Fluctuation widths and normal limits for the chromatic number of random
+  graphs with independent edges or a fixed edge count. The paper treats
+  sparse transitions and compact phase interiors at fixed density. It
+  gives normal limits in the packed, free and saturated interiors and a
+  width exponent in the jammed interior. The repository includes selected
+  Lean 4 proofs and interval certificates.
 keywords:
   - random graphs
   - chromatic number
   - concentration
-  - phase transition
   - central limit theorem
-  - independent sets
-  - second moment method
+  - phase transitions
+  - independent set packing
   - equitable colouring
   - Lean 4
-  - formal verification
-preferred-citation:
-  type: generic
-  title: "Sharp Fluctuations, Phase Transitions, and Exact Asymptotics for the Chromatic Number of Random Graphs"
-  authors:
-    - family-names: Kurz
-      given-names: James
-      affiliation: "Independent Researcher"
-      orcid: "https://orcid.org/0009-0005-1784-7675"
-  year: 2026
-  month: 12
-  version: "6.1.0"
-  publisher:
-    name: Zenodo
-  doi: "10.5281/zenodo.25644192"
-  url: "https://doi.org/10.5281/zenodo.25644192"
+repository-code: "https://github.com/jameskurz-personal/chromatic-number-random-graphs"
+license: "MIT"

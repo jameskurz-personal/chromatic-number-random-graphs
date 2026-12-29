@@ -1,13 +1,9 @@
 # Runs the same scripts that a reader runs locally.
 #
-# The Lean work is split into two jobs, because GitHub stops a job after six hours:
-#   lean-build   gates 1 and 2: source hygiene and toolchain, `lake build --wfail`
-#   lean-audit   gates 1 to 5 on that build: hygiene again, a check that the build matches the
-#                sources, `leanchecker` on every module, `#print axioms` in ChiGnpE2E/Audit.lean,
-#                tools/AxiomSweep.lean, and the comparator tools/KernelCompare.lean
-#                against PalomarChallenge.lean
-# The build products pass from one job to the next through the cache. If a build runs into the
-# time limit, "Re-run failed jobs" continues where it stopped.
+#   python      Deterministic Python + outward-rounded interval certificates (all-p v6.2 included)
+#   lean-fast   Fast kernel build & axiom check of ChiGnp all-p phase diagram + v6.2 analytic bounds
+#   lean-build  Full Gates 1 and 2 (`lake exe cache get`, hygiene, `lake build --wfail`)
+#   lean-audit  Full Gates 1 to 5 (kernel replay, Audit, AxiomSweep, KernelCompare)
 name: Verify
 
 on:
@@ -25,21 +21,34 @@ concurrency:
 
 jobs:
   python:
-    name: Python checks
+    name: Python & interval certificates
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install mpmath and numpy for interval-arithmetic certificates
-        run: python3 -m pip install --quiet mpmath numpy
-      - name: Seven deterministic checks
+      - name: Install mpmath and numpy
+        run: python3 -m pip install --quiet mpmath==1.3.0 numpy==2.0.2
+      - name: Run all deterministic checks and certificate replays
         run: ./verify_all.sh --python-only
 
+  lean-fast:
+    name: Lean fast all-p & v6.2 check
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit ChiGnp all-p & v6.2 targets
+        run: ./verify_all.sh --lean-fast
+
   lean-build:
-    name: Lean hygiene and strict build
+    name: Lean full hygiene and strict build
     runs-on: ubuntu-latest
     timeout-minutes: 355
     outputs:
@@ -48,7 +57,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Fingerprint of the sources
         id: sources
-        run: echo "key=lean-${{ hashFiles('lean/lean-toolchain', 'lean/lakefile.toml', 'lean/lake-manifest.json', 'lean/*.lean', 'lean/ChiGnpE2E/*.lean', 'lean/ChiGnpPHalf/*.lean', 'lean/ChiGnp/*.lean') }}" >> "$GITHUB_OUTPUT"
+        run: echo "key=lean-${{ hashFiles('lean/lean-toolchain', 'lean/lakefile.toml', 'lean/lake-manifest.json', 'lean/*.lean', 'lean/ChiGnpE2E/*.lean', 'lean/ChiGnpPHalf/*.lean', 'lean/ChiGnp/*.lean', 'lean/tools/*.lean') }}" >> "$GITHUB_OUTPUT"
       - name: Free disk space
         run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
       - name: Install elan
@@ -61,11 +70,14 @@ jobs:
           path: lean/.lake/build
           key: ${{ steps.sources.outputs.key }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: ${{ steps.sources.outputs.key }}-
+      - name: Fetch Mathlib prebuilt cache (never rebuild Mathlib from scratch)
+        working-directory: lean
+        run: lake exe cache get
       - name: Gates 1 and 2 (hygiene, lake build --wfail)
-        timeout-minutes: 330
+        timeout-minutes: 320
         run: ./lean/verify_all.sh --keep-build --build-only
       - name: Save the build
-        if: always()
+        if: success()
         uses: actions/cache/save@v4
         with:
           path: lean/.lake/build
@@ -96,7 +108,7 @@ jobs:
         with:
           path: lean/.lake/build
           key: ${{ needs.lean-build.outputs.key }}-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: ${{ needs.lean-build.outputs.key }}-
+          # Require this build, with no partial-key fallback.
           fail-on-cache-miss: true
       - name: Fetch the Mathlib cache
         working-directory: lean

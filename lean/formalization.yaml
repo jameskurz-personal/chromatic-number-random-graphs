@@ -1,24 +1,26 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-version: "v6.1"
+version: "v6.2"
 
 project:
-  name: "ChiGnpE2E + ChiGnpPHalf + ChiGnp: Sharp Fluctuations, Phase Transitions, and Exact Asymptotics for the Chromatic Number of Random Graphs"
+  name: "ChiGnpE2E + ChiGnpPHalf + ChiGnp: The Chromatic Number of Random Graphs: Fluctuations, Normal Limits, and the Complete Phase Diagram"
   description: >-
     Lean 4.37.0 formalization over Mathlib's SimpleGraph (Fin n) and SimpleGraph.chromaticNumber of
-    the paper "Sharp Fluctuations, Phase Transitions, and Exact Asymptotics for the Chromatic Number
-    of Random Graphs" (v6.1). Proved in ChiGnpE2E: Theorem 1.1, Corollary 1.2, Theorem 1.3,
+    the paper "The Chromatic Number of Random Graphs: Fluctuations, Normal Limits, and the Complete
+    Phase Diagram" (v6.2). Proved in ChiGnpE2E: Theorem 1.1, Corollary 1.2, Theorem 1.3,
     Theorem 1.4, Theorem 1.5 (within two explicit windows for the number of colors and with the
     observables listed under fidelity), Theorem 1.6(a)-(c) in full, Theorem 1.7(a)-(c) in full,
     Theorem 1.8, Theorems 1.9-1.12 up to p_* = 1 - e^{-1/6}, and the closing corollaries up to
     4/ln n and ordinary vs. equitable colouring. Proved in ChiGnpPHalf: 59 audited flagship theorems
     formalizing the analytic core of Section 18 (p_* < p <= p_max = 1 - e^{-100/143}). Proved in
-    ChiGnp.PhaseDiagramAllP (3,077 lines, 183 declarations, 25 audited flagship theorems): key
-    analytic properties of the Section 19 global all-p phase diagram (uniqueness, 0 < x_c < min(1, 2H),
-    the jammed boundary and small-2H asymptotics, the prefix inequalities, and the free-phase
-    macroscopic bound). The package (snapshot v6.1) has 235 library and audit Lean files with
-    286,932 lines (excluding the 2 standalone runners in lean/tools/; 237 Lean files and 287,090
-    lines total): 221 proof modules (213 in ChiGnpE2E, 7 in ChiGnpPHalf, 1 in ChiGnp; 274,765 lines),
-    13 root, solution, and audit files (10,987 lines), and the Mathlib-only specification
+    ChiGnp: PhaseDiagramAllP (3,077 lines, 183 declarations, 25 audited flagship theorems for the
+    Section 19 global all-p phase diagram) and V62AllPBounds (537 lines, 40 audited flagship
+    theorems for key analytic and counting bounds of Sections 24-26: x_- < 3/10 < 1/3, jammed
+    margins and finite-family exchange loss, all-p critical price K(B) < 1, record/planting bounds,
+    group logarithmic tangent and gap, and left-boundary multiplier identity and bracket). The
+    package (snapshot v6.2) has 237 library and audit Lean files with 287,529 lines (excluding the
+    2 standalone runners in lean/tools/; 239 Lean files and 287,687 lines total; 4,475 audited
+    theorems): 222 proof modules (213 in ChiGnpE2E, 7 in ChiGnpPHalf, 2 in ChiGnp; 275,302 lines),
+    14 root, solution, and audit files (11,047 lines), and the Mathlib-only specification
     PalomarChallenge.lean (1,180 lines, 108 explicit definitions, 86 intentional theorem stubs
     discharged by PalomarSolution.lean).
   authors:
@@ -34,22 +36,22 @@ classification:
   msc2020:
     - 05C15
     - 05C80
-    - 60C05
+    - 60F05
 
 sources:
-  - title: "Sharp Fluctuations, Phase Transitions, and Exact Asymptotics for the Chromatic Number of Random Graphs"
+  - title: "The Chromatic Number of Random Graphs: Fluctuations, Normal Limits, and the Complete Phase Diagram"
     authors:
       - James Kurz
     id: "10.5281/zenodo.25644192"
     type: paper
-    location: "Version 6.1, preprint (December 2026), Theorems 1.1-1.12, closing corollaries, Section 18 analytic core, and Section 19 global all-p phase diagram; the exact scope is stated under status, fidelity and alignment in this file. The DOI covers all versions."
+    location: "Version 6.2, preprint (December 2026), Theorems 1.1-1.12, closing corollaries, Section 18 analytic core, Section 19 global all-p phase diagram, and Sections 24-26 analytic and counting bounds; the exact scope is stated under status, fidelity and alignment in this file. The DOI covers all versions."
     relationship: formalizes
     author_endorsement: participated
     note: >-
-      Preprint by James Kurz (ORCID 0009-0005-1784-7675, independent researcher). Snapshot v6.1 keeps
-      all 86 main theorems in ChiGnpE2E and 59 audited theorems in ChiGnpPHalf, and adds
-      ChiGnp.PhaseDiagramAllP (25 audited flagship theorems formalizing Section 19 across all
-      p in (0, 1)). The package is published at
+      Preprint by James Kurz (ORCID 0009-0005-1784-7675, independent researcher). Snapshot v6.2 keeps
+      all 86 main theorems in ChiGnpE2E, 59 audited theorems in ChiGnpPHalf, and 25 audited theorems
+      in ChiGnp.PhaseDiagramAllP, and adds ChiGnp.V62AllPBounds (40 audited flagship theorems
+      formalizing key analytic and counting bounds of Sections 24-26). The package is published at
       https://github.com/jameskurz-personal/chromatic-number-random-graphs (folder lean/).
   - title: "The concentration of the chromatic number of random graphs"
     authors:
@@ -110,19 +112,15 @@ sources:
 
 status:
   scope: >-
-    Formalization of version 6.1 of the paper over Mathlib's SimpleGraph (Fin n) and
-    SimpleGraph.chromaticNumber with project-defined equitableChromaticNumber, stdNormalCDF, finite
-    graph laws, thresholds, widths, and matching sum. The 86 main results in PalomarChallenge.lean
-    cover every remaining clause of Theorems 1.1-1.12 and the closing corollaries across
-    0 <= p <= p_* = 1 - e^{-1/6}. In addition, ChiGnpPHalf (7 proof modules, 6,657 lines, 59 audited
-    theorems) formalizes the analytic core of Section 18 (p_* < p <= p_max = 1 - e^{-100/143}), and
-    ChiGnp.PhaseDiagramAllP (1 proof module, 3,077 lines, 25 audited flagship theorems, 183
-    declarations, independently verified on Lean 4.37.0 with leanchecker and standard axioms only)
-    verifies key analytic properties of Section 19 across all p in (0, 1). Open in Lean: the
-    graph-level assembly of Sections 18 and 20-23 above p_* and the p -> 0 remark before Theorem
-    1.11. Total package: 235 library and audit files, 286,932 lines (excluding the 2 runners in
-    lean/tools/; 237 Lean files and 287,090 lines total; 234 built modules, 4,435 audited theorems,
-    86 comparator theorems / 108 definitions / 0 mismatches, standard axioms only).
+    Version 6.2 formalizes the sparse core through p_* with the limitations
+    under fidelity, the analytic core of Section 18, selected analytic results
+    in Section 19 and 40 analytic and counting bounds from Sections 24-26.
+    The graph-level extensions in Sections 18 and 20-27 and the remark
+    before Theorem 1.11 remain outside this scope. The 237 library and audit
+    files have 287,529 lines. Including the tools gives 239 files and 287,687
+    lines. The replay manifest covers 236 modules. The named audit targets
+    4,475 distinct declarations. The zero sorry count refers to proofs only.
+    PalomarChallenge.lean separately contains 86 intentional stubs.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -824,14 +822,14 @@ alignment:
     module: PalomarSolution
     specification: PalomarChallenge
     status: proved
-    note: "Both exceptional events and both inequalities (9). See fidelity (7)."
-  - informal_claim: "Theorem 1.10, lower bound (11) (width at every n)"
+    note: "Both exceptional events and both inequalities (11). See fidelity (7)."
+  - informal_claim: "Theorem 1.10, lower bound (14) (width at every n)"
     declaration: PalomarChiGnpE2E.main_thm_1_10_width_lower
     module: PalomarSolution
     specification: PalomarChallenge
     status: proved
-    note: "Both models, uniform in y, with the exact exponent varpi_n of (10)."
-  - informal_claim: "Theorem 1.10, upper bound (12) (width at every n for p -> 0)"
+    note: "Both models, uniform in y, with the exact exponent varpi_n of (13)."
+  - informal_claim: "Theorem 1.10, upper bound (15) (width at every n for p -> 0)"
     declaration: PalomarChiGnpE2E.main_thm_1_10_width_upper
     module: PalomarSolution
     specification: PalomarChallenge
@@ -843,7 +841,7 @@ alignment:
     specification: PalomarChallenge
     status: proved
     note: "One z_n for all subsequences and both models. main_thm_1_11a_realized shows for p = c_0/ln ln n, c_0 >= 1, that every phase in (0, 1) occurs along an infinite sequence."
-  - informal_claim: "Theorem 1.11(b) (normal limit for every n under condition (14))"
+  - informal_claim: "Theorem 1.11(b) (normal limit for every n under condition (17))"
     declaration: PalomarChiGnpE2E.main_thm_1_11b_every_n
     module: PalomarSolution
     specification: PalomarChallenge
@@ -855,13 +853,13 @@ alignment:
     specification: PalomarChallenge
     status: proved
     note: "main_thm_1_11c_realized shows for every constant density up to 1 - e^{-1/6} that every phase in (0.002, 1) occurs along an infinite sequence."
-  - informal_claim: "Theorem 1.12(a) (collapse in the crowding window (15))"
+  - informal_claim: "Theorem 1.12(a) (collapse in the crowding window (18))"
     declaration: PalomarChiGnpE2E.main_thm_1_12a_collapse
     module: PalomarSolution
     specification: PalomarChallenge
     status: proved
     note: "Matching sum and chromatic number, both models. See fidelity (10)."
-  - informal_claim: "Theorem 1.12(b) (the window (15) is hit infinitely often for p = c_0/ln ln n, c_0 >= 2)"
+  - informal_claim: "Theorem 1.12(b) (the window (18) is hit infinitely often for p = c_0/ln ln n, c_0 >= 2)"
     declaration: PalomarChiGnpE2E.main_thm_1_12b_crowding
     module: PalomarSolution
     specification: PalomarChallenge
@@ -878,7 +876,7 @@ alignment:
     module: PalomarSolution
     specification: PalomarChallenge
     status: proved
-    note: "One sequence z_n for the upper bound (12), all normal limits, and the collapse, in both models."
+    note: "One sequence z_n for the upper bound (15), all normal limits, and the collapse, in both models."
   - informal_claim: "Corollary 1.23 (all sequences up to 4/ln n)"
     declaration: PalomarChiGnpE2E.main_cor_1_13_all_sequences_up_to_4
     module: PalomarSolution
@@ -896,9 +894,7 @@ automation:
   methods:
     - method: agent
       models:
-        - Anthropic Claude
-        - Google Gemini
-        - OpenAI Codex
+        - AI coding and reasoning systems from Anthropic, OpenAI, Google, and xAI
       tool_setup: >-
         Human-directed proof architecture, Lean 4 formalization, refactoring,
         and independent adversarial auditing orchestrated by James Kurz across

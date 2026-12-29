@@ -1,13 +1,14 @@
 # ChiGnpE2E + ChiGnpPHalf + ChiGnp: The Chromatic Number of Random Graphs in Lean 4
 
-A Lean 4.37.0 and Mathlib formalization for the paper [*Sharp Fluctuations, Phase Transitions, and Exact Asymptotics for the Chromatic Number of Random Graphs*](../paper/paper.pdf) by James Kurz (`james.kurz@gmail.com`, [ORCID 0009-0005-1784-7675](https://orcid.org/0009-0005-1784-7675)).
+A Lean 4.37.0 and Mathlib formalization for the paper [*The Chromatic Number of Random Graphs: Fluctuations, Normal Limits, and the Complete Phase Diagram*](../paper/paper.pdf) by James Kurz (`james.kurz@gmail.com`, [ORCID 0009-0005-1784-7675](https://orcid.org/0009-0005-1784-7675)).
 
 ## Verify the Lean proof in one command
 
 ```bash
 git clone https://github.com/jameskurz-personal/chromatic-number-random-graphs.git
-cd chromatic-number-random-graphs/lean
-./verify_all.sh
+cd chromatic-number-random-graphs
+./verify_all.sh --lean-fast    # Four targets and 65 named axiom reports
+cd lean && ./verify_all.sh     # Full 5-gate audit across every module
 ```
 
 | Gate | What runs | What it establishes |
@@ -18,7 +19,7 @@ cd chromatic-number-random-graphs/lean
 | 4. Axioms | `#print axioms`, then `tools/AxiomSweep.lean` | Every named theorem and every constant reachable from the library uses only `propext`, `Classical.choice` and `Quot.sound` |
 | 5. Statements | `tools/KernelCompare.lean` | The 86 theorems in `PalomarSolution.lean` and all their definitions agree exactly with `PalomarChallenge.lean` |
 
-The package has 235 library and audit files (`286,932` lines, excluding the 2 standalone runners in `tools/`; 237 Lean files and `287,090` lines total): `ChiGnpE2E` (`213` proof modules, `86` main theorems in `PalomarChallenge.lean`), `ChiGnpPHalf` (`7` proof modules, `59` audited flagship theorems covering the Section 18 analytic core), and `ChiGnp` (`1` proof module `PhaseDiagramAllP.lean`, `3,077` lines, `25` audited flagship theorems verifying uniqueness, $0 < x_c < \min(1, 2H)$, the jammed boundary and small-$2H$ asymptotics, the prefix inequalities, and the free-phase macroscopic bound of Section 19), plus root, solution, and audit files (`4,435` audited theorems in total). The script prints a table with the result and time of each gate, and exits `0` only if all five pass. A missing tool, module or theorem counts as a failure. Logs are in `.lake/verify/`. The [`verify_all.sh`](../verify_all.sh) one folder up runs the paper's Python checks as well.
+The package has 237 library and audit files (`287,529` lines, excluding the 2 standalone runners in `tools/`; 239 Lean files and `287,687` lines total): `ChiGnpE2E` (`213` proof modules, `86` main theorems in `PalomarChallenge.lean`), `ChiGnpPHalf` (`7` proof modules, `59` audited flagship theorems covering the Section 18 analytic core), and `ChiGnp` (`2` proof modules: `PhaseDiagramAllP.lean`, `3,077` lines, `25` audited flagship theorems for Section 19; and `V62AllPBounds.lean`, `537` lines, `40` audited flagship theorems verifying key analytic and counting bounds of Sections 24–26), plus root, solution, and audit files (`4,475` distinct audit targets in total). The full audit prints a table with the result and time of each gate, and exits `0` only if all five pass. A missing tool, module or theorem counts as a failure. Logs are in `.lake/verify/`. The [`verify_all.sh`](../verify_all.sh) one folder up runs the paper's Python checks as well.
 
 **Requirements:** [elan](https://github.com/leanprover/elan), git and Python 3. Mathlib is downloaded from its official build cache. The earlier version, about 91,000 lines, took 82 minutes to build on a standard GitHub runner. This one is larger, so plan for several hours.
 
@@ -76,17 +77,18 @@ All names are in the namespace `PalomarChiGnpE2E`. The statements are in `Paloma
 | Corollaries 1.23 and 1.24 | `main_cor_1_13_all_sequences_up_to_4`, `main_cor_1_14_ordinary_vs_equitable` |
 | Section 18 analytic core (`ChiGnpPHalf`) | 59 audited theorems across `PackingPhase`, `MacroFarPairAndNearBounds`, `DiscreteGaussianConvexOrder`, `TransferAndProbeObstruction`, `CriticalPhase`, `PackedUpperWidth`, and `EquitableAndCentre` (see [`ChiGnpPHalf/Audit.lean`](ChiGnpPHalf/Audit.lean)) |
 | Section 19 global all-$p$ phase diagram (`ChiGnp`) | 25 audited flagship theorems (183 declarations) in `ChiGnp/PhaseDiagramAllP.lean`: strict concavity of $h_u$, geometric tail sandwich, uniqueness and bounds of $x_c(u)$ and $x_-(u)$, small-$u$ asymptotics, free-phase strict prefix positivity, packed-phase no-cascade, bathtub optimality, and absence of a macroscopic second-moment wall across every $p \in (0, 1)$ (see [`ChiGnp/Audit.lean`](ChiGnp/Audit.lean)) |
+| Sections 24–26 all-$p$ analytic & counting bounds (`ChiGnp`) | 40 audited flagship theorems in `ChiGnp/V62AllPBounds.lean`: jammed endpoint $x_- < 3/10 < 1/3$, jammed margins ($\gamma > x$, $A + \gamma < 1$, $3x < 1$) and finite-family exchange loss $\le V - \lceil T/2\rceil$, all-$p$ critical price $K(B) < 1$, medium/omission record exponents ($-83, -100$), planting cancellation/monotonicity, group logarithmic tangent & gap $(z - c)^2/(1 + c)$, and left-boundary equation uniqueness, bracket, and exact multiplier identity/bounds (see [`ChiGnp/V62Audit.lean`](ChiGnp/V62Audit.lean)) |
 
 The two `realized` theorems show that the phase hypotheses of Theorem 1.11(a) and (c) are met by actual sequences, so those statements are not empty.
 
 ## Scope
 
-Every clause of Theorems 1.1–1.12 and Corollaries 1.23–1.24 (the v5.1 core across $0 \le p \le p_* = 1 - e^{-1/6}$) is formalized in `ChiGnpE2E` (86 main theorems), with only the explicit Theorem 1.5 $k$-window ranges and the $p \to 0$ remark before Theorem 1.11 noted below. In addition, `ChiGnpPHalf` (7 proof modules, 6,657 lines, 59 audited theorems) formalizes the analytic core of Section 18 ($p_* < p \le p_{\max} = 1 - e^{-100/143}$), and `ChiGnp.PhaseDiagramAllP` (1 proof module, 3,077 lines, 25 audited flagship theorems, 183 declarations) verifies uniqueness, $0 < x_c < \min(1, 2H)$, the jammed boundary and small-$2H$ asymptotics, the prefix inequalities, and the free-phase macroscopic bound of Section 19.
+The core results of Theorems 1.1–1.12 and Corollaries 1.23–1.24 (the v5.1 core across $0 \le p \le p_* = 1 - e^{-1/6}$) is formalized in `ChiGnpE2E` (86 main theorems), subject to the limitations below, including the explicit Theorem 1.5 $k$-window ranges and the $p \to 0$ remark before Theorem 1.11 noted below. In addition, `ChiGnpPHalf` (7 proof modules, 6,657 lines, 59 audited theorems) formalizes the analytic core of Section 18 ($p_* < p \le p_{\max} = 1 - e^{-100/143}$), `ChiGnp.PhaseDiagramAllP` (3,077 lines, 25 audited flagship theorems, 183 declarations) verifies key analytic properties of Section 19, and `ChiGnp.V62AllPBounds` (537 lines, 40 audited flagship theorems) formalizes key analytic and counting bounds for Sections 24–26.
 
 Not yet formalized in Lean 4:
 
-- The end-to-end graph-level assembly of Section 18 across $p_* < p \le p_{\max} = 1 - e^{-100/143}$ (Theorems 1.9–1.11 above $p_*$, Theorem 1.13, Corollary 1.14, Propositions 1.15–1.16, and the packed-phase upper width closure), which is proved by conventional mathematical argument backed by the 60-digit interval-arithmetic certificate `scripts/verify_p_half_ball.py`.
-- The graph-level proofs of Sections 20–23 (packed-phase CLT on $(0, x_c(H)]$, dense extension through $p_1 = 1 - e^{-400/347} \approx 0.6842$, sharp right-endpoint CLT, and the exact saturated-phase and jammed-phase formulas for $p > 1 - e^{-2}$), which are proved analytically and backed by the outward-rounded interval-arithmetic certificates `verify/verify_v6_intervals.py` and `verify/verify_v61_100d_iv.py`.
+- The end-to-end graph-level assembly of Section 18 including the range $p_* < p \le p_{\max} = 1 - e^{-100/143}$ (Theorems 1.9–1.11 above $p_*$, Theorem 1.13, Corollary 1.14, Propositions 1.15–1.16, and the packed-phase upper width closure), which is proved by conventional mathematical argument backed by the 60-digit interval-arithmetic certificate `scripts/verify_p_half_ball.py`. This also excludes the extra constant-density upper bounds at $x\in\{0,1\}\cup(0,0.002]$ for $p\le p_*$ and the extra free interval $(x_c,0.002]$ on the overlap specified in Section 30.
+- The graph-level proofs of Sections 20–27 (packed-phase CLT, dense extension through $p_1$, sharp right-endpoint CLT, saturated and jammed exact formulas, all-$p$ feasible-band width and CLT, jammed matching width, left-endpoint CLT, and universal profile rigidity with equitable gap), which are proved analytically, audited by cross-family reviews, and backed by the outward-rounded interval-arithmetic certificates in `verify/` (with key Section 24–26 analytic/counting lemmas formalized in `ChiGnp.V62AllPBounds`).
 - The remark before Theorem 1.11 that $\hat\sigma_n = (1 + o(1))\sigma_{\mathrm{tot}}$ if $p \to 0$.
 
 Theorem 1.5 is formalized for two explicit ranges of the number of colours $k$: from $K+1$ to $(1 + \frac{1}{1000\ln n})K$, and from $K+1$ to $c_n K$ when $p\ln n \to 0$. In $G(n,p)$ the threshold $K$ is taken at slightly different edge counts at the two ends. The field `fidelity` in [`formalization.yaml`](formalization.yaml) lists the known differences between the Lean statements and the paper.
@@ -116,8 +118,8 @@ You do not need to trust the names, the comments, this README or the authorship 
 | Theorems 1.9 to 1.12 | `V3Corr*` | The matching sum, the centre $z_n$, width, normal limits, crowding, transfer to $G(n,m)$ |
 | v5.1 closure & assembly | `Theorem16aFull`, `Theorem16cCoexistence`, `Theorem17aAttainment`, `Theorem17bDensityOne`, `Corollaries113And114`, `V51MainAndAudit`, `V3MainAndAudit`, `V4MainAndAudit` | Full Theorem 1.6(a), Theorem 1.6(c), Theorem 1.7(a)-(b) closures, Corollaries 1.23-1.24, and final assembly |
 | Section 18 analytic core (`ChiGnpPHalf/`) | `PackingPhase`, `MacroFarPairAndNearBounds`, `DiscreteGaussianConvexOrder`, `TransferAndProbeObstruction`, `CriticalPhase`, `PackedUpperWidth`, `EquitableAndCentre` | Packing root, two-branch bounds, discrete-Gaussian convex order, critical phase $x_c(1/\ln 2)$, Boolean noise hypercontractivity/OGP, equitable KL gap, saddle barriers |
-| Section 19 global all-$p$ phase diagram (`ChiGnp/`) | `PhaseDiagramAllP` | Global four-phase portrait across all $p \in (0, 1)$, uniqueness of $x_c(H)$ and $x_-(H)$, small-$u$ asymptotics, no-cascade, bathtub optimality, and no macroscopic second-moment wall in the free phase |
-| Audit | `ChiGnpE2E/Audit` (`AuditPart1`–`5`), `ChiGnpPHalf/Audit`, `ChiGnp/Audit` | `#print axioms` for every public theorem in `ChiGnpE2E`, all 59 flagship theorems in `ChiGnpPHalf`, and all 25 flagship theorems in `ChiGnp.PhaseDiagramAllP` |
+| Section 19 & Sections 24–26 (`ChiGnp/`) | `PhaseDiagramAllP`, `V62AllPBounds` | Global four-phase portrait across all $p \in (0, 1)$, uniqueness of $x_c(H)$ and $x_-(H)$, small-$u$ asymptotics, no-cascade, bathtub optimality, no macroscopic wall; plus 40 v6.2 theorems covering $x_- < 3/10 < 1/3$, jammed margins and exchange loss, all-$p$ critical price $K(B) < 1$, record/planting bounds, group logarithmic tangent, and left-boundary multiplier identity |
+| Audit | `ChiGnpE2E/Audit` (`AuditPart1`–`5`), `ChiGnpPHalf/Audit`, `ChiGnp/Audit`, `ChiGnp/V62Audit` | `#print axioms` for every public theorem in `ChiGnpE2E`, all 59 flagship theorems in `ChiGnpPHalf`, all 25 flagship theorems in `ChiGnp.PhaseDiagramAllP`, and all 40 flagship theorems in `ChiGnp.V62AllPBounds` (`4,475` theorems total) |
 
 Names containing `V3` or `1_9_ii` come from the numbering of an earlier version. In particular, `1_9_ii` refers to Theorem 1.7(c).
 
