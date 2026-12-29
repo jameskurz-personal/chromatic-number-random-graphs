@@ -12,7 +12,7 @@ Author: James Kurz (james.kurz@gmail.com, ORCID: 0009-0005-1784-7675), Independe
 Foundational machinery for Section 12.3 (Proposition 12.1) and Section 12.4 of Paper 13 v3:
 1. Exact two-stage discrete Bernoulli coupling `gnpExp_sup_eq` (`G(n, p') = G(n, p) ⊔ G(n, r)`).
 2. Exact exponential edge-tilt `gnpExp_exp_mul_edgeCard` (`E_p[e^{θ e(G)} f(G)] = λ^N E_{p'}[f(G)]`).
-3. Astra C1-compliant deterministic insertion maximum `v3RhoHat`, floored normalizer `v3RkPlus`,
+3. Deterministic insertion maximum `v3RhoHat`, floored normalizer `v3RkPlus`,
    label-insertion domination `v3RkFamily_union_le_prod_rhoHat` & `v3RkPlus_sdiff_le_prod_rhoHat`,
    and monotone coupling perturbation bound `abs_gnpExp_ratio_pow_sub_le`.
 4. Exact Gaussian tail/center bounds on `tiltedPMF`, rounded histogram `twoLayerHist`,
@@ -169,7 +169,7 @@ theorem gnpExp_exp_mul_edgeCard (n : ℕ) {p : ℝ} (hp0 : 0 < p) (hp1 : p < 1) 
 
 /-! ### Part 2: Deterministic Insertion Max `v3RhoHat` & Floored Normalizer `v3RkPlus` -/
 
-/-- **Astra C1-Compliant Deterministic Maximum Insertion Ratio `ρ̂_u`:**
+/-- **Deterministic Maximum Insertion Ratio `ρ̂_u`:**
 Maximum of `exp(S(n - y - u, k - r - 1) - S(n - y, k - r))` over ALL feasible count pairs `(r, y)`
 admitting a further disjoint `u`-label under the cutoff `m_cap` (`r < m_cap`, `y ≤ a * r`). -/
 noncomputable def v3RhoHat (n k a m_cap u : ℕ) (q : ℝ) : ℝ :=

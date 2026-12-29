@@ -1,6 +1,6 @@
 name = "chi_gnp_e2e"
-version = "0.5.1"
-defaultTargets = ["ChiGnpE2E", "ChiGnpPHalf", "PalomarSolution", "Audit"]
+version = "6.1.0"
+defaultTargets = ["ChiGnpE2E", "ChiGnpPHalf", "ChiGnp", "PalomarSolution", "Audit"]
 
 [[require]]
 name = "mathlib"
@@ -12,6 +12,9 @@ name = "ChiGnpE2E"
 
 [[lean_lib]]
 name = "ChiGnpPHalf"
+
+[[lean_lib]]
+name = "ChiGnp"
 
 [[lean_lib]]
 name = "PalomarChallenge"

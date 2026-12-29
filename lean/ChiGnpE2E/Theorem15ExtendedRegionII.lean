@@ -4,7 +4,7 @@ public import ChiGnpE2E.Theorem15ExtendedRegionIII
 import Mathlib.Tactic
 
 /-!
-# Theorem 1.5 Extended `k`-Window Region II Closure (Lifted `q_M^*` Bound & Astra M5 Margin Check)
+# Theorem 1.5 Extended `k`-Window Region II Closure (Lifted `q_M^*` Bound & Original-Margin Check)
 
 Author: James Kurz (james.kurz@gmail.com, ORCID: 0009-0005-1784-7675), Independent Researcher.
 
@@ -12,7 +12,7 @@ Formalizes the lifted Region II bound for Paper 13 v3 Proposition 7.1 Subcase (i
 (`2 * log k - q_M * s > p_M^{1/4}`) across the entire extended colour window
 `k ∈ [K(n, M) + 1, c_n K(n, M)]` (and `[K_eq(n, M) + 1, c_n K_eq(n, M)]`):
 - `extended_lifted_margin_bounds` and `extended_lifted_margin_bounds_small`:
-  explicit Astra M5 verification on the original margins that at the lifted parameter
+  explicit verification on the original margins that at the lifted parameter
   `q_M^* = 2 * log k / s`, we have `q_M^* * t_cap = O(c_n √(q_M log n)) = o(1)` and
   `(q_M^*)^2 * (1 / k) * ∑_i (a_i - s)^2 = O(c_n^2 q_M) = o(1)`.
 - `extended_regionII_fixedH_subregion_IIB_le`: Subregion II-B bound requiring only
@@ -30,9 +30,9 @@ namespace ChiGnpE2E
 open Finset Filter Topology
 open scoped Classical BigOperators
 
-/-! ### Part 1: Explicit Astra M5 Original-Margin Verification at Lifted `q_M^* = 2 * log k / s` -/
+/-! ### Part 1: Explicit Original-Margin Verification at Lifted `q_M^* = 2 * log k / s` -/
 
-/-- **Astra M5 Original-Margin Check (Quantitative Form):**
+/-- **Original-Margin Check (Quantitative Form):**
 When `q_M * s ≥ (1 / 2) * log n / c_val` and `k ≤ n`, lifting to `q_M^* := 2 * log k / s`
 amplifies `q_M` by at most `4 * c_val`, so on any profile satisfying the ORIGINAL margins
 `t_cap ≤ 10 * √(log n / q_M)` and `∑_i (a_i - s)^2 ≤ 2 * k / q_M`:
@@ -90,7 +90,7 @@ theorem extended_lifted_margin_bounds {n k : ℕ} {q_M t_cap c_val : ℝ}
     linarith only [hmul, hcan]
   exact ⟨hqstar_le, hqtcap, hl2_star⟩
 
-/-- **Astra M5 Original-Margin Check (Smallness Corollary):**
+/-- **Original-Margin Check (Smallness Corollary):**
 Under `c_val * √(q_M * log n) ≤ 1 / 40000` and `100 ≤ log n`, the lifted original-margin
 quantities satisfy `q_M^* * t_cap ≤ 1 / 1000` and `(q_M^*)^2 * (1 / k) * ∑ (a_i - s)^2 ≤ 1 / 10000`! -/
 theorem extended_lifted_margin_bounds_small {n k : ℕ} {q_M t_cap c_val : ℝ}

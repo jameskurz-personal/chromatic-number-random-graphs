@@ -11,7 +11,7 @@ import Mathlib.Tactic
 
 Paper 13 v3 (*Sharp Concentration and Gaussian Fluctuations of the Chromatic Number of Random Graphs*):
 extends Theorem 1.5(1) — uniform-`M` LLN, conditional LLN in `G(n, p)`, unit-edge linearization with the
-explicit Astra M5 `O(c_n * ω₀ * √p / log k)` error bound, Log-Normal CLT, and unconditional LLN failure —
+explicit `O(c_n * ω₀ * √p / log k)` error bound, Log-Normal CLT, and unconditional LLN failure —
 from `[K + 1, K + K / (1000 log n)]` out to `[K(n, M) + 1, c_n * K(n, M)]` (and `[K_eq + 1, c_n * K_eq]`)
 for every sequence `1 ≤ c_n = o(min((p log n)^{-1/2}, log n))` when `n^{-2/3} (log n)^2 ≤ p(n) ≪ (log n)^{-1}`.
 
@@ -826,7 +826,7 @@ theorem log_Z_all_unit_edge_linearization_extended
         have hsq : 0 ≤ p n ^ 2 * (N : ℝ) := mul_nonneg (sq_nonneg (p n)) hN_pos.le
         linarith only [hsq, show p n * (1 - p n) * (N : ℝ) = p n * (N : ℝ) - p n ^ 2 * (N : ℝ) by ring]
       nlinarith only [h1', hN_le, hp_pos]
-    -- Explicit Astra M5 Term 1 bound: `O(c_n * ω₀ * √p / log k)`!
+    -- Explicit Term 1 margin bound: `O(c_n * ω₀ * √p / log k)`!
     have hT1 : 2 * ΔM * (2 * (((monoEdges σ_col).card - F_bal : ℕ) : ℝ) / (N : ℝ))
         ≤ 128 * c n * ω₀ n * Real.sqrt (p n) / Real.log (k n : ℝ) := by
       have h1 : (((monoEdges σ_col).card - F_bal : ℕ) : ℝ) ≤ 2 * (k n : ℝ) / p n := by

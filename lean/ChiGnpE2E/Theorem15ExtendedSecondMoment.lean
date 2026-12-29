@@ -140,7 +140,7 @@ theorem extended_subset_second_moment_subcase_ii
     have h4 : 2 * (c_val * p_M * Real.log (n : ℝ)) * s ≤ (2 / (10 : ℝ) ^ 9) * s :=
       mul_le_mul_of_nonneg_right (by linarith only [hcp_log_sm]) hs_pos.le
     nlinarith only [h3, hrew, h4, sq_nonneg (Real.log (n : ℝ))]
-  -- Astra M5 original-margin check at `q_star = 2 * log k / s`:
+  -- Original-margin check at `q_star = 2 * log k / s`:
   have htcap_nn : 0 ≤ t_cap := Real.sqrt_nonneg _
   have htcap_le10 : t_cap ≤ 10 * Real.sqrt (Real.log (n : ℝ) / q_M) := by
     dsimp only [t_cap]

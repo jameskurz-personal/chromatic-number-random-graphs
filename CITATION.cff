@@ -1,12 +1,13 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite the paper."
 type: software
-title: "Sharp Concentration and Gaussian Fluctuations of the Chromatic Number of Random Graphs: paper, Lean 4 formalization and verification scripts"
-version: "5.1"
+title: "Sharp Fluctuations, Phase Transitions, and Exact Asymptotics for the Chromatic Number of Random Graphs: paper, Lean 4 formalization, and verification scripts"
+version: "6.1.0"
 date-released: "2026-12-29"
 authors:
   - family-names: Kurz
     given-names: James
+    affiliation: "Independent Researcher"
     email: james.kurz@gmail.com
     orcid: "https://orcid.org/0009-0005-1784-7675"
 repository-code: "https://github.com/jameskurz-personal/chromatic-number-random-graphs"
@@ -27,14 +28,15 @@ keywords:
   - formal verification
 preferred-citation:
   type: generic
-  title: "Sharp Concentration and Gaussian Fluctuations of the Chromatic Number of Random Graphs"
+  title: "Sharp Fluctuations, Phase Transitions, and Exact Asymptotics for the Chromatic Number of Random Graphs"
   authors:
     - family-names: Kurz
       given-names: James
+      affiliation: "Independent Researcher"
       orcid: "https://orcid.org/0009-0005-1784-7675"
   year: 2026
   month: 12
-  version: "5.1"
+  version: "6.1.0"
   publisher:
     name: Zenodo
   doi: "10.5281/zenodo.25644192"

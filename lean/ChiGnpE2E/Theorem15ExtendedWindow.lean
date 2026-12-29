@@ -17,7 +17,7 @@ for ordinary, joint, equitable, and edge-density-matched `G(n, p)` models — fr
 `[K_eq(n, M) + 1, c_n * K_eq(n, M)]`) for any sequence
 `1 ≤ c_n = o(min((p log n)^{-1/2}, log n))` when `n^{-2/3} (log n)^2 ≤ p(n) ≪ (log n)^{-1}`.
 
-### Explicit Referee Verifications (Paper 13 v3 Section 7 / Astra M5)
+### Explicit Margin Verifications (Section 7 Extended Window)
 1. **Original-margin verification on lifted Region II** (`extended_lifted_margin_bounds`,
    `extended_lifted_margin_bounds_small` in `ChiGnpE2E.Theorem15ExtendedRegionII`):
    under `q_p^* = 2 log k / s`, explicitly verifies `q_p^* * t_cap = O(c_n * √(q_p * log n)) = o(1)`
@@ -1230,7 +1230,7 @@ theorem thm_1_5_2_gnp_naive_vs_matched_planting_extended
               exact mul_le_mul ha hN_le hN_pos.le hp_pos.le
             have h2 := Real.sqrt_le_sqrt h1
             rwa [Real.sqrt_mul hp_pos.le, Real.sqrt_sq hn_pos.le] at h2
-          -- Explicit Astra M5 Term 1 bound: `≤ 128 * c_n * ω₀ * √p / log k ≤ 200 * ω₀ / log n`!
+          -- Explicit Term 1 margin bound: `≤ 128 * c_n * ω₀ * √p / log k ≤ 200 * ω₀ / log n`!
           have ht1 : (2 * ω₀ n * σ_bin) * (2 * (((monoEdges σ).card - F_bal : ℕ) : ℝ) / (N : ℝ)) ≤ 200 * ω₀ n / Real.log (n : ℝ) := by
             have hk_pos : (0 : ℝ) < (k n : ℝ) := Nat.cast_pos.mpr hs.2.1
             have hlogk_ge3 : (1 / 3 : ℝ) * Real.log (n : ℝ) ≤ Real.log (k n : ℝ) := by

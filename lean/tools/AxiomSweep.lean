@@ -43,7 +43,7 @@ def main (args : List String) : IO Unit := do
   let mut names : Array Name := #[]
   for (m, d) in env.header.moduleNames.zip env.header.moduleData do
     let r := m.getRoot
-    if r == `ChiGnpE2E || r == `ChiGnpPHalf || r == `PalomarSolution || r == `Audit then
+    if r == `ChiGnpE2E || r == `ChiGnpPHalf || r == `ChiGnp || r == `PalomarSolution || r == `Audit then
       mods := mods + 1
       for n in d.constNames do
         total := total + 1

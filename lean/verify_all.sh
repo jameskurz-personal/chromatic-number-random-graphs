@@ -191,7 +191,7 @@ import json, pathlib, re, sys
 
 logs, config = pathlib.Path(sys.argv[1]), sys.argv[2]
 CHALLENGE = "PalomarChallenge.lean"
-TOP = ["ChiGnpE2E.lean", "ChiGnpPHalf.lean", "PalomarSolution.lean", "Audit.lean", CHALLENGE]
+TOP = ["ChiGnpE2E.lean", "ChiGnpPHalf.lean", "ChiGnp.lean", "PalomarSolution.lean", "Audit.lean", CHALLENGE]
 problems = []
 
 
@@ -225,6 +225,7 @@ def code_only(text):
 files = (
     [str(p) for p in sorted(pathlib.Path("ChiGnpE2E").rglob("*.lean"))]
     + [str(p) for p in sorted(pathlib.Path("ChiGnpPHalf").rglob("*.lean"))]
+    + [str(p) for p in sorted(pathlib.Path("ChiGnp").rglob("*.lean"))]
     + TOP
 )
 missing = [f for f in files if not pathlib.Path(f).is_file()]
@@ -255,7 +256,7 @@ for f in files:
         r"(?m)^\s*(?:(?:public|private|meta)\s+)*import\s+(?:all\s+)?(\S+)", code)
 
 # Every module must be reachable from the default targets. Otherwise the build would skip it.
-targets = ["ChiGnpE2E", "ChiGnpPHalf", "PalomarSolution", "Audit"]
+targets = ["ChiGnpE2E", "ChiGnpPHalf", "ChiGnp", "PalomarSolution", "Audit"]
 m = re.search(r"(?m)^defaultTargets\s*=\s*\[([^\]]*)\]", pathlib.Path("lakefile.toml").read_text())
 if not m or not set(targets) <= set(re.findall(r'"([^"]+)"', m.group(1))):
     problems.append("lakefile.toml: default targets must include " + ", ".join(targets))
@@ -329,9 +330,9 @@ CORES="$(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 2)"
 DEFAULT_REPLAY=$((CORES < 2 ? CORES : 2))
 if [[ -n "${CI:-}" ]]; then DEFAULT_REPLAY=1; fi
 REPLAY_JOBS="${JOBS:-$DEFAULT_REPLAY}"
-# leanchecker takes module prefixes: `ChiGnpE2E` and `ChiGnpPHalf` stand for their roots and submodules.
+# leanchecker takes module prefixes: `ChiGnpE2E`, `ChiGnpPHalf`, and `ChiGnp` stand for their roots and submodules.
 run_logged leanchecker.log env LEAN_NUM_THREADS="$REPLAY_JOBS" \
-  lake env leanchecker -v ChiGnpE2E ChiGnpPHalf PalomarSolution Audit || die "leanchecker rejected a module"
+  lake env leanchecker -v ChiGnpE2E ChiGnpPHalf ChiGnp PalomarSolution Audit || die "leanchecker rejected a module"
 sed -n 's/^replaying \([^ ]*\).*/\1/p' "$LOGS/leanchecker.log" | sort -u >"$LOGS/replayed.txt"
 LC_ALL=C sort -u "$LOGS/modules.txt" >"$LOGS/a.txt"
 LC_ALL=C sort -u "$LOGS/replayed.txt" >"$LOGS/b.txt"
@@ -364,7 +365,12 @@ if [[ -f "ChiGnpPHalf/Audit.lean" ]]; then
   run_logged print_axioms_ChiGnpPHalf.log lake env lean ChiGnpPHalf/Audit.lean || die "ChiGnpPHalf/Audit.lean failed"
   cat "$LOGS/print_axioms_ChiGnpPHalf.log" >> "$LOGS/print_axioms.log"
 fi
-run_logged axiom_sweep.log lake env lean --run tools/AxiomSweep.lean ChiGnpE2E ChiGnpPHalf PalomarSolution Audit || die "axiom sweep failed"
+if [[ -f "ChiGnp/Audit.lean" ]]; then
+  AUDIT_FILES+=("ChiGnp/Audit.lean")
+  run_logged print_axioms_ChiGnp.log lake env lean ChiGnp/Audit.lean || die "ChiGnp/Audit.lean failed"
+  cat "$LOGS/print_axioms_ChiGnp.log" >> "$LOGS/print_axioms.log"
+fi
+run_logged axiom_sweep.log lake env lean --run tools/AxiomSweep.lean ChiGnpE2E ChiGnpPHalf ChiGnp PalomarSolution Audit || die "axiom sweep failed"
 python3 -I - "$LOGS" "$CONFIG" "$MODULE_COUNT" "${AUDIT_FILES[@]}" <<'PY' || die "axiom audit failed"
 import json, pathlib, re, sys
 

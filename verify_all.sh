@@ -6,9 +6,10 @@ usage() {
   cat <<'EOF'
 Usage: ./verify_all.sh [--python-only | --lean-only] [Lean options]
 
-Part 1  Six deterministic Python checks of the constants, interval-certified
-        margins, and finite identities in the paper. They run in parallel and
-        take about one minute.
+Part 1  Seven deterministic Python checks of the constants, interval-certified
+        margins, and finite identities in the paper (six in scripts/ plus the
+        v6.0 outward-rounded interval certificate in verify/). They take about
+        one minute.
 Part 2  The Lean 4.37.0 proof: lean/verify_all.sh, five gates. Plan for several
         hours, because every file of the library is compiled from source.
 
@@ -83,34 +84,73 @@ if [[ "$RUN_PYTHON" -eq 1 ]]; then
     PYTHON="$OUT/venv/bin/python"
   fi
   SCRIPTS=(
-    verify_first_moment_and_harvest
-    verify_two_1d_engines
-    verify_unified_landscape_and_breakdown
-    verify_v3_phase_transition
-    verify_v4_corridor
-    verify_p_half_ball
+    "scripts/verify_first_moment_and_harvest.py"
+    "scripts/verify_two_1d_engines.py"
+    "scripts/verify_unified_landscape_and_breakdown.py"
+    "scripts/verify_v3_phase_transition.py"
+    "scripts/verify_v4_corridor.py"
+    "scripts/verify_p_half_ball.py"
+    "verify/verify_v6_intervals.py"
   )
-  PIDS=()
-  for s in "${SCRIPTS[@]}"; do
-    "$PYTHON" -B -W error "$DIR/scripts/$s.py" >"$OUT/$s.log" 2>&1 &
-    PIDS+=("$!")
-  done
+  PY_JOBS="${PYTHON_JOBS:-0}"
   FAILED=0
-  for i in "${!SCRIPTS[@]}"; do
-    s="${SCRIPTS[$i]}"
-    if wait "${PIDS[$i]}"; then
-      echo "  PASS: $s.py"
-    else
-      echo "  FAIL: $s.py"
-      cat "$OUT/$s.log"
-      FAILED=1
-    fi
-  done
+  if [[ "$PY_JOBS" -gt 0 ]]; then
+    # Bounded concurrency mode
+    RUNNING=0
+    PIDS=()
+    NAMES=()
+    for s in "${SCRIPTS[@]}"; do
+      bname="$(basename "$s" .py)"
+      "$PYTHON" -B -W error "$DIR/$s" >"$OUT/$bname.log" 2>&1 &
+      PIDS+=("$!")
+      NAMES+=("$s")
+      RUNNING=$((RUNNING + 1))
+      if [[ "$RUNNING" -ge "$PY_JOBS" ]]; then
+        if wait "${PIDS[0]}"; then
+          echo "  PASS: ${NAMES[0]}"
+        else
+          echo "  FAIL: ${NAMES[0]}"
+          cat "$OUT/$(basename "${NAMES[0]}" .py).log"
+          FAILED=1
+        fi
+        PIDS=("${PIDS[@]:1}")
+        NAMES=("${NAMES[@]:1}")
+        RUNNING=$((RUNNING - 1))
+      fi
+    done
+    for i in "${!PIDS[@]}"; do
+      if wait "${PIDS[$i]}"; then
+        echo "  PASS: ${NAMES[$i]}"
+      else
+        echo "  FAIL: ${NAMES[$i]}"
+        cat "$OUT/$(basename "${NAMES[$i]}" .py).log"
+        FAILED=1
+      fi
+    done
+  else
+    PIDS=()
+    for s in "${SCRIPTS[@]}"; do
+      bname="$(basename "$s" .py)"
+      "$PYTHON" -B -W error "$DIR/$s" >"$OUT/$bname.log" 2>&1 &
+      PIDS+=("$!")
+    done
+    for i in "${!SCRIPTS[@]}"; do
+      s="${SCRIPTS[$i]}"
+      bname="$(basename "$s" .py)"
+      if wait "${PIDS[$i]}"; then
+        echo "  PASS: $s"
+      else
+        echo "  FAIL: $s"
+        cat "$OUT/$bname.log"
+        FAILED=1
+      fi
+    done
+  fi
   if [[ "$FAILED" -ne 0 ]]; then
     echo "PYTHON CHECKS FAILED" >&2
     exit 1
   fi
-  PYTHON_RESULT="PASS (6 of 6 scripts, $((SECONDS / 60))m $((SECONDS % 60))s)"
+  PYTHON_RESULT="PASS (7 of 7 scripts, $((SECONDS / 60))m $((SECONDS % 60))s)"
 fi
 
 if [[ "$RUN_LEAN" -eq 1 ]]; then

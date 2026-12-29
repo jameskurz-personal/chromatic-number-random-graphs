@@ -1,99 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
-<title id="t">Phase diagram of the chromatic number of a random graph</title>
-<desc id="d">Schematic. Up to 2/ln n the chromatic number takes two values for every n. Between 2/ln n and 4/ln n it takes two values for some n and follows a normal law for others. From 4/ln n to 2/ln ln n it follows a normal law for every n. Above 2/ln ln n, the theory runs through p = 1/2 to the sufficient ceiling p_max = 0.503067: two-sided width exponent for every n and every phase x in [0, 1], Gaussian central limit theorem across (x_c(H), 1) for 2.86 &lt;= 2H &lt;= 13 (and (0.002, 1) for 2H &gt; 13) with x_c = 0.029054 at p = 1/2, and a packing kink in the colour-class profile at x_c(H).</desc>
-<rect width="1200" height="640" rx="10" fill="#ffffff"/>
-<polygon points="354.4,330.0 496.4,235.0 496.4,330.0" fill="#f2a600" fill-opacity=".20"/>
-<polygon points="496.4,330.0 638.3,235.0 712.7,235.0 712.7,140.0 638.3,140.0 496.4,235.0" fill="#ec4647" fill-opacity=".16"/>
-<polygon points="712.7,235.0 1125.0,235.0 1125.0,140.0 712.7,140.0" fill="#6a4ce2" fill-opacity=".15"/>
-<line x1="84.0" x2="638.3" y1="140" y2="140" stroke="#c9c9c9" stroke-width="1" stroke-dasharray="2 5"/>
-<text x="74.0" y="145.0" font-size="15" text-anchor="end" fill="#555555" font-weight="400">1/2</text>
-<line x1="84.0" x2="638.3" y1="235" y2="235" stroke="#c9c9c9" stroke-width="1" stroke-dasharray="2 5"/>
-<text x="74.0" y="240.0" font-size="15" text-anchor="end" fill="#555555" font-weight="400">1/4</text>
-<line x1="84.0" x2="638.3" y1="330" y2="330" stroke="#c9c9c9" stroke-width="1" stroke-dasharray="2 5"/>
-<text x="74.0" y="335.0" font-size="15" text-anchor="end" fill="#555555" font-weight="400">0</text>
-<line x1="84.0" x2="84.0" y1="92" y2="330" stroke="#191919" stroke-width="1"/>
-<line x1="354.4" x2="354.4" y1="92" y2="430" stroke="#191919" stroke-width="1.5"/>
-<line x1="496.4" x2="496.4" y1="92" y2="430" stroke="#191919" stroke-width="1.5"/>
-<line x1="712.7" x2="712.7" y1="92" y2="430" stroke="#191919" stroke-width="1.5"/>
-<line x1="910.0" x2="910.0" y1="92" y2="430" stroke="#7a7a7a" stroke-width="1.1" stroke-dasharray="3 4"/>
-<line x1="1125.0" x2="1125.0" y1="92" y2="430" stroke="#1c5fb0" stroke-width="1.4" stroke-dasharray="6 4"/>
-<polyline points="84.0,330.0 354.4,330.0" fill="none" stroke="#00b894" stroke-width="5" stroke-linejoin="round" />
-<polyline points="354.4,330.0 638.3,140.0 1125.0,140.0" fill="none" stroke="#c22f30" stroke-width="2.5" stroke-linejoin="round" />
-<polyline points="354.4,330.0 496.4,330.0 638.3,235.0 1125.0,235.0" fill="none" stroke="#1c5fb0" stroke-width="2.5" stroke-linejoin="round" />
-<text x="340.4" y="56.0" font-size="16" text-anchor="middle" fill="#191919" font-weight="700">cutoff A = 17</text>
-<text x="340.4" y="76.0" font-size="13" text-anchor="middle" fill="#555555" font-weight="400">two-point range ends</text>
-<text x="506.4" y="56.0" font-size="16" text-anchor="middle" fill="#191919" font-weight="700">cutoff A′ = 52</text>
-<text x="506.4" y="76.0" font-size="13" text-anchor="middle" fill="#555555" font-weight="400">normal law takes over</text>
-<text x="726.7" y="56.0" font-size="16" text-anchor="middle" fill="#191919" font-weight="700">crowding</text>
-<text x="726.7" y="76.0" font-size="13" text-anchor="middle" fill="#555555" font-weight="400">large sets overlap</text>
-<text x="910.0" y="56.0" font-size="15" text-anchor="middle" fill="#555555" font-weight="700">p* ≈ 0.1535</text>
-<text x="910.0" y="76.0" font-size="12" text-anchor="middle" fill="#666666" font-weight="400">Lean 4 scope limit</text>
-<text x="1105.0" y="56.0" font-size="16" text-anchor="middle" fill="#1c5fb0" font-weight="700">p_max ≈ 0.5031</text>
-<text x="1105.0" y="76.0" font-size="13" text-anchor="middle" fill="#1c5fb0" font-weight="400">past p = 1/2</text>
-<text x="98.0" y="164.0" font-size="14" text-anchor="start" fill="#555555" font-weight="400">Exponent of the width of χ:</text>
-<text x="98.0" y="182.0" font-size="14" text-anchor="start" fill="#555555" font-weight="400">largest and smallest value</text>
-<text x="98.0" y="200.0" font-size="14" text-anchor="start" fill="#555555" font-weight="400">over one cycle of n</text>
-<text x="219.2" y="316.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="400">bounded width</text>
-<text x="459.2" y="251.0" font-size="15" text-anchor="end" fill="#191919" font-weight="400">1/2 − 1/c</text>
-<text x="585.6" y="293.0" font-size="15" text-anchor="start" fill="#191919" font-weight="400">1/4 − 1/c</text>
-<text x="918.0" y="172.0" font-size="17" text-anchor="middle" fill="#191919" font-weight="700">½ max(x, 1 − x)</text>
-<text x="918.0" y="194.0" font-size="13" text-anchor="middle" fill="#555555" font-weight="400">two-sided width exponent for every n through p_max &gt; 1/2</text>
-<text x="918.0" y="213.0" font-size="13" text-anchor="middle" fill="#555555" font-weight="400">both G(n, p) and G(n, m), every phase x ∈ [0, 1]</text>
-<text x="74.0" y="397.0" font-size="20" text-anchor="end" fill="#191919" font-weight="400">χ</text>
-<rect x="87.0" y="358" width="264.4" height="68" rx="4" fill="#00b894" fill-opacity="0.16" stroke="#00b894" stroke-width="1.2" />
-<text x="219.2" y="388.0" font-size="16" text-anchor="middle" fill="#191919" font-weight="700">two values</text>
-<text x="219.2" y="406.0" font-size="14" text-anchor="middle" fill="#191919" font-weight="400">every n</text>
-<rect x="357.4" y="358" width="136.0" height="68" rx="4" fill="#f2a600" fill-opacity="0.16" stroke="#f2a600" stroke-width="1.2" />
-<text x="425.4" y="379.0" font-size="14" text-anchor="middle" fill="#191919" font-weight="700">two values or</text>
-<text x="425.4" y="397.0" font-size="14" text-anchor="middle" fill="#191919" font-weight="700">normal law,</text>
-<text x="425.4" y="415.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="400">depending on n</text>
-<rect x="499.4" y="358" width="210.3" height="68" rx="4" fill="#ec4647" fill-opacity="0.16" stroke="#ec4647" stroke-width="1.2" />
-<text x="604.5" y="388.0" font-size="16" text-anchor="middle" fill="#191919" font-weight="700">normal law</text>
-<text x="604.5" y="406.0" font-size="14" text-anchor="middle" fill="#191919" font-weight="400">every n</text>
-<rect x="715.7" y="358" width="134.0" height="68" rx="4" fill="#6a4ce2" fill-opacity="0.16" stroke="#6a4ce2" stroke-width="1.2" />
-<text x="782.7" y="379.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="400">p → 0:</text>
-<text x="782.7" y="397.0" font-size="14" text-anchor="middle" fill="#191919" font-weight="700">normal law</text>
-<text x="782.7" y="415.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="400">for 0 &lt; x &lt; 1</text>
-<rect x="855.7" y="358" width="266.3" height="68" rx="4" fill="#6a4ce2" fill-opacity="0.18" stroke="#6a4ce2" stroke-width="1.4" />
-<text x="988.8" y="378.0" font-size="13" text-anchor="middle" fill="#191919" font-weight="400">constant p ≤ p_max (incl. p = 1/2):</text>
-<text x="988.8" y="397.0" font-size="14" text-anchor="middle" fill="#191919" font-weight="700">normal on (x_c, 1) [2H≤13]</text>
-<text x="988.8" y="415.0" font-size="12" text-anchor="middle" fill="#333333" font-weight="400">(0.002, 1) [2H&gt;13]; kink at x_c</text>
-<text x="74.0" y="462.0" font-size="20" text-anchor="end" fill="#191919" font-weight="400">χ</text>
-<text x="74.0" y="482.0" font-size="12" text-anchor="end" fill="#555555" font-weight="400">equitable</text>
-<rect x="161.4" y="442" width="399.6" height="42" rx="4" fill="#257de0" fill-opacity="0.13" stroke="#257de0" stroke-width="1.2" />
-<text x="361.2" y="468.0" font-size="14" text-anchor="middle" fill="#191919" font-weight="400">two values, every n, up to C / ln n for any constant C</text>
-<line x1="84.0" x2="1152.0" y1="516" y2="516" stroke="#191919" stroke-width="1.5"/>
-<path d="M1150.0 511 l10 5 l-10 5z" fill="#191919"/>
-<line x1="84.0" x2="84.0" y1="511" y2="521" stroke="#191919" stroke-width="1.5"/>
-<text x="84.0" y="541.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="400">0</text>
-<line x1="158.4" x2="158.4" y1="511" y2="521" stroke="#191919" stroke-width="1.5"/>
-<text x="158.4" y="541.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="400">(ln n)²/n<tspan dy="-6" font-size="75%">2/3</tspan><tspan dy="6">&#8203;</tspan></text>
-<line x1="246.2" x2="246.2" y1="511" y2="521" stroke="#191919" stroke-width="1.5"/>
-<text x="246.2" y="541.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="400">1/√n</text>
-<line x1="354.4" x2="354.4" y1="511" y2="521" stroke="#191919" stroke-width="1.5"/>
-<text x="354.4" y="541.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="400">2/ln n</text>
-<line x1="496.4" x2="496.4" y1="511" y2="521" stroke="#191919" stroke-width="1.5"/>
-<text x="496.4" y="541.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="400">4/ln n</text>
-<line x1="638.3" x2="638.3" y1="511" y2="521" stroke="#191919" stroke-width="1.5"/>
-<text x="634.3" y="541.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="400">≫ 1/ln n</text>
-<line x1="712.7" x2="712.7" y1="511" y2="521" stroke="#191919" stroke-width="1.5"/>
-<text x="718.7" y="541.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="400">2/ln ln n</text>
-<line x1="910.0" x2="910.0" y1="511" y2="521" stroke="#191919" stroke-width="1.5"/>
-<text x="910.0" y="541.0" font-size="14" text-anchor="middle" fill="#555555" font-weight="400">p* ≈ 0.1535</text>
-<line x1="1070.0" x2="1070.0" y1="511" y2="521" stroke="#191919" stroke-width="1.5"/>
-<text x="1070.0" y="541.0" font-size="15" text-anchor="middle" fill="#191919" font-weight="700">1/2</text>
-<line x1="1125.0" x2="1125.0" y1="511" y2="521" stroke="#1c5fb0" stroke-width="1.5"/>
-<text x="1136.0" y="541.0" font-size="13" text-anchor="middle" fill="#1c5fb0" font-weight="400">0.503</text>
-<text x="1160.0" y="504.0" font-size="17" text-anchor="end" fill="#191919" font-weight="700">p</text>
-<path d="M89.0 560 v6 H241.2 v-6" fill="none" stroke="#555555" stroke-width="1"/>
-<text x="165.1" y="586.0" font-size="14" text-anchor="middle" fill="#555555" font-weight="400">earlier work</text>
-<path d="M251.2 560 v6 H349.4 v-6" fill="none" stroke="#555555" stroke-width="1"/>
-<text x="300.3" y="586.0" font-size="14" text-anchor="middle" fill="#555555" font-weight="400">Theorem 1.1</text>
-<path d="M359.4 560 v6 H491.4 v-6" fill="none" stroke="#555555" stroke-width="1"/>
-<text x="425.4" y="586.0" font-size="14" text-anchor="middle" fill="#555555" font-weight="400">Theorem 1.6</text>
-<path d="M501.4 560 v6 H707.7 v-6" fill="none" stroke="#555555" stroke-width="1"/>
-<text x="604.5" y="586.0" font-size="14" text-anchor="middle" fill="#555555" font-weight="400">Theorems 1.7, 1.11(b)</text>
-<path d="M717.7 560 v6 H1120.0 v-6" fill="none" stroke="#555555" stroke-width="1"/>
-<text x="918.8" y="586.0" font-size="14" text-anchor="middle" fill="#555555" font-weight="400">Theorems 1.9 to 1.13 &amp; Cor. 1.14 (Lean 4 to p*, interval-certified past 1/2)</text>
-<text x="600.0" y="622.0" font-size="13" text-anchor="middle" fill="#555555" font-weight="400">Schematic, not to scale. Between 2/ln n and 4/ln n and just above, p = c/ln n and the horizontal coordinate is linear in 1/c.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470">
+  <rect width="960" height="470" rx="10" fill="#ffffff"/>
+  <text x="84" y="30" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#183668">Four-Phase Diagram of the Chromatic Number Across (p, x) in (0, 1)^2</text>
+
+  <!-- Free background -->
+  <rect x="84" y="52" width="830" height="350" fill="#e8f3f8"/>
+  <!-- Saturated region -->
+  <polygon points="801.7,52.0 814.4,71.8 831.0,98.0 847.6,124.8 864.2,153.2 872.5,168.3 880.8,184.5 889.1,202.4 898.8,227.0 905.7,250.0 909.9,269.9 913.2,300.7 913.9,326.0 914.0,402.0 914.0,52.0" fill="#b7e4dc"/>
+  <!-- Packed region -->
+  <polygon points="84.0,402.0 250.0,401.9 333.0,401.1 416.0,398.1 499.0,391.8 582.0,382.7 651.9,372.7 665.0,370.5 706.5,363.1 748.0,354.2 801.7,339.8 831.0,329.2 872.5,309.1 898.8,297.6 901.5,297.3 905.7,297.8 909.9,300.9 913.2,313.2 913.9,329.7 914.0,402.0 914.0,402.0 913.9,329.7 913.2,313.2 909.9,300.9 905.7,298.0 901.5,297.6 898.8,298.1 889.1,302.6 872.5,314.8 851.8,334.4 831.0,360.2 814.4,384.1 801.7,402.0" fill="#fde4b2"/>
+  <!-- Jammed region -->
+  <polygon points="801.7,402.0 814.4,384.1 831.0,360.2 851.8,334.4 872.5,314.8 889.1,302.6 898.8,298.1 901.5,297.6 905.7,298.0 909.9,300.9 913.2,313.2 913.9,329.7 914.0,402.0" fill="#f6c7cc"/>
+
+  <!-- Horizontal gridlines -->
+  <line x1="84" y1="332.0" x2="914" y2="332.0" stroke="#cbd5e1" stroke-dasharray="3,4" stroke-width="1"/><line x1="84" y1="262.0" x2="914" y2="262.0" stroke="#cbd5e1" stroke-dasharray="3,4" stroke-width="1"/><line x1="84" y1="192.0" x2="914" y2="192.0" stroke="#cbd5e1" stroke-dasharray="3,4" stroke-width="1"/><line x1="84" y1="122.0" x2="914" y2="122.0" stroke="#cbd5e1" stroke-dasharray="3,4" stroke-width="1"/>
+
+  <!-- Landmark verticals -->
+  <line x1="499.0" y1="52" x2="499.0" y2="402" stroke="#183668" stroke-dasharray="5,4" stroke-width="1.3" opacity="0.7"/>
+  <line x1="651.9" y1="52" x2="651.9" y2="402" stroke="#6d28d9" stroke-dasharray="6,4" stroke-width="1.8"/>
+  <line x1="801.7" y1="52" x2="801.7" y2="402" stroke="#b2182b" stroke-dasharray="3,3" stroke-width="1.4"/>
+  <line x1="898.8" y1="52" x2="898.8" y2="402" stroke="#0f766e" stroke-dasharray="3,3" stroke-width="1.3"/>
+
+  <!-- Boundary curves -->
+  <polyline points="84.0,402.0 250.0,401.9 333.0,401.1 416.0,398.1 499.0,391.8 582.0,382.7 651.9,372.7 665.0,370.5 706.5,363.1 748.0,354.2 801.7,339.8 831.0,329.2 872.5,309.1 898.8,297.6 901.5,297.3 905.7,297.8 909.9,300.9 913.2,313.2 913.9,329.7 914.0,402.0" fill="none" stroke="#b4640e" stroke-width="2.4"/>
+  <polyline points="801.7,402.0 814.4,384.1 831.0,360.2 851.8,334.4 872.5,314.8 889.1,302.6 898.8,298.1 901.5,297.6 905.7,298.0 909.9,300.9 913.2,313.2 913.9,329.7 914.0,402.0" fill="none" stroke="#b2182b" stroke-width="2.2"/>
+  <polyline points="801.7,52.0 814.4,71.8 831.0,98.0 847.6,124.8 864.2,153.2 872.5,168.3 880.8,184.5 889.1,202.4 898.8,227.0 905.7,250.0 909.9,269.9 913.2,300.7 913.9,326.0 914.0,402.0" fill="none" stroke="#0f766e" stroke-width="2.4"/>
+
+  <!-- Plot border -->
+  <rect x="84" y="52" width="830" height="350" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- X-axis ticks & labels -->
+  <line x1="84.0" y1="402" x2="84.0" y2="408" stroke="#1e293b" stroke-width="1.2"/><text x="84.0" y="424" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1e293b">0</text><line x1="250.0" y1="402" x2="250.0" y2="408" stroke="#1e293b" stroke-width="1.2"/><text x="250.0" y="424" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1e293b">0.2</text><line x1="416.0" y1="402" x2="416.0" y2="408" stroke="#1e293b" stroke-width="1.2"/><text x="416.0" y="424" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1e293b">0.4</text><line x1="499.0" y1="402" x2="499.0" y2="408" stroke="#1e293b" stroke-width="1.2"/><text x="499.0" y="424" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1e293b">1/2</text><line x1="651.9" y1="402" x2="651.9" y2="408" stroke="#1e293b" stroke-width="1.2"/><text x="651.9" y="424" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1e293b">p1=0.684</text><line x1="801.7" y1="402" x2="801.7" y2="408" stroke="#1e293b" stroke-width="1.2"/><text x="801.7" y="424" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1e293b">1-e^-2</text><line x1="914.0" y1="402" x2="914.0" y2="408" stroke="#1e293b" stroke-width="1.2"/><text x="914.0" y="424" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1e293b">1</text>
+  <text x="499.0" y="458" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#1e293b">Edge density p in (0, 1)</text>
+
+  <!-- Y-axis ticks & labels -->
+  <line x1="78" y1="402.0" x2="84" y2="402.0" stroke="#1e293b" stroke-width="1.2"/><text x="73" y="406.0" text-anchor="end" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1e293b">0.0</text><line x1="78" y1="332.0" x2="84" y2="332.0" stroke="#1e293b" stroke-width="1.2"/><text x="73" y="336.0" text-anchor="end" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1e293b">0.2</text><line x1="78" y1="262.0" x2="84" y2="262.0" stroke="#1e293b" stroke-width="1.2"/><text x="73" y="266.0" text-anchor="end" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1e293b">0.4</text><line x1="78" y1="192.0" x2="84" y2="192.0" stroke="#1e293b" stroke-width="1.2"/><text x="73" y="196.0" text-anchor="end" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1e293b">0.6</text><line x1="78" y1="122.0" x2="84" y2="122.0" stroke="#1e293b" stroke-width="1.2"/><text x="73" y="126.0" text-anchor="end" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1e293b">0.8</text><line x1="78" y1="52.0" x2="84" y2="52.0" stroke="#1e293b" stroke-width="1.2"/><text x="73" y="56.0" text-anchor="end" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1e293b">1.0</text>
+  <text x="24" y="227.0" text-anchor="middle" transform="rotate(-90 24 227.0)" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#1e293b">Cycle phase x = ln(mu_a) / ln(n)</text>
+
+  <!-- Region labels -->
+  <text x="308.1" y="185.0" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#183668">FREE PHASE</text>
+  <text x="308.1" y="209.5" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1e3a8a">Unconstrained profile; all-n width &amp; CLT through p1</text>
+
+  <rect x="575.9" y="80.0" width="152" height="36" rx="5" fill="#ffffff" fill-opacity="0.92" stroke="#6d28d9" stroke-width="1"/>
+  <text x="651.9" y="95.0" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#5b21b6">p1 = 1 - e^(-400/347)</text>
+  <text x="651.9" y="110.0" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#5b21b6">100% (0,1) CLT + width</text>
+
+  <text x="714.8" y="386.2" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" fill="#92400e">PACKED</text>
+  <text x="573.7" y="372.2" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#92400e">x_c(H)</text>
+
+  <rect x="818.1" y="90.5" width="84" height="34" rx="4" fill="#ffffff" fill-opacity="0.9"/>
+  <text x="860.1" y="104.5" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#0f766e">SATURATED</text>
+  <text x="860.1" y="118.5" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="10" fill="#0f766e">exact χ + CLT</text>
+
+  <text x="793.6" y="167.5" text-anchor="end" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#0f766e">x = 2H</text>
+  <line x1="797.8" y1="164.7" x2="862.5" y2="164.7" stroke="#0f766e" stroke-width="1.2"/>
+
+  <rect x="835.2" y="351.2" width="68" height="30" rx="4" fill="#ffffff" fill-opacity="0.9"/>
+  <text x="869.2" y="364.2" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#991b1b">JAMMED</text>
+  <text x="869.2" y="376.2" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="10" fill="#991b1b">exact χ</text>
+
+  <text x="793.6" y="318.0" text-anchor="end" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#991b1b">x_-(H)</text>
+  <line x1="797.8" y1="315.2" x2="864.2" y2="315.2" stroke="#991b1b" stroke-width="1.2"/>
+
+  <text x="893.2" y="44" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11" font-weight="700" fill="#0f766e">1-e^-4</text>
 </svg>

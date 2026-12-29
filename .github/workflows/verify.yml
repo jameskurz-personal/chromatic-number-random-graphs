@@ -33,9 +33,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install mpmath for interval-arithmetic certificate
-        run: python3 -m pip install --quiet mpmath
-      - name: Six deterministic checks
+      - name: Install mpmath and numpy for interval-arithmetic certificates
+        run: python3 -m pip install --quiet mpmath numpy
+      - name: Seven deterministic checks
         run: ./verify_all.sh --python-only
 
   lean-build:
@@ -48,7 +48,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Fingerprint of the sources
         id: sources
-        run: echo "key=lean-${{ hashFiles('lean/lean-toolchain', 'lean/lakefile.toml', 'lean/lake-manifest.json', 'lean/*.lean', 'lean/ChiGnpE2E/*.lean', 'lean/ChiGnpPHalf/*.lean') }}" >> "$GITHUB_OUTPUT"
+        run: echo "key=lean-${{ hashFiles('lean/lean-toolchain', 'lean/lakefile.toml', 'lean/lake-manifest.json', 'lean/*.lean', 'lean/ChiGnpE2E/*.lean', 'lean/ChiGnpPHalf/*.lean', 'lean/ChiGnp/*.lean') }}" >> "$GITHUB_OUTPUT"
       - name: Free disk space
         run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
       - name: Install elan
