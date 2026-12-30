@@ -18,7 +18,7 @@ if not __debug__:
 
 
 def _bit_count(x):
-    return _bit_count(x) if hasattr(x, 'bit_count') else bin(x).count('1')
+    return x.bit_count() if hasattr(x, 'bit_count') else bin(x).count('1')
 
 
 def bits(mask):
