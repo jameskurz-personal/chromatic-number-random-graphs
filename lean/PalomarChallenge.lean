@@ -16,22 +16,25 @@ public import Mathlib.Order.Filter.AtTopBot.Basic
 public import Mathlib.Topology.MetricSpace.Basic
 
 /-!
-# Sharp Concentration of `χ(G(n, p))` and `χ(G(n, m))` up to `p = 2 / ln n` — Palomar Challenge
+# Sharp Concentration and Gaussian Fluctuations of `χ(G(n, p))` and `χ(G(n, m))`: Palomar Challenge
 
 Author: James Kurz (`james.kurz@gmail.com`, ORCID: `0009-0005-1784-7675`), Independent Researcher.
 
-Standalone Mathlib-only challenge specification for 78 flagship theorems of `ChiGnpE2E` (v4.0) on
-native `SimpleGraph (Fin n)`, `SimpleGraph.chromaticNumber`, and `equitableChromaticNumber`.
+Standalone Mathlib-only challenge specification for 86 declarations of `ChiGnpE2E` on native
+`SimpleGraph (Fin n)`, `SimpleGraph.chromaticNumber`, and `equitableChromaticNumber`
+(84 corresponding to numbered results in Theorems 1.1--1.12 and Corollaries 1.2, 1.17, 1.18,
+plus 2 auxiliary statements).
 
-Coverage: Theorems 1.1(a)–(c), Corollary 1.2, Theorems 1.3(1)–(4), 1.4(a)–(c), 1.5(1)–(2),
-Theorem 1.6(a) for supply `μ ≤ √n / (ln n) ^ 4` and for `μ > n / (ln n) ^ 50`, Theorem 1.6(b) in full
-(`A < 17`, `A = 17`, `A > 17`, `p = 2 / ln n` and natural density one), Theorem 1.7(a)–(c) and
-Theorem 1.8, and Theorems 1.9–1.12 for `G(n, p)` and `G(n, ⌊p N⌋)` on the whole strip
-`4 + A' ln ln n / ln n ≤ p ln n`, `p ≤ 1 - e^{-1/6}`, `A' > 52` (Theorem 1.9 for `G(n, p)`, as in the paper).
-Not covered: Theorem 1.6(a) in the middle band `√n / (ln n) ^ 4 < μ ≤ n / (ln n) ^ 50`,
-Theorem 1.6(c), the clause of Theorem 1.7(a) that both width exponents are attained, and the
-natural-density clause of Theorem 1.7(b). The three `main_thm_1_6b_width_*` statements concern the
-deterministic width `σ_n` only. The other statements for Theorem 1.6(b) concern `χ`.
+Coverage: Theorems 1.1(a)--(c), Corollary 1.2, Theorems 1.3(1)--(4), 1.4(a)--(c), 1.5(1)--(2)
+(within the two explicit colour-count ranges noted in Section 23.1), Theorem 1.6(a) in full,
+Theorem 1.6(b) in full (`A < 17`, `A = 17`, `A > 17`, `p = 2 / ln n`, and natural density one),
+Theorem 1.6(c), Theorem 1.7(a)--(c) (including attainment of both width exponents and the
+natural-density clause of 1.7(b)), Theorem 1.8, Theorems 1.9--1.12 for `G(n, p)` and
+`G(n, ⌊p N⌋)` on the strip `4 + A' ln ln n / ln n ≤ p ln n`, `p ≤ 1 - e^{-1/6}`, `A' > 52`
+(Theorem 1.9 for `G(n, p)`, as in the paper), and Corollaries 1.17--1.18 (declared under their
+earlier names `main_cor_1_13_all_sequences_up_to_4` and `main_cor_1_14_ordinary_vs_equitable`).
+The three `main_thm_1_6b_width_*` statements concern the deterministic width `σ_n` only;
+the other statements for Theorem 1.6(b) concern `χ`.
 -/
 
 @[expose] public section
@@ -881,7 +884,7 @@ theorem main_thm_1_9_comparison (c K₀ ε : ℝ) (hc : 0 < c) (hK₀ : 0 < K₀
 
 /-! #### Theorem 1.10: the width of `χ` at every `n`, exponent `ϖ_n` -/
 
-/-- **Theorem 1.10, lower bound (11).** For every `n` large and uniformly in `y`, both models. Here
+/-- **Theorem 1.10, lower bound (14).** For every `n` large and uniformly in `y`, both models. Here
 `ϖ_n = ½ max(min(x_n, 2 - 2 h_n - x_n), 1 - 2 h_n - x_n)` with `h_n = 2H / log n`. -/
 theorem main_thm_1_10_width_lower {A' : ℝ} (hA : 52 < A') (p : ℕ → ℝ) (hp : InStrip A' p) {ε δ : ℝ}
     (hε : 0 < ε) (hδ : 0 < δ) :
@@ -891,7 +894,7 @@ theorem main_thm_1_10_width_lower {A' : ℝ} (hA : 52 < A') (p : ℕ → ℝ) (h
       gnmProb n (Nat.floor (p n * (n.choose 2 : ℝ))) (fun G => y ≤ (G.chromaticNumber.toNat : ℝ) ∧
         (G.chromaticNumber.toNat : ℝ) ≤ y + (n : ℝ) ^ (widthExp n (p n) - ε)) ≤ δ := by sorry
 
-/-- **Theorem 1.10, upper bound (12).** If `p → 0`, there are reals `z_n`, the same for both models, with
+/-- **Theorem 1.10, upper bound (15).** If `p → 0`, there are reals `z_n`, the same for both models, with
 `P(|χ - z_n| > n^{ϖ_n + ε}) → 0`. -/
 theorem main_thm_1_10_width_upper {A' : ℝ} (hA : 52 < A') (p : ℕ → ℝ) (hp : InStrip A' p)
     (h0 : Tendsto p atTop (nhds 0)) : ∃ z : ℕ → ℝ, WidthUpper p z := by sorry
@@ -926,14 +929,14 @@ theorem main_thm_1_11c_bounded {A' : ℝ} (hA : 52 < A') (p : ℕ → ℝ) (hp :
 /-! #### Theorem 1.12: crowding at the ends of a cycle -/
 
 /-- **Theorem 1.12(a).** Let `p → 0` and `p ≥ c / log log n` for a fixed `c > 0`. With `z_n` the zero of `E_p[𝔉_z]`, the
-centred matching sum and the centred chromatic number collapse in the window (15), in both models. -/
+centred matching sum and the centred chromatic number collapse in the window (18), in both models. -/
 theorem main_thm_1_12a_collapse (p : ℕ → ℝ) (h0 : Tendsto p atTop (nhds 0)) {c : ℝ} (hc : 0 < c)
     (hcor : ∀ᶠ n : ℕ in atTop, c / Real.log (Real.log (n : ℝ)) ≤ p n) :
     ∃ z : ℕ → ℝ, IsCentre p z ∧
       ∀ φ u : ℕ → ℕ, Tendsto φ atTop atTop → CrowdWindow p φ u → Collapse p φ z := by sorry
 
 /-- **Theorem 1.12(b).** Let `p = c₀ / log log n` with fixed `c₀ ≥ 2`. There is an infinite sequence of integers along
-which the window (15) holds with `u = α₊`; along it `𝔉_{z_n}` and `χ` collapse on their scales in both models, and
+which the window (18) holds with `u = α₊`; along it `𝔉_{z_n}` and `χ` collapse on their scales in both models, and
 `P((χ - z_n) / σ_tot ≤ 1)` does not converge to `Φ(1)` in either model. -/
 theorem main_thm_1_12b_crowding {c₀ : ℝ} (hc : 2 ≤ c₀) :
     let p : ℕ → ℝ := fun n => c₀ / Real.log (Real.log (n : ℝ))
@@ -961,7 +964,7 @@ theorem main_thm_1_12_threshold_two {c₀ : ℝ} (hc : 0 < c₀) :
 
 /-- **One centre for Theorems 1.10-1.12.** For every density sequence in the strip there is one sequence `z_n`
 that has all the stated properties in both models: it is the zero of `E_p[𝔉_z]` wherever `p ≥ c / log log n`, and it
-serves in the upper bound (12), in all three normal limits, and in the collapse. -/
+serves in the upper bound (15), in all three normal limits, and in the collapse. -/
 theorem main_thm_1_10_to_1_12_common_centre {A' : ℝ} (hA : 52 < A') (p : ℕ → ℝ) (hp : InStrip A' p) :
     ∃ z : ℕ → ℝ, IsCentre p z ∧
       (Tendsto p atTop (nhds 0) → WidthUpper p z) ∧

@@ -1,7 +1,7 @@
-# Runs the same scripts that a reader runs locally.
+# Runs the same verification scripts that a reader runs locally.
 #
-#   python      Deterministic Python + outward-rounded interval certificates (all-p v6.2 & v7.0 included)
-#   lean-fast   Fast kernel build & axiom check of ChiGnp all-p phase diagram + v6.2 & v7.0 analytic bounds
+#   python      Paper I deterministic Python + outward-rounded interval certificates (7 scripts)
+#   lean-fast   Fast kernel build & axiom check of ChiGnp analytic modules
 #   lean-build  Full Gates 1 and 2 (`lake exe cache get`, hygiene, `lake build --wfail`)
 #   lean-audit  Full Gates 1 to 5 (kernel replay, Audit, AxiomSweep, KernelCompare)
 name: Verify
@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   python:
-    name: Python & interval certificates
+    name: Paper I Python & interval certificates
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -31,11 +31,11 @@ jobs:
           python-version: "3.12"
       - name: Install mpmath and numpy
         run: python3 -m pip install --quiet mpmath==1.3.0 numpy==2.0.2
-      - name: Run all deterministic checks and certificate replays
+      - name: Run all 7 Paper I deterministic checks
         run: ./verify_all.sh --python-only
 
   lean-fast:
-    name: Lean fast all-p, v6.2 & v7.0 check
+    name: Lean fast analytic-core check
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -56,7 +56,7 @@ jobs:
       - name: Fetch Mathlib prebuilt cache
         working-directory: lean
         run: lake exe cache get
-      - name: Build and audit ChiGnp all-p, v6.2 & v7.0 targets
+      - name: Build and audit ChiGnp analytic targets
         run: ./verify_all.sh --lean-fast
 
   lean-build:

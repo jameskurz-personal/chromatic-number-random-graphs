@@ -9,7 +9,7 @@ public import ChiGnpPHalf.PackedUpperWidth
 public import ChiGnpPHalf.EquitableAndCentre
 
 /-!
-# `ChiGnpPHalf`: Stage-2 Lean 4.37.0 Core for the `p ≤ 1 - e^{-100/143}` Chromatic Number Breakthrough
+# `ChiGnpPHalf`: Lean 4.37.0 Analytic Core for `p ≤ 1 - e^{-100/143}`
 
 Re-exports all seven kernel-verified modules:
 - `ChiGnpPHalf.PackingPhase`

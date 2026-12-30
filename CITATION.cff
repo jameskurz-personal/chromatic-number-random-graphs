@@ -1,8 +1,8 @@
 cff-version: 1.2.0
-message: "If you use this manuscript, Lean 4 formalization, or verification scripts, please cite this work as below. Code and Lean files are licensed under MIT; manuscript text, PDF, figures, and documentation are licensed under CC BY 4.0 (see LICENSE and paper/LICENSE.md)."
+message: "If you use this manuscript, Lean 4 formalisation, or verification scripts, please cite this work as below. Code and Lean files are licensed under MIT; manuscript text, PDF, figures, and documentation are licensed under CC BY 4.0 (see LICENSE and paper/LICENSE.md)."
 type: software
-title: "Fluctuations, Phase Transitions, and Limit Laws for the Chromatic Number of Random Graphs"
-version: "7.0.0"
+title: "Sharp Concentration and Gaussian Fluctuations of the Chromatic Number of Random Graphs"
+version: "8.0.0"
 date-released: "2026-12-30"
 doi: "10.5281/zenodo.25644192"
 authors:
@@ -12,27 +12,39 @@ authors:
     email: "james.kurz@gmail.com"
     orcid: "https://orcid.org/0009-0005-1784-7675"
 abstract: >-
-  Fluctuation scales, phase transitions, and normal limit laws for the
-  chromatic number of the binomial random graph G(n, p) and the uniform random
-  graph G(n, m). The monograph treats sparse concentration thresholds,
-  equitable two-point concentration, normal limits across all four dense phase
-  interiors (free, packed, saturated, and jammed) in both models, the
-  Lambert-W Galton-Watson tree-martingale CLT at bounded collision degree up
-  to d0 <= e, the diverging-collision-degree wrap CLT, and the critical
-  density p = 1 - e^{-2} together with the high-density phase boundaries
-  (explicitly leaving open the limit law for finite collision degree D > e
-  and inside narrow zero-score boundary strips). Includes a 24-page Reader's
-  Edition, Lean 4.37.0 formalizations, and deterministic interval-arithmetic
-  certificates.
+  Concentration width and limit laws for the chromatic number of G(n, p) and
+  G(n, m) for p <= p_max = 1 - e^{-100/143} (approximately 0.503, including
+  p = 1/2). Establishes two-point concentration up to 2/ln n (critical window
+  A = 17), full-sequence normality from 4/ln n (critical window A' = 52)
+  through 2/ln ln n, all-n matching fluctuation widths up to p_max, and
+  Gaussian limit laws at every interior cycle phase (0, 1), on both sides of
+  the unique packing transition x_c(H) and at x_c(H) itself, for every fixed
+  p <= p_max in both models, alongside universal class-size profile
+  concentration and equitable colouring separation. Includes 86 Lean 4.37.0
+  kernel-checked declarations (PalomarChallenge.lean) up to p_* = 1 - e^{-1/6},
+  analytic Lean cores, and deterministic outward-rounded interval certificates.
 keywords:
+  - probabilistic combinatorics
   - random graphs
   - chromatic number
-  - concentration
   - central limit theorem
-  - phase transitions
+  - concentration inequalities
   - independent set packing
-  - Lambert-W recursion
   - equitable colouring
   - Lean 4
 repository-code: "https://github.com/jameskurz-personal/chromatic-number-random-graphs"
+url: "https://hexagonmath.org/2612.08071"
 license: "MIT"
+preferred-citation:
+  type: article
+  title: "Sharp Concentration and Gaussian Fluctuations of the Chromatic Number of Random Graphs"
+  version: "8.0.0"
+  doi: "10.5281/zenodo.25644192"
+  url: "https://hexagonmath.org/2612.08071"
+  authors:
+    - family-names: "Kurz"
+      given-names: "James"
+      affiliation: "Independent Researcher"
+      email: "james.kurz@gmail.com"
+      orcid: "https://orcid.org/0009-0005-1784-7675"
+  year: 2026
