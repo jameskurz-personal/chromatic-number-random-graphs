@@ -7,16 +7,17 @@ usage() {
 Usage: ./verify_all.sh [--python-only | --lean-fast | --lean-only] [Lean options]
 
 Part 1  Deterministic Python checks and outward-rounded interval-arithmetic
-        certificates (scripts/ + verify/, including the v6.2 all-p certificate).
-        Takes roughly 1-2 minutes on a standard laptop.
+        certificates (scripts/ + verify/, including the v6.2 all-p certificate
+        and the v7.0 jammed and boundary suites).
+        Takes roughly 2-3 minutes on a standard laptop.
 Part 2  Lean 4.37.0 verification:
           --lean-fast   Fetches the Mathlib cache and builds, replays and
-                        checks the named axioms for four ChiGnp targets.
+                        checks the named axioms for six ChiGnp targets.
           --lean-only   Runs the full five-gate Lean audit across all modules
                         (plan for several hours from a cold build).
 
   --python-only   Run Part 1 only (all Python + interval-arithmetic checks).
-  --lean-fast     Run fast Lean 4 verification of ChiGnp all-p & v6.2 modules.
+  --lean-fast     Run fast Lean 4 verification of ChiGnp all-p, v6.2 & v7.0 modules.
   --lean-only     Run the complete 5-gate Lean 4 verification only.
   --help          Show this text.
 
@@ -97,6 +98,8 @@ if [[ "$RUN_PYTHON" -eq 1 ]]; then
     "scripts/verify_v3_phase_transition.py"
     "scripts/verify_v4_corridor.py"
     "scripts/verify_p_half_ball.py"
+    "scripts/verify_v7_jammed.py"
+    "scripts/verify_v7_boundaries.py"
     "verify/verify_v6_intervals.py"
     "verify/verify_v61_100d_iv.py"
     "verify/verify_v62_allp_iv.py"
@@ -156,7 +159,7 @@ fi
 
 if [[ "$RUN_LEAN" -eq 1 && "$LEAN_FAST" -eq 1 ]]; then
   echo
-  echo "=== Part 2 (Fast): Lean 4 all-p phase diagram & v6.2 bounds"
+  echo "=== Part 2 (Fast): Lean 4 all-p phase diagram, v6.2 & v7.0 bounds"
   LEAN_START=$SECONDS
   export PATH="$HOME/.elan/bin:$PATH"
   (
@@ -164,31 +167,36 @@ if [[ "$RUN_LEAN" -eq 1 && "$LEAN_FAST" -eq 1 ]]; then
     tmp="$(mktemp -d)"
     trap 'rm -rf "$tmp"' EXIT
     lake exe cache get
-    targets=(ChiGnp.PhaseDiagramAllP ChiGnp.Audit ChiGnp.V62AllPBounds ChiGnp.V62Audit)
+    targets=(ChiGnp.PhaseDiagramAllP ChiGnp.Audit ChiGnp.V62AllPBounds ChiGnp.V62Audit ChiGnp.V7BoundaryBounds ChiGnp.V7Audit)
     lake build --wfail "${targets[@]}"
     lake env leanchecker -v "${targets[@]}" 2>&1 | tee "$tmp/replay"
     for target in "${targets[@]}"; do
       grep -Fxq "replaying $target" "$tmp/replay" || { echo "Missing replay of $target" >&2; exit 1; }
     done
-    for file in ChiGnp/Audit.lean ChiGnp/V62Audit.lean; do
+    for file in ChiGnp/Audit.lean ChiGnp/V62Audit.lean ChiGnp/V7Audit.lean; do
       lake env lean "$file" | tee -a "$tmp/answers"
     done
     "$PYTHON" -I - "$tmp/answers" <<'PYTHON'
 import pathlib, re, sys
 want = set()
-for f in ("ChiGnp/Audit.lean", "ChiGnp/V62Audit.lean"):
-    want.update(re.findall(r"^#print axioms (\S+)", pathlib.Path(f).read_text(), re.M))
-want = {n if "." in n else "ChiGnp.V62AllPBounds." + n for n in want}
+prefix_map = {
+    "ChiGnp/Audit.lean": "",
+    "ChiGnp/V62Audit.lean": "ChiGnp.V62AllPBounds.",
+    "ChiGnp/V7Audit.lean": "ChiGnp.V7BoundaryBounds.",
+}
+for f, pref in prefix_map.items():
+    for n in re.findall(r"^#print axioms (\S+)", pathlib.Path(f).read_text(), re.M):
+        want.add(n if "." in n else pref + n)
 got = set()
 for name, deps in re.findall(r"'(\S+)'\s+depends\s+on\s+axioms:\s*\[([^\]]*)\]", pathlib.Path(sys.argv[1]).read_text()):
     if set(map(str.strip, deps.split(","))) - {"propext", "Classical.choice", "Quot.sound"}:
         sys.exit("Unexpected axiom for " + name)
     got.add(name)
-if len(want) != 65 or got != want:
-    sys.exit("Fast audit requires 65 matching reports")
+if len(want) != 88 or got != want:
+    sys.exit(f"Fast audit requires 88 matching reports (got {len(got)}/{len(want)})")
 PYTHON
   )
-  LEAN_RESULT="PASS (fast all-p + v6.2 build & axiom audit, $(((SECONDS - LEAN_START) / 60))m $(((SECONDS - LEAN_START) % 60))s)"
+  LEAN_RESULT="PASS (fast all-p + v6.2 + v7.0 build & axiom audit, $(((SECONDS - LEAN_START) / 60))m $(((SECONDS - LEAN_START) % 60))s)"
 elif [[ "$RUN_LEAN" -eq 1 ]]; then
   echo
   echo "=== Part 2: Full Lean 4 proof audit"

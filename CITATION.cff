@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this manuscript, Lean 4 formalization, or verification scripts, please cite this work as below. Code and Lean files are licensed under MIT; manuscript text, PDF, figures, and documentation are licensed under CC BY 4.0 (see LICENSE and paper/LICENSE.md)."
 type: software
-title: "The Chromatic Number of Random Graphs: Fluctuations, Normal Limits, and the Complete Phase Diagram"
-version: "6.2.0"
-date-released: "2026-12-29"
+title: "Fluctuations, Phase Transitions, and Limit Laws for the Chromatic Number of Random Graphs"
+version: "7.0.0"
+date-released: "2026-12-30"
 doi: "10.5281/zenodo.25644192"
 authors:
   - family-names: "Kurz"
@@ -12,12 +12,18 @@ authors:
     email: "james.kurz@gmail.com"
     orcid: "https://orcid.org/0009-0005-1784-7675"
 abstract: >-
-  Fluctuation widths and normal limits for the chromatic number of random
-  graphs with independent edges or a fixed edge count. The paper treats
-  sparse transitions and compact phase interiors at fixed density. It
-  gives normal limits in the packed, free and saturated interiors and a
-  width exponent in the jammed interior. The repository includes selected
-  Lean 4 proofs and interval certificates.
+  Fluctuation scales, phase transitions, and normal limit laws for the
+  chromatic number of the binomial random graph G(n, p) and the uniform random
+  graph G(n, m). The monograph treats sparse concentration thresholds,
+  equitable two-point concentration, normal limits across all four dense phase
+  interiors (free, packed, saturated, and jammed) in both models, the
+  Lambert-W Galton-Watson tree-martingale CLT at bounded collision degree up
+  to d0 <= e, the diverging-collision-degree wrap CLT, and the critical
+  density p = 1 - e^{-2} together with the high-density phase boundaries
+  (explicitly leaving open the limit law for finite collision degree D > e
+  and inside narrow zero-score boundary strips). Includes a 24-page Reader's
+  Edition, Lean 4.37.0 formalizations, and deterministic interval-arithmetic
+  certificates.
 keywords:
   - random graphs
   - chromatic number
@@ -25,6 +31,7 @@ keywords:
   - central limit theorem
   - phase transitions
   - independent set packing
+  - Lambert-W recursion
   - equitable colouring
   - Lean 4
 repository-code: "https://github.com/jameskurz-personal/chromatic-number-random-graphs"

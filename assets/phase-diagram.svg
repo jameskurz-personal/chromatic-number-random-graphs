@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 490" width="960" height="490">
   <rect width="960" height="490" rx="10" fill="#ffffff"/>
-  <text x="84" y="28" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#183668">Complete Four-Phase Diagram of the Chromatic Number Across (p, x) in (0, 1)^2</text>
-  <text x="84" y="45" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" fill="#475569">Fixed densities, compact phase interiors. Normal limits in the free, packed and saturated regions.</text>
+  <text x="84" y="28" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#183668">Four-Phase Diagram of the Chromatic Number Across (p, x) in (0, 1)^2</text>
+  <text x="84" y="45" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" fill="#475569">Fixed densities, compact phase interiors. Normal limits in all four regions (free, packed, saturated, jammed) and boundary windows.</text>
 
   <!-- Free background -->
   <rect x="84" y="58" width="830" height="350" fill="#e8f3f8"/>
@@ -65,7 +65,7 @@
   <text x="585" y="376" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#92400e">x_c(H)</text>
 
   <!-- Left endpoint callout -->
-  <text x="368" y="451" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.8" font-weight="600" fill="#5b21b6">Purple bottom edge (p &lt;= p1): full left-endpoint CLT for every x_n -&gt; 0</text>
+  <text x="368" y="451" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.8" font-weight="600" fill="#5b21b6">Endpoints (v7.0): left CLT for p &lt;= p1 &amp; jammed; Lambert-W (D &lt;= e) &amp; diverging-D wrap CLT; critical A=1</text>
 
   <!-- Saturated label -->
   <rect x="814" y="88" width="93" height="44" rx="4" fill="#ffffff" fill-opacity="0.92" stroke="#0f766e" stroke-width="0.8"/>
@@ -79,8 +79,8 @@
   <!-- Jammed label -->
   <rect x="818" y="346" width="90" height="44" rx="4" fill="#ffffff" fill-opacity="0.92" stroke="#b2182b" stroke-width="0.8"/>
   <text x="863" y="361" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#991b1b">JAMMED</text>
-  <text x="863" y="374" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="9.5" fill="#991b1b">exact chi (G(n,p))</text>
-  <text x="863" y="386" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="9.2" fill="#991b1b">exponent (1-x)/2</text>
+  <text x="863" y="374" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="9.5" fill="#991b1b">exact chi + CLT</text>
+  <text x="863" y="386" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="9.2" fill="#991b1b">G(n,p) &amp; G(n,m)</text>
 
   <text x="793.6" y="324.0" text-anchor="end" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#991b1b">x_-(H)</text>
   <line x1="797.8" y1="321.2" x2="864.2" y2="321.2" stroke="#991b1b" stroke-width="1.2"/>

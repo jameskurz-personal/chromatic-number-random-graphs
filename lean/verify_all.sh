@@ -375,6 +375,11 @@ if [[ -f "ChiGnp/V62Audit.lean" ]]; then
   run_logged print_axioms_ChiGnpV62.log lake env lean ChiGnp/V62Audit.lean || die "ChiGnp/V62Audit.lean failed"
   cat "$LOGS/print_axioms_ChiGnpV62.log" >> "$LOGS/print_axioms.log"
 fi
+if [[ -f "ChiGnp/V7Audit.lean" ]]; then
+  AUDIT_FILES+=("ChiGnp/V7Audit.lean")
+  run_logged print_axioms_ChiGnpV7.log lake env lean ChiGnp/V7Audit.lean || die "ChiGnp/V7Audit.lean failed"
+  cat "$LOGS/print_axioms_ChiGnpV7.log" >> "$LOGS/print_axioms.log"
+fi
 run_logged axiom_sweep.log lake env lean --run tools/AxiomSweep.lean ChiGnpE2E ChiGnpPHalf ChiGnp PalomarSolution Audit || die "axiom sweep failed"
 python3 -I - "$LOGS" "$CONFIG" "$MODULE_COUNT" "${AUDIT_FILES[@]}" <<'PY' || die "axiom audit failed"
 import json, pathlib, re, sys

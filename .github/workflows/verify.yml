@@ -1,7 +1,7 @@
 # Runs the same scripts that a reader runs locally.
 #
-#   python      Deterministic Python + outward-rounded interval certificates (all-p v6.2 included)
-#   lean-fast   Fast kernel build & axiom check of ChiGnp all-p phase diagram + v6.2 analytic bounds
+#   python      Deterministic Python + outward-rounded interval certificates (all-p v6.2 & v7.0 included)
+#   lean-fast   Fast kernel build & axiom check of ChiGnp all-p phase diagram + v6.2 & v7.0 analytic bounds
 #   lean-build  Full Gates 1 and 2 (`lake exe cache get`, hygiene, `lake build --wfail`)
 #   lean-audit  Full Gates 1 to 5 (kernel replay, Audit, AxiomSweep, KernelCompare)
 name: Verify
@@ -35,16 +35,28 @@ jobs:
         run: ./verify_all.sh --python-only
 
   lean-fast:
-    name: Lean fast all-p & v6.2 check
+    name: Lean fast all-p, v6.2 & v7.0 check
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - name: Fingerprint fast Lean sources
+        id: fast_sources
+        run: echo "key=lean-fast-${{ hashFiles('lean/lean-toolchain', 'lean/lakefile.toml', 'lean/lake-manifest.json', 'lean/ChiGnp/*.lean') }}" >> "$GITHUB_OUTPUT"
       - name: Install elan
         run: |
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Build and audit ChiGnp all-p & v6.2 targets
+      - name: Restore fast Lean build cache
+        uses: actions/cache@v4
+        with:
+          path: lean/.lake/build
+          key: ${{ steps.fast_sources.outputs.key }}
+          restore-keys: lean-fast-
+      - name: Fetch Mathlib prebuilt cache
+        working-directory: lean
+        run: lake exe cache get
+      - name: Build and audit ChiGnp all-p, v6.2 & v7.0 targets
         run: ./verify_all.sh --lean-fast
 
   lean-build:
