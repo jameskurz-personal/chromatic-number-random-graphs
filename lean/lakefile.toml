@@ -23,4 +23,16 @@ name = "PalomarChallenge"
 name = "PalomarSolution"
 
 [[lean_lib]]
+name = "PalomarChallengeSparse"
+
+[[lean_lib]]
+name = "PalomarSolutionSparse"
+
+[[lean_lib]]
+name = "PalomarChallengeDense"
+
+[[lean_lib]]
+name = "PalomarSolutionDense"
+
+[[lean_lib]]
 name = "Audit"

@@ -34,17 +34,19 @@ partial def axiomsOf (env : Environment) (roots : Array Name) : NameSet := Id.ru
 def main (args : List String) : IO Unit := do
   initSearchPath (← findSysroot)
   let j ← IO.ofExcept <| Json.parse (← IO.FS.readFile args.head!)
+  let chMod := (← IO.ofExcept <| j.getObjValAs? String "challenge_module").toName
+  let solMod := (← IO.ofExcept <| j.getObjValAs? String "solution_module").toName
   let thms ← IO.ofExcept <| j.getObjValAs? (Array String) "theorem_names"
   let perm ← IO.ofExcept <| j.getObjValAs? (Array String) "permitted_axioms"
   let permitted := perm.toList.map String.toName
-  let envC ← importModules #[{ module := `PalomarChallenge }] {}
-  let envS ← importModules #[{ module := `PalomarSolution }] {}
+  let envC ← importModules #[{ module := chMod }] {}
+  let envS ← importModules #[{ module := solMod }] {}
   let mut bad : Array String := #[]
   for (m, _) in envC.header.moduleNames.zip envC.header.moduleData do
-    if m.getRoot == `ChiGnpE2E || m == `PalomarSolution then bad := bad.push s!"challenge imports {m}"
-  if envS.header.moduleNames.contains `PalomarChallenge then bad := bad.push "solution imports the challenge"
-  let nC ← localNames envC `PalomarChallenge
-  let nS ← localNames envS `PalomarSolution
+    if m.getRoot == `ChiGnpE2E || m == solMod then bad := bad.push s!"challenge imports {m}"
+  if envS.header.moduleNames.contains chMod then bad := bad.push "solution imports the challenge"
+  let nC ← localNames envC chMod
+  let nS ← localNames envS solMod
   let sC : NameSet := nC.foldl (·.insert ·) {}
   let sS : NameSet := nS.foldl (·.insert ·) {}
   let onlyC := nC.filter (!sS.contains ·); let onlyS := nS.filter (!sC.contains ·)

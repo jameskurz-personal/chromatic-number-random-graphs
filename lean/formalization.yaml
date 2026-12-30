@@ -20,8 +20,13 @@ project:
     V7BoundaryBounds (660 lines, 23 audited theorems) for companion Paper II
     (chromatic-number-dense-random-graphs). The package has 239 library and audit Lean files with
     288,233 lines (241 Lean files and 288,391 lines including the 2 standalone runners in lean/tools/;
-    4,498 audited theorems), including the Mathlib-only specification PalomarChallenge.lean (1,180
-    lines, 108 explicit definitions, 86 intentional theorem stubs discharged by PalomarSolution.lean).
+    4,498 audited theorems), including the Mathlib-only specification PalomarChallenge.lean (1,183
+    lines, 108 explicit definitions, 86 intentional theorem stubs discharged by PalomarSolution.lean)
+    and its two Palomar size-compliant partition pairs: PalomarChallengeSparse.lean /
+    PalomarSolutionSparse.lean (comparator_chi_gnp_sparse.json, 57 declarations covering
+    Theorems 1.1--1.6(c) including the A = 17 threshold) and PalomarChallengeDense.lean /
+    PalomarSolutionDense.lean (comparator_chi_gnp_dense.json, 29 declarations covering
+    Theorems 1.7--1.12 and Corollaries 1.17--1.18).
   authors:
     - James Kurz
   responsible_maintainers:

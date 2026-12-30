@@ -1,0 +1,41 @@
+{
+  "challenge_module": "PalomarChallengeDense",
+  "solution_module": "PalomarSolutionDense",
+  "definition_names": [],
+  "theorem_names": [
+    "PalomarChiGnpE2E.main_thm_1_7a_gaussian_law",
+    "PalomarChiGnpE2E.main_thm_1_7a_width_bounds",
+    "PalomarChiGnpE2E.main_thm_1_7a_every_n",
+    "PalomarChiGnpE2E.main_thm_1_7b_limit_laws",
+    "PalomarChiGnpE2E.main_thm_1_7b_width_at_52",
+    "PalomarChiGnpE2E.main_thm_1_7b_width_above_52",
+    "PalomarChiGnpE2E.main_thm_1_7b_cutoff_52",
+    "PalomarChiGnpE2E.main_thm_1_7c_anticonc_gnp",
+    "PalomarChiGnpE2E.main_thm_1_7c_anticonc_gnm",
+    "PalomarChiGnpE2E.main_thm_1_8_equitable_common_center",
+    "PalomarChiGnpE2E.main_thm_1_8_equitable_gnm",
+    "PalomarChiGnpE2E.main_thm_1_9_comparison",
+    "PalomarChiGnpE2E.main_thm_1_10_width_lower",
+    "PalomarChiGnpE2E.main_thm_1_10_width_upper",
+    "PalomarChiGnpE2E.main_thm_1_11a_interior",
+    "PalomarChiGnpE2E.main_thm_1_11b_every_n",
+    "PalomarChiGnpE2E.main_thm_1_11b_below_two",
+    "PalomarChiGnpE2E.main_thm_1_11c_bounded",
+    "PalomarChiGnpE2E.main_thm_1_12a_collapse",
+    "PalomarChiGnpE2E.main_thm_1_12b_crowding",
+    "PalomarChiGnpE2E.main_thm_1_12_threshold_two",
+    "PalomarChiGnpE2E.main_thm_1_10_to_1_12_common_centre",
+    "PalomarChiGnpE2E.main_thm_1_11a_realized",
+    "PalomarChiGnpE2E.main_thm_1_11c_realized",
+    "PalomarChiGnpE2E.main_thm_1_7a_exponents_log",
+    "PalomarChiGnpE2E.main_thm_1_7a_exponents_rpow",
+    "PalomarChiGnpE2E.main_thm_1_7b_density_one",
+    "PalomarChiGnpE2E.main_cor_1_13_all_sequences_up_to_4",
+    "PalomarChiGnpE2E.main_cor_1_14_ordinary_vs_equitable"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
